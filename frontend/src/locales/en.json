@@ -90,7 +90,21 @@
     "orDivider": "OR",
     "signInWithGoogle": "Sign in with Google",
     "signUpWithGoogle": "Sign up with Google",
-    "errorGoogleLoginFailed": "Google sign-in failed. Please try again."
+    "errorGoogleLoginFailed": "Google sign-in failed. Please try again.",
+    "trustSecure": "Private & secure",
+    "trustBilingual": "English & ខ្មែរ",
+    "trustReviewed": "Reviewed by doctors",
+    "showcaseTitle": "Smarter diabetes care, in your language",
+    "showcaseCopy": "Check your risk, follow a personal care plan and ask questions any time — with doctors in the loop.",
+    "showcaseRisk": "Risk check in 5 minutes",
+    "showcaseAssistant": "Friendly diabetes assistant",
+    "showcaseGuide": "Guides you can trust",
+    "regSubTitle": "Join to access diagnostic tools, patient records, and follow-up care.",
+    "fullNameLabel": "Full Name",
+    "namePlaceholder": "Dr. John Doe",
+    "confirmPasswordLabel": "Confirm",
+    "passwordMinPlaceholder": "Min 6 chars",
+    "repeatPlaceholder": "Repeat"
   },
   "roles": {
     "user": "User",
@@ -550,7 +564,28 @@
       "weight": "Please enter a weight between 20 and 400 kg.",
       "waist": "Please enter a waist between 40 and 200 cm.",
       "save": "Could not save your profile. Please try again."
-    }
+    },
+    "brandTag": "Health profile setup",
+    "panelTitle": "Your assessments, personalised from the start",
+    "statusDone": "Completed",
+    "statusCurrent": "In progress",
+    "statusNext": "Up next",
+    "summaryTitle": "Your profile so far",
+    "summaryAge": "Age",
+    "summaryBmi": "BMI",
+    "summaryRisks": "Risk factors",
+    "unitCm": "cm",
+    "unitKg": "kg",
+    "bmiTitle": "Body Mass Index",
+    "bmiAuto": "Calculated automatically in every assessment.",
+    "bmiEmpty": "Enter your height and weight to see it here.",
+    "bmiUnder": "Underweight",
+    "bmiHealthy": "Healthy",
+    "bmiOver": "Overweight",
+    "bmiObese": "Obese",
+    "riskPrompt": "Tap everything that applies to you",
+    "riskSelected": "{{count}} selected",
+    "riskNone": "None selected"
   },
   "profilePage": {
     "title": "Your profile",
@@ -1760,8 +1795,7 @@
       "lowRiskAlert": "Low / Normal Risk (< 5 points)",
       "noUrgentFlags": "No acute warning signs",
       "urgentWarningPresent": "Urgent / DKA Warning signs detected",
-      "hypoWarningPresent": "Hypoglycemia risk signs reported",
-      "currentUser": "Current user"
+      "hypoWarningPresent": "Hypoglycemia risk signs reported"
     },
     "footer": {
       "continueHint": "Answer each section, then continue.",
