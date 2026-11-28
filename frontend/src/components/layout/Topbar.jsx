@@ -18,6 +18,7 @@ import { NotificationDropdown } from './NotificationDropdown'
 import { UserAvatar } from '@/components/ui'
 import { useLanguage } from '@/contexts/LanguageContext'
 import { useNotifications } from '@/contexts/NotificationContext'
+import { userHasStaffRole } from '@/lib/nav-config'
 
 /**
  * Cambodian Flag SVG (🇰🇭)
@@ -109,6 +110,7 @@ export function Topbar({
   onOpenMobileNav,
 }) {
   const { language, setLanguage, t } = useLanguage()
+  const isPatientUser = Boolean(user) && !userHasStaffRole(user)
   const { unreadCount } = useNotifications()
   const navigate = useNavigate()
   const location = useLocation()
@@ -170,6 +172,8 @@ export function Topbar({
           </button>
 
           {/* Mobile Menu Toggle Button */}
+          {/* Patients navigate with the bottom tab bar on small screens */}
+          {!isPatientUser ? (
           <button
             type="button"
             onClick={onOpenMobileNav}
@@ -178,6 +182,7 @@ export function Topbar({
           >
             <Menu className="h-4.5 w-4.5" />
           </button>
+          ) : null}
 
           {/* Page Heading & Context (Clean 1-line SaaS layout) */}
           <div className="flex min-w-0 flex-1 items-center gap-2">

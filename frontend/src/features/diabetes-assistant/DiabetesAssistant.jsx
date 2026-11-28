@@ -971,7 +971,7 @@ export function DiabetesAssistant() {
     <div
       style={isDesktopViewport && triggerPosition ? { left: triggerPosition.x, top: triggerPosition.y } : undefined}
       className={[
-        'fixed bottom-4 right-3 z-[70] transition-[left,top] ease-out sm:bottom-6 sm:right-6',
+        'fixed bottom-[calc(var(--bottom-nav-h,0px)+1rem)] right-3 z-[70] transition-[left,top] ease-out sm:bottom-[calc(var(--bottom-nav-h,0px)+1.5rem)] sm:right-6',
         triggerPosition ? 'md:bottom-auto md:right-auto' : '',
         isTriggerDragging ? 'duration-0' : 'duration-200',
       ].join(' ')}
@@ -984,7 +984,7 @@ export function DiabetesAssistant() {
         aria-hidden={!isOpen}
         style={isDesktopViewport && panelPosition ? { left: panelPosition.x, top: panelPosition.y } : undefined}
         className={[
-          'fixed bottom-[7.75rem] right-3 flex h-[min(44rem,calc(100dvh-8.5rem))] max-h-[86dvh] w-[calc(100vw-1.5rem)] origin-bottom-right flex-col overflow-hidden rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-xl transition-[opacity,transform,left,top] ease-out sm:w-[26rem] sm:max-w-[calc(100vw-3rem)] md:bottom-[7.75rem] md:right-6',
+          'fixed bottom-[calc(var(--bottom-nav-h,0px)+7.75rem)] right-3 flex h-[min(44rem,calc(100dvh-8.5rem-var(--bottom-nav-h,0px)))] max-h-[86dvh] w-[calc(100vw-1.5rem)] origin-bottom-right flex-col overflow-hidden rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-xl transition-[opacity,transform,left,top] ease-out sm:w-[26rem] sm:max-w-[calc(100vw-3rem)] md:bottom-[7.75rem] md:right-6',
           panelPosition ? 'md:bottom-auto md:right-auto' : '',
           isDragging ? 'duration-0' : 'duration-200',
           isOpen

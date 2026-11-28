@@ -3,8 +3,9 @@ import { Suspense, useEffect, useMemo, useState } from 'react'
 import { Sidebar } from './Sidebar'
 import { MobileSidebarDrawer } from './MobileSidebarDrawer'
 import { Topbar } from './Topbar'
+import { PatientBottomNav } from './PatientBottomNav'
 import { RouteLoading } from '../RouteLoading'
-import { getBreadcrumbs, getPageInfo, getVisibleNavItems } from '../../lib/nav-config'
+import { getBreadcrumbs, getPageInfo, getVisibleNavItems, userHasStaffRole } from '../../lib/nav-config'
 import { useLanguage } from '@/contexts/LanguageContext'
 import { useAuth } from '@/contexts/AuthContext'
 
@@ -41,6 +42,7 @@ export function AppLayout() {
   const page = getPageInfo(location.pathname, language, user)
   const breadcrumbs = useMemo(() => getBreadcrumbs(location.pathname, navItems, language), [language, location.pathname, navItems])
   const activeRole = user?.roles?.[0] || user?.role || 'user'
+  const isPatient = Boolean(user) && !userHasStaffRole(user)
   const sidebarWidth = desktopSidebarCollapsed ? 'lg:grid-cols-[5rem_1fr]' : 'lg:grid-cols-[15rem_1fr]'
 
   return (
@@ -80,7 +82,7 @@ export function AppLayout() {
 
         <main
           key={location.pathname}
-          className="custom-scrollbar page-open-motion min-w-0 flex-1 overflow-y-auto px-4 pb-28 pt-4 sm:px-6 sm:py-6 flex flex-col"
+          className="custom-scrollbar page-open-motion min-w-0 flex-1 overflow-y-auto px-4 pt-4 pb-[calc(var(--bottom-nav-h,0px)+6rem)] sm:px-6 sm:pt-6 lg:pb-6 flex flex-col"
         >
           <div className="mx-auto w-full max-w-[100rem] flex-1 flex flex-col">
             {/* Suspense here keeps the sidebar/topbar shell mounted while a lazy page chunk loads */}
@@ -90,6 +92,8 @@ export function AppLayout() {
           </div>
         </main>
       </div>
+
+      {isPatient ? <PatientBottomNav /> : null}
     </div>
   )
 }

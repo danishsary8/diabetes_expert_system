@@ -371,3 +371,11 @@
   background-color: #38bdf8;
 }
 
+
+/* Patients on phones and tablets: the bottom tab bar sits under the mascot,
+   so keep it compact and drop the greeting bubble that covered page content. */
+@media (max-width: 1023px) {
+  html[data-audience='patient'] .assistant-mascot-bubble {
+    display: none;
+  }
+}
