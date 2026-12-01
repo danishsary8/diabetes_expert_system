@@ -1980,7 +1980,8 @@
       "moderateSignal": "Moderate Diabetes Signal Detected",
       "lowRisk": "Low Risk of Diabetes",
       "isolatedSymptom": "Isolated Symptom — Non-Specific (Consider Other Causes)",
-      "complete": "Diabetes Assessment Complete"
+      "complete": "Diabetes Assessment Complete",
+      "diabetesConfirmed": "Diabetes Confirmed by Lab Results"
     },
     "confidenceMeta": {
       "veryHigh": {

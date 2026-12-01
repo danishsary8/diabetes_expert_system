@@ -544,5 +544,8 @@
   "Routine Diabetes Screening Recommended": "ណែនាំឱ្យពិនិត្យរកទឹកនោមផ្អែមជាប្រចាំ",
   "Likely Diabetes": "ទំនងជាមានជំងឺទឹកនោមផ្អែម",
   "Normal Risk": "ហានិភ័យធម្មតា",
-  "Multiple Symptoms with High Risk": "មានរោគសញ្ញាច្រើន និងហានិភ័យខ្ពស់"
+  "Multiple Symptoms with High Risk": "មានរោគសញ្ញាច្រើន និងហានិភ័យខ្ពស់",
+  "Diabetes Mellitus (Confirmed)": "ជំងឺទឹកនោមផ្អែម (បានបញ្ជាក់)",
+  "Pattern Consistent with Type 2 Diabetes": "លំនាំស្របនឹងជំងឺទឹកនោមផ្អែមប្រភេទទី ២",
+  "Normal Glucose Regulation — No Diabetes Indication": "ការគ្រប់គ្រងជាតិស្ករធម្មតា — គ្មានសញ្ញាជំងឺទឹកនោមផ្អែម"
 }

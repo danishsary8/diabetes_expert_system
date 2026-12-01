@@ -131,7 +131,9 @@ export function getRiskCategory(diagnosis, percent) {
     d.includes('normal') ||
     d.includes('low risk') ||
     d.includes('insufficient') ||
-    d.includes('negative')
+    d.includes('negative') ||
+    d.includes('no diabetes') ||
+    d.includes('routine')
   ) {
     return 'normal'
   }
@@ -144,8 +146,12 @@ export function getRiskCategory(diagnosis, percent) {
   if (d.includes('urgent') || d.includes('emergency')) {
     return 'urgent'
   }
-  if (d.includes('type 1') || d.includes('type 2') || d.includes('likely') || d.includes('gestational')) {
+  if (d.includes('type 1') || d.includes('type 2') || d.includes('likely') || d.includes('gestational') || d.includes('confirmed') || d.includes('pregnancy') || d.includes('mellitus')) {
     return 'diabetes'
+  }
+  // Follow-up findings that aren't diabetes itself.
+  if (d.includes('neuropathy') || d.includes('nerve') || d.includes('metabolic')) {
+    return 'prediabetes'
   }
   const p = Number(percent) || 0
   if (p >= 80) return 'urgent'
@@ -177,23 +183,32 @@ export function getPrimaryHeadline(result, percent, t, tExact) {
 
   const translateKey = (k, fb) => t ? t(`diagnosisResult.headlines.${k}`, fb) : fb
 
+  // Reassuring results first: "normal" must never fall through to the
+  // certainty-based wording below (85% sure it's normal is not an 85% signal).
+  if (diagnosis.includes('normal') || diagnosis.includes('no diabetes')) return translateKey('lowRisk', 'Low Risk of Diabetes')
   if (diagnosis.includes('emergency') || diagnosis.includes('urgent')) return translateKey('urgent', 'Urgent Diabetes Evaluation — Seek Care Now')
+  if (diagnosis.includes('confirmed')) return translateKey('diabetesConfirmed', 'Diabetes Confirmed by Lab Results')
   if (diagnosis.includes('highly likely') || (diagnosis.includes('likely') && percent >= 80)) return translateKey('diabetesLikely', 'Diabetes Likely')
   if (diagnosis.includes('likely diabetes') || diagnosis.includes('likely')) return translateKey('diabetesLikely', 'Diabetes Likely')
   if (diagnosis.includes('suspected') && diagnosis.includes('classic')) return translateKey('classicSymptoms', 'Classic Diabetes Symptoms')
   if (diagnosis.includes('prediabetes')) return translateKey('prediabetes', 'Prediabetes Risk Pattern')
-  if (diagnosis.includes('possible early')) return translateKey('earlySigns', 'Possible Early Signs of Diabetes')
+  if (diagnosis.includes('possible early') || diagnosis.includes('possible signs')) return translateKey('earlySigns', 'Possible Early Signs of Diabetes')
+  if (diagnosis.includes('pregnancy') || diagnosis.includes('gestational')) return translateKey('gestational', 'Gestational Diabetes Screening')
   if (diagnosis.includes('elevated') && diagnosis.includes('risk')) return translateKey('elevatedRisk', 'Elevated Diabetes Risk')
   if (diagnosis.includes('no strong') || diagnosis.includes('insufficient')) return translateKey('noStrongIndication', 'No Strong Diabetes Indication')
 
   if (typeLabel === 'Type 1') return translateKey('type1Detected', 'Type 1 Diabetes Pattern Detected')
   if (typeLabel === 'Gestational') return translateKey('gestational', 'Gestational Diabetes Screening')
 
+  // Any other result (nerve signs, metabolic syndrome, routine screening…)
+  // already has a clear name: show it. `percent` is how sure the engine is of
+  // that result, not how likely diabetes is, so it can't pick the wording.
+  if (result?.diagnosis) return tExact ? tExact(result.diagnosis) : result.diagnosis
+
   if (percent >= 70) return translateKey('highSignal', 'High Diabetes Signal')
   if (percent >= 45) return translateKey('moderateSignal', 'Moderate Diabetes Signal Detected')
   if (percent <= 20) return translateKey('lowRisk', 'Low Risk of Diabetes')
-
-  return result?.diagnosis ? (tExact ? tExact(result.diagnosis) : result.diagnosis) : translateKey('complete', 'Diabetes Assessment Complete')
+  return translateKey('complete', 'Diabetes Assessment Complete')
 }
 
 export function getScalePercent(labKey, rawValue) {
