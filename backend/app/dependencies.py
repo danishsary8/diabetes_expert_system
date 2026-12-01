@@ -19,12 +19,10 @@ from app.services.patient_service import PatientService
 from app.services.rule_service import RuleService
 from app.services.dashboard_service import DashboardService
 from app.services.treatment_plan_service import TreatmentPlanService
-from app.services.unified_assessment_service import UnifiedAssessmentService
 from app.services.conversational_assessment_service import ConversationalAssessmentService
 
 SERVICE_KEYS = {
     "auth": "auth_service",
-    "unified_assessment": "unified_assessment_service",
     "conversational": "conversational_assessment_service",
     "rule": "rule_service",
     "fact": "fact_service",
@@ -57,13 +55,6 @@ def init_dependencies(app):
             audit_log_repository=audit_log_repository,
             patient_repository=patient_repository,
             google_client_id=app.config.get("GOOGLE_CLIENT_ID"),
-        ),
-        SERVICE_KEYS["unified_assessment"]: UnifiedAssessmentService(
-            rule_repository=rule_repository,
-            diagnosis_repository=diagnosis_repository,
-            assessment_repository=assessment_repository,
-            patient_repository=patient_repository,
-            audit_log_repository=audit_log_repository,
         ),
         SERVICE_KEYS["conversational"]: ConversationalAssessmentService(
             rule_repository=rule_repository,
@@ -122,10 +113,6 @@ def get_rule_service() -> RuleService:
 
 def get_fact_service() -> FactService:
     return _get_service(SERVICE_KEYS["fact"])
-
-
-def get_unified_assessment_service() -> UnifiedAssessmentService:
-    return _get_service(SERVICE_KEYS["unified_assessment"])
 
 
 def get_diagnosis_service() -> DiagnosisService:
