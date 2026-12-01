@@ -62,6 +62,17 @@
     --dark-border-hover: rgb(56 76 72);
   }
 
+  /* Height of the patient bottom tab bar (phones and tablets only). */
+  html[data-audience='patient'] {
+    --bottom-nav-h: calc(4rem + env(safe-area-inset-bottom, 0px));
+  }
+
+  @media (min-width: 1024px) {
+    html[data-audience='patient'] {
+      --bottom-nav-h: 0px;
+    }
+  }
+
   html[data-audience='patient'][lang='km'] {
     --app-font-sans: 'Kantumruy Pro', 'Figtree', sans-serif;
     --app-font-display: 'Kantumruy Pro', 'Bricolage Grotesque', sans-serif;
@@ -195,6 +206,10 @@
 }
 
 @layer components {
+  .patient-bottom-nav {
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+
   /* Question illustrations: confined to the right side of the interview card
      and faded at their leading edge so they never sit under question text. */
   .assessment-illustration {

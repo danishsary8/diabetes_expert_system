@@ -3574,5 +3574,13 @@
     "vitalsEmpty": "No fasting glucose reading yet. Add one in your next health check to see it here against the healthy range.",
     "noPlanTitle": "No treatment plan yet",
     "noPlanBody": "Your doctor writes your treatment plan after reviewing your health check. Once it is ready, your medicines, check-ups and goals will appear here."
+  },
+  "navShort": {
+    "label": "Main",
+    "home": "Home",
+    "check": "Check",
+    "care": "Care plan",
+    "results": "Results",
+    "guide": "Guide"
   }
 }
