@@ -1211,9 +1211,10 @@
   }
 
   .auth-shell::before {
+    /* (A photo layer here pointed at a file that was never added; the
+       gradient is what has always shown.) */
     background-image:
-      linear-gradient(115deg, rgba(106, 140, 244, 0.18) 0%, rgba(255, 255, 255, 0.08) 46%, rgba(234, 241, 255, 0.34) 100%),
-      url('/images/slide-healthcare-slide1.jpg');
+      linear-gradient(115deg, rgba(106, 140, 244, 0.18) 0%, rgba(255, 255, 255, 0.08) 46%, rgba(234, 241, 255, 0.34) 100%);
     background-position: center;
     background-size: cover;
     transform: scale(1.05);

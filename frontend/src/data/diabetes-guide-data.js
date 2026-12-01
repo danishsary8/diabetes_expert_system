@@ -3,6 +3,22 @@
  * Structured clinical guide content covering diabetes classifications and comprehensive symptom profiles.
  */
 
+// Symptom photos. Most reuse the assessment illustrations so the guide and
+// the health check show the same picture for the same symptom.
+const SYMPTOM_IMAGES = {
+  acanthosis_nigricans: '/images/png/dark-skin.webp',
+  bed_wetting: '/images/png/bed-wetting.webp',
+  blurred_vision: '/images/png/blur.webp',
+  burning_sensation: '/images/png/burning-feet.webp',
+  deep_rapid_breathing: '/images/png/deep-breathing.webp',
+  excessive_thirst: '/images/png/thirsty.webp',
+  fatigue: '/images/png/fatigue.webp',
+  frequent_urination: '/images/png/urination.webp',
+  slow_healing: '/images/png/slow-healing.webp',
+  tingling_hands_feet: '/images/png/tingling.webp',
+  weight_loss: '/images/png/weight-loss.webp',
+}
+
 export const DIABETES_TYPES = [
   {
     id: 'type2',
@@ -240,7 +256,6 @@ export const SYMPTOMS_DIRECTORY = [
     urgencyLabel: 'Classic Diabetes Sign',
     urgencyLabelKm: 'សញ្ញាសំខាន់នៃទឹកនោមផ្អែម',
     iconName: 'Droplets',
-    image: '/images/symptoms/frequent_urination.jpg',
     accentColor: 'text-blue-600 dark:text-blue-400 bg-blue-50 dark:bg-blue-950/40 border-blue-200 dark:border-blue-800',
     shortSummary: 'Needing to pass urine more often than normal, especially waking multiple times at night.',
     shortSummaryKm: 'ការបន្ទោរបង់ទឹកនោមញឹកញាប់ជាងធម្មតា ជាពិសេសក្រោកនោមច្រើនដងនៅពេលយប់។',
@@ -671,6 +686,6 @@ export const SYMPTOMS_DIRECTORY = [
   },
 ].map((item) => ({
   ...item,
-  image: item.image || `/images/symptoms/${item.key}.jpg`,
+  image: SYMPTOM_IMAGES[item.key] || item.image || `/images/symptoms/${item.key}.jpg`,
 }))
 
