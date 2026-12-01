@@ -240,15 +240,19 @@ export function TreatmentPlanCreatePage() {
   )
 
   // The plan is saved for a real patient record, so it reaches that patient.
+  // Search on the server, so every patient can be found however many there are.
   const [patients, setPatients] = useState([])
+  const [patientQuery, setPatientQuery] = useState('')
   const [saving, setSaving] = useState(false)
   useEffect(() => {
     let cancelled = false
-    api.get('/patients', { params: { limit: 200 } })
-      .then((response) => { if (!cancelled) setPatients(getApiData(response) || []) })
-      .catch((err) => { if (!cancelled) notify.error(getApiErrorMessage(err, 'Could not load patients.')) })
-    return () => { cancelled = true }
-  }, [])
+    const timer = window.setTimeout(() => {
+      api.get('/patients', { params: { limit: 25, search: patientQuery.trim() || undefined } })
+        .then((response) => { if (!cancelled) setPatients(getApiData(response) || []) })
+        .catch((err) => { if (!cancelled) notify.error(getApiErrorMessage(err, 'Could not load patients.')) })
+    }, patientQuery ? 250 : 0)
+    return () => { cancelled = true; window.clearTimeout(timer) }
+  }, [patientQuery])
 
   const [formData, setFormData] = useState({
     patientRecordId: initialData.patientRecordId ? String(initialData.patientRecordId) : '',
@@ -586,6 +590,14 @@ export function TreatmentPlanCreatePage() {
                   <label htmlFor="plan-patient" className="text-xs font-bold text-slate-700 dark:text-slate-300 block mb-1">
                     Patient *
                   </label>
+                  <input
+                    type="search"
+                    value={patientQuery}
+                    onChange={(e) => setPatientQuery(e.target.value)}
+                    placeholder="Search by name or phone…"
+                    aria-label="Search patients"
+                    className="mb-2 w-full rounded-xl border border-slate-200/80 bg-slate-50/70 p-2.5 text-xs font-medium text-slate-800 focus:bg-white focus:outline-none focus:ring-1 focus:ring-primary-500 dark:border-slate-700 dark:bg-slate-800/60 dark:text-slate-100"
+                  />
                   <select
                     id="plan-patient"
                     value={formData.patientRecordId}
@@ -596,7 +608,11 @@ export function TreatmentPlanCreatePage() {
                     className="w-full rounded-xl border border-slate-200/80 bg-slate-50/70 p-2.5 text-xs font-medium text-slate-800 focus:bg-white focus:outline-none focus:ring-1 focus:ring-primary-500 dark:border-slate-700 dark:bg-slate-800/60 dark:text-slate-100"
                     required
                   >
-                    <option value="">Choose a patient…</option>
+                    <option value="">{patients.length ? 'Choose a patient…' : 'No patients match your search'}</option>
+                    {/* Keep the chosen patient selectable when a new search hides them. */}
+                    {formData.patientRecordId && !patients.some((p) => String(p.id) === formData.patientRecordId) ? (
+                      <option value={formData.patientRecordId}>{formData.patientName || 'Selected patient'} (#{formData.patientRecordId})</option>
+                    ) : null}
                     {patients.map((p) => (
                       <option key={p.id} value={String(p.id)}>{p.full_name} (#{p.id})</option>
                     ))}
