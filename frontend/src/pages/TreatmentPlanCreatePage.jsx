@@ -22,6 +22,7 @@ import { useLanguage } from '@/contexts/LanguageContext'
 import { cn } from '@/lib/utils'
 import { notify } from '@/lib/toast'
 import { createTreatmentPlan } from '@/lib/treatmentPlanStore'
+import api, { getApiData, getApiErrorMessage } from '@/api/client'
 
 export const KNOWLEDGE_BASE_PROTOCOLS = [
   {
@@ -244,9 +245,20 @@ export function TreatmentPlanCreatePage() {
     initialData.protocolName ? null : 'kb-t2d-glycemic'
   )
 
+  // The plan is saved for a real patient record, so it reaches that patient.
+  const [patients, setPatients] = useState([])
+  const [saving, setSaving] = useState(false)
+  useEffect(() => {
+    let cancelled = false
+    api.get('/patients', { params: { limit: 200 } })
+      .then((response) => { if (!cancelled) setPatients(getApiData(response) || []) })
+      .catch((err) => { if (!cancelled) notify.error(getApiErrorMessage(err, 'Could not load patients.')) })
+    return () => { cancelled = true }
+  }, [])
+
   const [formData, setFormData] = useState({
+    patientRecordId: initialData.patientRecordId ? String(initialData.patientRecordId) : '',
     patientName: initialData.patientName || '',
-    patientId: initialData.patientId || `P-${Math.floor(1000 + Math.random() * 9000)}`,
     doctorName: getDefaultDoctorName(),
     doctorRole: initialData.doctorRole || (user?.role === 'doctor' ? 'Attending Physician' : 'Lead Endocrinologist'),
     protocolName: initialData.protocolName || 'Targeted Glycemic Stabilization Protocol',
@@ -406,25 +418,33 @@ export function TreatmentPlanCreatePage() {
     notify.success(`Loaded Knowledge Base protocol: ${kbProto.name}`)
   }
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault()
-    if (!formData.patientName.trim()) {
-      notify.error('Please enter patient name')
+    if (saving) return
+    if (!formData.patientRecordId) {
+      notify.error('Choose the patient this plan is for.')
       return
     }
 
-    createTreatmentPlan({
-      ...formData,
-      status: 'Approved',
-      pharmacotherapy: formData.medications.map((m) => `${m.name} ${m.dosage}`).join(', ') || 'Custom Pharmacotherapy',
-      tags: [
-        ...formData.procedures.map((p) => p.title.slice(0, 24)),
-        ...formData.medications.map((m) => m.name.slice(0, 20)),
-      ].slice(0, 5),
-    })
-
-    notify.success('Treatment plan created successfully!')
-    navigate('/treatment-plans')
+    setSaving(true)
+    try {
+      await createTreatmentPlan({
+        ...formData,
+        patientRecordId: Number(formData.patientRecordId),
+        status: 'Approved',
+        pharmacotherapy: formData.medications.map((m) => `${m.name} ${m.dosage}`).join(', ') || 'Custom Pharmacotherapy',
+        tags: [
+          ...formData.procedures.map((p) => p.title.slice(0, 24)),
+          ...formData.medications.map((m) => m.name.slice(0, 20)),
+        ].slice(0, 5),
+      })
+      notify.success('Treatment plan published.')
+      navigate('/treatment-plans')
+    } catch (err) {
+      notify.error(getApiErrorMessage(err, 'Could not publish the treatment plan.'))
+    } finally {
+      setSaving(false)
+    }
   }
 
   return (
@@ -465,10 +485,11 @@ export function TreatmentPlanCreatePage() {
           <button
             type="button"
             onClick={handleSubmit}
-            className="inline-flex items-center gap-2 rounded-xl bg-primary-600 px-4 py-2 text-xs font-semibold text-white shadow-sm hover:bg-primary-700 active:scale-[0.98] transition dark:bg-primary-500 dark:hover:bg-primary-600"
+            disabled={saving}
+            className="inline-flex items-center gap-2 rounded-xl bg-primary-600 px-4 py-2 text-xs font-semibold text-white shadow-sm hover:bg-primary-700 active:scale-[0.98] transition disabled:opacity-60 dark:bg-primary-500 dark:hover:bg-primary-600"
           >
             <Save className="h-4 w-4" />
-            <span>Save & Publish Plan</span>
+            <span>{saving ? 'Publishing…' : 'Save & Publish Plan'}</span>
           </button>
         </div>
       </div>
@@ -568,17 +589,24 @@ export function TreatmentPlanCreatePage() {
 
               <div className="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="text-xs font-bold text-slate-700 dark:text-slate-300 block mb-1">
-                    Patient Name *
+                  <label htmlFor="plan-patient" className="text-xs font-bold text-slate-700 dark:text-slate-300 block mb-1">
+                    Patient *
                   </label>
-                  <input
-                    type="text"
-                    value={formData.patientName}
-                    onChange={(e) => setFormData({ ...formData, patientName: e.target.value })}
-                    placeholder="e.g. Marin Jabri"
+                  <select
+                    id="plan-patient"
+                    value={formData.patientRecordId}
+                    onChange={(e) => {
+                      const chosen = patients.find((p) => String(p.id) === e.target.value)
+                      setFormData({ ...formData, patientRecordId: e.target.value, patientName: chosen?.full_name || '' })
+                    }}
                     className="w-full rounded-xl border border-slate-200/80 bg-slate-50/70 p-2.5 text-xs font-medium text-slate-800 focus:bg-white focus:outline-none focus:ring-1 focus:ring-primary-500 dark:border-slate-700 dark:bg-slate-800/60 dark:text-slate-100"
                     required
-                  />
+                  >
+                    <option value="">Choose a patient…</option>
+                    {patients.map((p) => (
+                      <option key={p.id} value={String(p.id)}>{p.full_name} (#{p.id})</option>
+                    ))}
+                  </select>
                 </div>
 
                 <div>
@@ -587,9 +615,9 @@ export function TreatmentPlanCreatePage() {
                   </label>
                   <input
                     type="text"
-                    value={formData.patientId}
-                    onChange={(e) => setFormData({ ...formData, patientId: e.target.value })}
-                    className="w-full rounded-xl border border-slate-200/80 bg-slate-50/70 p-2.5 text-xs font-mono font-medium text-slate-800 focus:bg-white focus:outline-none focus:ring-1 focus:ring-primary-500 dark:border-slate-700 dark:bg-slate-800/60 dark:text-slate-100"
+                    readOnly
+                    value={formData.patientRecordId ? `P-${String(formData.patientRecordId).padStart(4, '0')}` : '—'}
+                    className="w-full rounded-xl border border-slate-200/80 bg-slate-100/70 p-2.5 text-xs font-mono font-medium text-slate-600 dark:border-slate-700 dark:bg-slate-800/60 dark:text-slate-300"
                   />
                 </div>
 

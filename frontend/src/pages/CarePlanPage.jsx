@@ -31,7 +31,7 @@ import {
   CarePlanVitalsSnapshot,
 } from '@/components/dashboard/patient/CarePathHubComponents'
 import { CarePlanPrevention } from '@/components/dashboard/patient/CarePlanPrevention'
-import { getTreatmentPlanForUser } from '@/lib/treatmentPlanStore'
+import { fetchMyTreatmentPlan } from '@/lib/treatmentPlanStore'
 import { TreatmentPlanDetailView } from '@/components/dashboard/treatment/TreatmentPlanDetailView'
 import {
   getDaysSinceCheck,
@@ -164,9 +164,17 @@ export function CarePlanPage() {
   const [error, setError] = useState('')
   const [activeTab, setActiveTab] = useState('Overview')
 
-  const patientPlan = useMemo(() => {
-    return getTreatmentPlanForUser(user?.name)
-  }, [user])
+  const [patientPlan, setPatientPlan] = useState(null)
+
+  useEffect(() => {
+    let cancelled = false
+    fetchMyTreatmentPlan()
+      .then((plan) => { if (!cancelled) setPatientPlan(plan) })
+      // No plan yet (or offline): the page falls back to the plan built
+      // from the latest result, so this is not an error for the patient.
+      .catch(() => { if (!cancelled) setPatientPlan(null) })
+    return () => { cancelled = true }
+  }, [user?.id])
 
   useEffect(() => {
     let cancelled = false

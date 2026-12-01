@@ -1,38 +1,54 @@
-import { beforeEach, describe, expect, it } from 'vitest'
-import { getTreatmentPlanForUser, saveTreatmentPlans } from '@/lib/treatmentPlanStore'
+import { beforeEach, describe, expect, it, vi } from 'vitest'
 
-function installLocalStorage() {
-  const store = new Map()
-  globalThis.localStorage = {
-    getItem: (key) => (store.has(key) ? store.get(key) : null),
-    setItem: (key, value) => store.set(key, String(value)),
-    removeItem: (key) => store.delete(key),
-    clear: () => store.clear(),
+// Plans now come from the server; stub the API client.
+const get = vi.fn()
+const post = vi.fn()
+vi.mock('@/api/client', () => ({
+  default: { get: (...args) => get(...args), post: (...args) => post(...args), patch: vi.fn() },
+  getApiData: (response) => response?.data?.data ?? null,
+}))
+
+const { fetchMyTreatmentPlan, fetchTreatmentPlans, createTreatmentPlan } = await import('@/lib/treatmentPlanStore')
+
+function installStorage() {
+  const store = new Map([['des_treatment_plans_v1', '[{"patientName":"old"}]']])
+  globalThis.window = globalThis.window || {}
+  globalThis.window.localStorage = {
+    getItem: (k) => (store.has(k) ? store.get(k) : null),
+    setItem: (k, v) => store.set(k, String(v)),
+    removeItem: (k) => store.delete(k),
   }
+  return store
 }
 
-const plan = (id, patientName) => ({ id, patientId: `P-${id}`, patientName, protocolName: 'Plan' })
-
-describe('getTreatmentPlanForUser', () => {
+describe('treatment plan store', () => {
+  let store
   beforeEach(() => {
-    installLocalStorage()
-    saveTreatmentPlans([plan('a', 'Sokha Chan'), plan('b', 'Dara Kim'), plan('c', 'Vanna Lim')])
+    get.mockReset()
+    post.mockReset()
+    store = installStorage()
   })
 
-  it("returns the patient's own plan, ignoring case and spaces", () => {
-    expect(getTreatmentPlanForUser('  dara KIM ')?.id).toBe('b')
+  it('returns the patient plan from the server', async () => {
+    get.mockResolvedValue({ data: { success: true, data: { id: 7, patientName: 'John' } } })
+    await expect(fetchMyTreatmentPlan()).resolves.toMatchObject({ id: 7 })
+    expect(get).toHaveBeenCalledWith('/treatment-plans/mine')
   })
 
-  it('returns null instead of someone else’s plan when the patient has none', () => {
-    expect(getTreatmentPlanForUser('Bopha Srey')).toBeNull()
+  it('returns null when the doctor has not written a plan yet', async () => {
+    get.mockResolvedValue({ data: { success: true, data: {} } })
+    await expect(fetchMyTreatmentPlan()).resolves.toBeNull()
   })
 
-  it('returns null for a missing or empty name', () => {
-    expect(getTreatmentPlanForUser('')).toBeNull()
-    expect(getTreatmentPlanForUser(undefined)).toBeNull()
+  it('removes the old browser-only plans', async () => {
+    get.mockResolvedValue({ data: { success: true, data: [] } })
+    await expect(fetchTreatmentPlans()).resolves.toEqual([])
+    expect(store.has('des_treatment_plans_v1')).toBe(false)
   })
 
-  it('does not match on a partial name', () => {
-    expect(getTreatmentPlanForUser('Dara')).toBeNull()
+  it('creates plans through the API', async () => {
+    post.mockResolvedValue({ data: { success: true, data: { id: 9 } } })
+    await expect(createTreatmentPlan({ patientRecordId: 3 })).resolves.toEqual({ id: 9 })
+    expect(post).toHaveBeenCalledWith('/treatment-plans', { patientRecordId: 3 })
   })
 })

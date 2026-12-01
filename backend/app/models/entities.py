@@ -382,6 +382,28 @@ class RevokedToken(db.Model):
     revoked_at = db.Column(db.DateTime, nullable=False, default=utc_now)
 
 
+class TreatmentPlan(db.Model):
+    """A care plan a clinician writes for one patient.
+
+    The plan's structured content (protocol, targets, procedures,
+    medications, milestones) lives in ``details_json`` so the plan format can
+    grow without a migration; who it belongs to and its status are columns.
+    """
+
+    __tablename__ = "treatment_plans"
+
+    id = db.Column(db.Integer, primary_key=True)
+    patient_id = db.Column(db.Integer, db.ForeignKey("patients.id", ondelete="CASCADE"), nullable=False, index=True)
+    created_by_user_id = db.Column(db.Integer, db.ForeignKey("users.id", ondelete="SET NULL"), nullable=True, index=True)
+    status = db.Column(db.String(32), nullable=False, default="Approved", index=True)
+    details_json = db.Column(db.JSON, nullable=False, default=dict)
+    created_at = db.Column(db.DateTime, nullable=False, default=utc_now, index=True)
+    updated_at = db.Column(db.DateTime, nullable=False, default=utc_now, onupdate=utc_now)
+
+    patient = db.relationship("Patient", backref=db.backref("treatment_plans", cascade="all, delete-orphan", lazy="dynamic"))
+    created_by = db.relationship("User")
+
+
 class Notification(db.Model):
     __tablename__ = "notifications"
 

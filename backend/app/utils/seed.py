@@ -620,3 +620,126 @@ def _serialize_action_value(value) -> str:
     if isinstance(value, bool):
         return "true" if value else "false"
     return str(value).strip()
+
+
+DEMO_TREATMENT_PLANS = [
+    {
+        "patient_email": "patient@example.com",
+        "status": "Approved",
+        "details": {
+            "protocolName": "Prediabetes Reversal & Lifestyle Protocol",
+            "diagnosis": "Prediabetes (Impaired Glucose Regulation)",
+            "doctorRole": "Attending Physician",
+            "targetGlucose": "80–130 mg/dL",
+            "targetA1c": "< 5.7%",
+            "pharmacotherapy": "No medication — lifestyle first, review at 3 months",
+            "adherenceRate": "86%",
+            "durationWeeks": "12 Weeks",
+            "phase": "Phase 2: Active Intervention",
+            "tags": ["150 min walking / week", "Low-GI diet", "Weekly fasting check", "7% weight goal"],
+            "procedures": [
+                {"id": "proc-1", "title": "Structured walking plan", "description": "30-minute brisk walk after a main meal, 5 days a week.", "category": "Lifestyle Medicine", "priority": "High Priority", "scheduledDate": "", "status": "Active"},
+                {"id": "proc-2", "title": "Nutrition consult", "description": "Swap sugary drinks and white rice portions for low-GI options; dietitian visit.", "category": "Nutrition", "priority": "Medium Priority", "scheduledDate": "", "status": "Scheduled"},
+                {"id": "proc-3", "title": "Repeat HbA1c", "description": "Recheck HbA1c and fasting glucose at 12 weeks.", "category": "Preventive Diagnostics", "priority": "Medium Priority", "scheduledDate": "", "status": "Scheduled"},
+            ],
+            "medications": [],
+            "milestones": [
+                {"title": "Care plan hand-off & education", "date": "Week 1", "completed": True},
+                {"title": "Fasting glucose under 100 mg/dL", "date": "Week 4", "completed": True},
+                {"title": "Mid-plan check-in", "date": "Week 6", "completed": True},
+                {"title": "HbA1c back under 5.7%", "date": "Week 12", "completed": False},
+            ],
+        },
+    },
+    {
+        "patient_name": "Sokha Chan",
+        "status": "Approved",
+        "details": {
+            "protocolName": "Intensive Glycemic Stabilization Protocol",
+            "diagnosis": "Type 2 Diabetes Mellitus",
+            "doctorRole": "Attending Physician",
+            "targetGlucose": "80–130 mg/dL",
+            "targetA1c": "< 7.0%",
+            "pharmacotherapy": "Metformin 500mg BID",
+            "adherenceRate": "94%",
+            "durationWeeks": "12 Weeks",
+            "phase": "Phase 2: Active Intervention",
+            "tags": ["Metformin titration", "Post-meal walk", "Low-GI diet", "Eye screening"],
+            "procedures": [
+                {"id": "proc-1", "title": "Metformin titration", "description": "Metformin 500mg with breakfast and dinner; review stomach tolerance at week 2.", "category": "Medication Management", "priority": "High Priority", "scheduledDate": "", "status": "In Progress"},
+                {"id": "proc-2", "title": "Retinal screening", "description": "Dilated eye exam for early retinopathy (patient reports blurry vision).", "category": "Preventive Diagnostics", "priority": "Medium Priority", "scheduledDate": "", "status": "Scheduled"},
+            ],
+            "medications": [
+                {"name": "Metformin Hydrochloride", "dosage": "500 mg", "frequency": "Twice daily with meals", "status": "Active"},
+            ],
+            "milestones": [
+                {"title": "Baseline labs", "date": "Week 1", "completed": True},
+                {"title": "Fasting glucose under 130 mg/dL", "date": "Week 4", "completed": True},
+                {"title": "HbA1c under 7.0%", "date": "Week 12", "completed": False},
+            ],
+        },
+    },
+    {
+        "patient_name": "Vannak Phan",
+        "status": "Pending Review",
+        "details": {
+            "protocolName": "Confirmation & Early Management Plan",
+            "diagnosis": "Likely Diabetes Mellitus — awaiting confirmation",
+            "doctorRole": "Attending Physician",
+            "targetGlucose": "80–130 mg/dL",
+            "targetA1c": "< 7.0%",
+            "pharmacotherapy": "To be decided after confirmatory tests",
+            "adherenceRate": "—",
+            "durationWeeks": "4 Weeks",
+            "phase": "Phase 1: Confirmation",
+            "tags": ["Repeat fasting glucose", "HbA1c", "Diet advice"],
+            "procedures": [
+                {"id": "proc-1", "title": "Confirmatory testing", "description": "Repeat fasting plasma glucose and HbA1c on a separate day.", "category": "Diagnostics", "priority": "High Priority", "scheduledDate": "", "status": "Scheduled"},
+            ],
+            "medications": [],
+            "milestones": [
+                {"title": "Confirmatory labs", "date": "Week 1", "completed": False},
+                {"title": "Start treatment if confirmed", "date": "Week 2", "completed": False},
+            ],
+        },
+    },
+]
+
+
+def seed_demo_treatment_plans() -> int:
+    """Add sample treatment plans for demo patients, once.
+
+    Safe to call on every start: does nothing if the table is missing or
+    already has any plan, and skips patients that don't exist.
+    """
+    from sqlalchemy import inspect as sa_inspect
+
+    from app.models import TreatmentPlan
+
+    if "treatment_plans" not in sa_inspect(db.engine).get_table_names():
+        return 0
+    if TreatmentPlan.query.first():
+        return 0
+
+    doctor = User.query.filter_by(email="doctor@example.com").first()
+    created = 0
+    for item in DEMO_TREATMENT_PLANS:
+        patient = None
+        if item.get("patient_email"):
+            owner = User.query.filter_by(email=item["patient_email"]).first()
+            patient = Patient.query.filter_by(user_id=owner.id).first() if owner else None
+        else:
+            patient = Patient.query.filter_by(full_name=item["patient_name"]).first()
+        if not patient:
+            continue
+        db.session.add(
+            TreatmentPlan(
+                patient_id=patient.id,
+                created_by_user_id=doctor.id if doctor else None,
+                status=item["status"],
+                details_json=dict(item["details"]),
+            )
+        )
+        created += 1
+    db.session.commit()
+    return created

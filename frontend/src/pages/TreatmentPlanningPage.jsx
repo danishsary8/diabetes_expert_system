@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import {
   Activity,
@@ -23,17 +23,28 @@ import {
 import { useAuth } from '@/contexts/AuthContext'
 import { useLanguage } from '@/contexts/LanguageContext'
 import { cn } from '@/lib/utils'
-import {
-  getTreatmentPlans,
-  getTreatmentPlanForUser,
-} from '@/lib/treatmentPlanStore'
+import { fetchTreatmentPlans } from '@/lib/treatmentPlanStore'
+import { getApiErrorMessage } from '@/api/client'
+import { UserAvatar } from '@/components/ui/UserAvatar'
 import { TreatmentPlanDetailView } from '@/components/dashboard/treatment/TreatmentPlanDetailView'
 
 export function TreatmentPlanningPage() {
   const { user } = useAuth()
   const { t } = useLanguage()
 
-  const [plans, setPlans] = useState(() => getTreatmentPlans())
+  const [plans, setPlans] = useState([])
+  const [loading, setLoading] = useState(true)
+  const [loadError, setLoadError] = useState('')
+
+  useEffect(() => {
+    let cancelled = false
+    setLoading(true)
+    fetchTreatmentPlans()
+      .then((items) => { if (!cancelled) { setPlans(items); setLoadError('') } })
+      .catch((err) => { if (!cancelled) setLoadError(getApiErrorMessage(err, 'Could not load treatment plans.')) })
+      .finally(() => { if (!cancelled) setLoading(false) })
+    return () => { cancelled = true }
+  }, [])
   const [selectedPlanId, setSelectedPlanId] = useState(null)
   const [searchQuery, setSearchQuery] = useState('')
   const [statusFilter, setStatusFilter] = useState('all') // 'all' | 'Approved' | 'In Progress' | 'Pending'
@@ -48,9 +59,8 @@ export function TreatmentPlanningPage() {
     user?.permissions?.includes('rule.manage')
 
   // If patient, default to their own treatment plan
-  const myPlan = useMemo(() => {
-    return getTreatmentPlanForUser(user?.name, user?.email)
-  }, [user, plans])
+  // Patients only ever receive their own plans from the server.
+  const myPlan = useMemo(() => (isStaff ? null : plans[0] || null), [isStaff, plans])
 
   const selectedPlan = useMemo(() => {
     if (selectedPlanId) {
@@ -63,12 +73,12 @@ export function TreatmentPlanningPage() {
   const filteredPlans = useMemo(() => {
     return plans.filter((plan) => {
       const matchesSearch =
-        plan.patientName.toLowerCase().includes(searchQuery.toLowerCase()) ||
-        plan.patientId.toLowerCase().includes(searchQuery.toLowerCase()) ||
-        plan.protocolName.toLowerCase().includes(searchQuery.toLowerCase())
+        (plan.patientName || '').toLowerCase().includes(searchQuery.toLowerCase()) ||
+        (plan.patientId || '').toLowerCase().includes(searchQuery.toLowerCase()) ||
+        (plan.protocolName || '').toLowerCase().includes(searchQuery.toLowerCase())
 
       const matchesStatus =
-        statusFilter === 'all' || plan.status.toLowerCase() === statusFilter.toLowerCase()
+        statusFilter === 'all' || (plan.status || '').toLowerCase() === statusFilter.toLowerCase()
 
       return matchesSearch && matchesStatus
     })
@@ -76,14 +86,11 @@ export function TreatmentPlanningPage() {
 
   // Top summary stats
   const stats = useMemo(() => {
-    const total = plans.length
-    const pending = plans.filter((p) => p.status === 'Pending Review' || p.status === 'Pending').length
-    const approved = plans.filter((p) => p.status === 'Approved').length
     return {
-      total: total + 14,
-      pending: pending || 3,
-      inProgress: approved + 6,
-      controlRate: '94%',
+      total: plans.length,
+      pending: plans.filter((p) => p.status === 'Pending Review' || p.status === 'Draft').length,
+      approved: plans.filter((p) => p.status === 'Approved').length,
+      completed: plans.filter((p) => p.status === 'Completed').length,
     }
   }, [plans])
 
@@ -155,7 +162,7 @@ export function TreatmentPlanningPage() {
             <p className="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-slate-100 mt-1">
               {stats.total}
             </p>
-            <span className="text-[11px] text-slate-400">Active treatment plans</span>
+            <span className="text-[11px] text-slate-400">All treatment plans</span>
           </div>
           <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl sm:h-11 sm:w-11 bg-primary-50 text-primary-600 dark:bg-primary-950/60 dark:text-primary-300">
             <FileText className="h-5 w-5" />
@@ -182,10 +189,10 @@ export function TreatmentPlanningPage() {
         <div className="rounded-2xl border border-slate-200/80 bg-white p-4 sm:p-5 shadow-[0_2px_10px_rgba(0,0,0,0.02)] dark:border-slate-800 dark:bg-slate-900 flex flex-col-reverse items-start gap-3 sm:flex-row sm:items-center sm:justify-between">
           <div>
             <span className="text-[11px] font-semibold text-slate-400 uppercase tracking-wider">
-              In Progress
+              Approved
             </span>
             <p className="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-slate-100 mt-1">
-              {stats.inProgress}
+              {stats.approved}
             </p>
             <span className="text-[11px] text-slate-400">Currently active</span>
           </div>
@@ -198,12 +205,12 @@ export function TreatmentPlanningPage() {
         <div className="rounded-2xl border border-slate-200/80 bg-white p-4 sm:p-5 shadow-[0_2px_10px_rgba(0,0,0,0.02)] dark:border-slate-800 dark:bg-slate-900 flex flex-col-reverse items-start gap-3 sm:flex-row sm:items-center sm:justify-between">
           <div>
             <span className="text-[11px] font-semibold text-slate-400 uppercase tracking-wider">
-              Glycemic Adherence
+              Completed
             </span>
             <p className="text-2xl sm:text-3xl font-extrabold text-emerald-600 dark:text-emerald-400 mt-1">
-              {stats.controlRate}
+              {stats.completed}
             </p>
-            <span className="text-[11px] text-slate-400">Target stabilized</span>
+            <span className="text-[11px] text-slate-400">Finished plans</span>
           </div>
           <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl sm:h-11 sm:w-11 bg-emerald-50 text-emerald-600 dark:bg-emerald-950/60 dark:text-emerald-300">
             <CheckCircle2 className="h-5 w-5" />
@@ -241,7 +248,20 @@ export function TreatmentPlanningPage() {
 
         {/* List of Plan Cards */}
         <div className="space-y-4">
-          {filteredPlans.map((plan) => (
+          {loading ? (
+            <p className="rounded-2xl border border-slate-200/80 bg-white p-6 text-center text-sm text-slate-500 dark:border-slate-800 dark:bg-slate-900">
+              Loading treatment plans…
+            </p>
+          ) : loadError ? (
+            <p role="alert" className="rounded-2xl border border-rose-200 bg-rose-50 p-6 text-center text-sm text-rose-700 dark:border-rose-900 dark:bg-rose-950/40 dark:text-rose-300">
+              {loadError}
+            </p>
+          ) : !filteredPlans.length ? (
+            <p className="rounded-2xl border border-dashed border-slate-300 bg-white p-6 text-center text-sm text-slate-500 dark:border-slate-700 dark:bg-slate-900">
+              {plans.length ? 'No plans match your search.' : 'No treatment plans yet. Create one for a patient after reviewing their assessment.'}
+            </p>
+          ) : null}
+          {!loading && filteredPlans.map((plan) => (
             <div
               key={plan.id}
               className="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-[0_2px_12px_rgba(0,0,0,0.02)] transition-all hover:border-slate-300 dark:border-slate-800 dark:bg-slate-900 dark:hover:border-slate-700"
@@ -249,11 +269,7 @@ export function TreatmentPlanningPage() {
               {/* Card Header: Patient Avatar, Name, Status, Doctor, Procedures */}
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-3.5 dark:border-slate-800">
                 <div className="flex min-w-0 items-center gap-3">
-                  <img
-                    src={plan.avatar}
-                    alt=""
-                    className="h-10 w-10 shrink-0 rounded-full bg-slate-100 object-cover border border-slate-200 shadow-2xs dark:border-slate-700"
-                  />
+                  <UserAvatar name={plan.patientName} size="md" className="shrink-0" />
                   <div className="min-w-0">
                     <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
                       <h3 className="text-sm font-bold text-slate-900 dark:text-slate-100">

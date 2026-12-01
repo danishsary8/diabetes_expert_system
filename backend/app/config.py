@@ -103,6 +103,9 @@ def _engine_options(url: str) -> dict:
 class Config:
     DEBUG = _as_bool(os.getenv("FLASK_DEBUG"), default=False)
     DEMO_MODE = _as_bool(os.getenv("DEMO_MODE"), default=False)
+    # In demo mode the seeded sign-ins are public, so admins can't edit,
+    # deactivate or re-role those accounts. Set to 0 to allow it.
+    DEMO_LOCK_SEEDED_ACCOUNTS = _as_bool(os.getenv("DEMO_LOCK_SEEDED_ACCOUNTS"), default=DEMO_MODE)
 
     SECRET_KEY = _resolve_secret_key()
     JWT_ALGORITHM = os.getenv("JWT_ALGORITHM", "HS256")

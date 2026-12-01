@@ -60,3 +60,29 @@ def test_avatar_rejects_fake_and_oversized_images(client, patient_auth):
         content_type="multipart/form-data",
     )
     assert response.status_code == 200
+
+
+def test_demo_lock_protects_seeded_accounts(client, app, admin_auth):
+    app.config["DEMO_LOCK_SEEDED_ACCOUNTS"] = True
+    with app.app_context():
+        doctor_id = db.session.query(User).filter_by(email="doctor@example.com").one().id
+    headers = _headers(admin_auth)
+
+    response = client.patch(f"/api/admin/users/{doctor_id}/status", json={"is_active": False}, headers=headers)
+    assert response.status_code == 403
+    response = client.patch(f"/api/admin/users/{doctor_id}/roles", json={"roles": ["patient"]}, headers=headers)
+    assert response.status_code == 403
+
+    # Accounts a visitor creates can still be managed normally.
+    created = client.post(
+        "/api/admin/users",
+        json={"name": "Visitor test", "email": "visitor@example.org", "password": "visitor123", "role": "patient"},
+        headers=headers,
+    )
+    assert created.status_code in (200, 201)
+    new_id = created.get_json()["data"]["id"]
+    response = client.patch(f"/api/admin/users/{new_id}/status", json={"is_active": False}, headers=headers)
+    assert response.status_code == 200
+
+    with app.app_context():
+        assert db.session.get(User, doctor_id).is_active

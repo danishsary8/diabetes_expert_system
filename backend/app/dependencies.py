@@ -18,6 +18,7 @@ from app.services.fact_service import FactService
 from app.services.patient_service import PatientService
 from app.services.rule_service import RuleService
 from app.services.dashboard_service import DashboardService
+from app.services.treatment_plan_service import TreatmentPlanService
 from app.services.unified_assessment_service import UnifiedAssessmentService
 from app.services.conversational_assessment_service import ConversationalAssessmentService
 
@@ -31,6 +32,7 @@ SERVICE_KEYS = {
     "admin": "admin_service",
     "patient": "patient_service",
     "dashboard": "dashboard_service",
+    "treatment_plan": "treatment_plan_service",
 }
 
 
@@ -99,6 +101,7 @@ def init_dependencies(app):
             audit_log_repository=audit_log_repository,
         ),
         SERVICE_KEYS["dashboard"]: DashboardService(),
+        SERVICE_KEYS["treatment_plan"]: TreatmentPlanService(audit_log_repository=audit_log_repository),
     }
 
     app.extensions["services"] = services
@@ -150,3 +153,7 @@ def get_notification_repository() -> NotificationRepository:
         repos["notification"] = NotificationRepository()
         current_app.extensions["repositories"] = repos
     return repos["notification"]
+
+
+def get_treatment_plan_service() -> TreatmentPlanService:
+    return _get_service(SERVICE_KEYS["treatment_plan"])

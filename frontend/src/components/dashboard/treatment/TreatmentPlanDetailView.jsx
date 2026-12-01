@@ -20,6 +20,7 @@ import {
   User,
 } from 'lucide-react'
 import { cn } from '@/lib/utils'
+import { UserAvatar } from '@/components/ui/UserAvatar'
 
 export function TreatmentPlanDetailView({ plan, onBack, onEdit, isDoctor = false, t }) {
   const [activeTab, setActiveTab] = useState('procedures') // 'procedures' | 'medications' | 'milestones' | 'approval'
@@ -77,11 +78,7 @@ export function TreatmentPlanDetailView({ plan, onBack, onEdit, isDoctor = false
       <div className="rounded-2xl border border-slate-200/80 bg-white p-5 sm:p-6 shadow-[0_2px_12px_rgba(0,0,0,0.02)] dark:border-slate-800 dark:bg-slate-900">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div className="flex items-center gap-3.5">
-            <img
-              src={plan.avatar}
-              alt={plan.patientName}
-              className="h-14 w-14 rounded-full object-cover border border-slate-200 shadow-2xs dark:border-slate-700"
-            />
+            <UserAvatar name={plan.patientName} size="lg" className="shrink-0" />
             <div>
               <div className="flex items-center gap-2">
                 <h2 className="text-lg font-bold text-slate-900 dark:text-slate-100">

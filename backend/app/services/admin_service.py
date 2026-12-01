@@ -564,10 +564,25 @@ class AdminService:
         role = str(actor_claims.get('role') or '').strip().lower()
         return {role} if role else set()
 
+    @staticmethod
+    def _is_locked_demo_account(user) -> bool:
+        """On a public demo the sign-ins are published; don't let a visitor
+        deactivate or re-role the seeded accounts everyone else uses."""
+        from flask import current_app
+
+        from app.utils.seed import DEMO_USERS
+
+        if not current_app.config.get('DEMO_LOCK_SEEDED_ACCOUNTS', False):
+            return False
+        email = str(getattr(user, 'email', '') or '').strip().lower()
+        return email in {u['email'].lower() for u in DEMO_USERS}
+
     def _is_super_admin(self, actor_claims: dict | None) -> bool:
         return 'super_admin' in self._get_actor_roles(actor_claims)
 
     def _ensure_target_editable(self, user, actor_claims: dict | None) -> None:
+        if self._is_locked_demo_account(user):
+            raise ForbiddenError('Demo accounts are protected so the public demo keeps working.')
         target_roles = {role.name for role in user.roles}
         if 'super_admin' in target_roles and not self._is_super_admin(actor_claims):
             raise ForbiddenError('Only super admins can edit super admin accounts.')

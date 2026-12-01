@@ -49,6 +49,8 @@ def app(tmp_path):
     class TestConfig(Config):
         TESTING = True
         DEMO_MODE = True
+        # Most admin tests edit the seeded accounts; the lock has its own test.
+        DEMO_LOCK_SEEDED_ACCOUNTS = False
         SECRET_KEY = "test-secret-key"
         CORS_ORIGINS = ["*"]
         SQLALCHEMY_DATABASE_URI = database_url

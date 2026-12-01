@@ -22,6 +22,7 @@ from .routes.auth_routes import auth_bp
 from .routes.fact_routes import fact_bp
 from .routes.notification_routes import notification_bp
 from .routes.patient_routes import patient_bp
+from .routes.treatment_plan_routes import treatment_plan_bp
 from .routes.rule_routes import rule_bp
 from .routes.dashboard_routes import dashboard_bp
 from .utils.api_response import success_response
@@ -287,6 +288,16 @@ def create_app(config_object=Config):
                 db.session.rollback()
                 app.logger.warning("Could not check seed status: %s", e)
 
+            try:
+                # Sample care plans for the demo patients, once, on new and
+                # existing databases alike (plans used to live in the browser).
+                from .utils.seed import seed_demo_treatment_plans
+
+                seed_demo_treatment_plans()
+            except Exception as e:
+                db.session.rollback()
+                app.logger.warning("Could not seed demo treatment plans: %s", e)
+
     from flask import redirect, render_template, url_for
 
     @app.get("/")
@@ -316,6 +327,7 @@ def create_app(config_object=Config):
     app.register_blueprint(rule_bp, url_prefix="/api/rules")
     app.register_blueprint(fact_bp, url_prefix="/api/facts")
     app.register_blueprint(patient_bp, url_prefix="/api/patients")
+    app.register_blueprint(treatment_plan_bp, url_prefix="/api/treatment-plans")
     app.register_blueprint(admin_bp, url_prefix="/api/admin")
     app.register_blueprint(dashboard_bp, url_prefix="/api/dashboard")
     app.register_blueprint(notification_bp, url_prefix="/api/notifications")
