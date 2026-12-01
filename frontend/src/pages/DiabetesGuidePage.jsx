@@ -135,7 +135,7 @@ export function DiabetesGuidePage() {
         {/* Background 3D Clinical Graphic & Gradient Overlays */}
         <div className="absolute inset-0 pointer-events-none select-none overflow-hidden">
           <img
-            src="/images/guide-hero-bg.jpg"
+            src="/images/guide-hero-bg.webp"
             alt=""
             aria-hidden="true"
             className="h-full w-full object-cover object-right opacity-70 dark:opacity-80 transition-opacity"

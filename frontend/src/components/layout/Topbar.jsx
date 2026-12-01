@@ -15,7 +15,7 @@ import {
 import { cn } from '@/lib/utils'
 import { HeaderClock } from './HeaderClock'
 import { NotificationDropdown } from './NotificationDropdown'
-import { UserAvatar } from '@/components/ui'
+import { UserAvatar } from '@/components/ui/UserAvatar'
 import { useLanguage } from '@/contexts/LanguageContext'
 import { useNotifications } from '@/contexts/NotificationContext'
 

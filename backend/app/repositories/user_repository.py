@@ -16,6 +16,16 @@ class UserRepository:
     def get_by_id(self, user_id: int) -> User | None:
         return db.session.get(User, user_id)
 
+    def get_with_access(self, user_id: int) -> User | None:
+        """Load a user with roles and permissions in a single query."""
+        from sqlalchemy.orm import joinedload
+
+        return (
+            User.query.options(joinedload(User.roles).joinedload(Role.permissions))
+            .filter(User.id == user_id)
+            .first()
+        )
+
     def paginate_users(
         self,
         *,

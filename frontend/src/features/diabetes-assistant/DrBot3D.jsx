@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState } from 'react'
 import * as THREE from 'three'
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js'
+// The model is meshopt-compressed (7.4 MB → 0.9 MB); this ~20 KB decoder unpacks it.
+import { MeshoptDecoder } from 'three/examples/jsm/libs/meshopt_decoder.module.js'
 
 // Simple in-memory cache for the loaded GLTF model data to ensure instant re-mounts
 let cachedModel = null
@@ -11,6 +13,7 @@ function loadBotModel(url) {
   if (loadingPromise) return loadingPromise
 
   const loader = new GLTFLoader()
+  loader.setMeshoptDecoder(MeshoptDecoder)
   loadingPromise = new Promise((resolve, reject) => {
     loader.load(
       url,
@@ -231,7 +234,7 @@ export function DrBot3D({
     return (
       <div className={`flex items-center justify-center ${className}`}>
         <img
-          src="/images/dr-bot.png"
+          src="/images/dr-bot.webp"
           alt="Dr. Bot"
           className="h-full w-full object-contain pointer-events-none select-none"
           draggable={false}
@@ -250,7 +253,7 @@ export function DrBot3D({
       {!isLoaded && (
         <div className="absolute inset-0 flex items-center justify-center">
           <img
-            src="/images/dr-bot.png"
+            src="/images/dr-bot.webp"
             alt="Dr. Bot loading"
             className="h-full w-full object-contain opacity-50 animate-pulse"
           />

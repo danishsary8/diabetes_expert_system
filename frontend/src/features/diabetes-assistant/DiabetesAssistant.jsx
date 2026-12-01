@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, useCallback } from 'react'
+import { lazy, Suspense, useEffect, useRef, useState, useCallback } from 'react'
 import {
   Apple,
   ArrowLeft,
@@ -21,7 +21,39 @@ import {
 } from 'lucide-react'
 import { ASSISTANT_COPY, DIABETES_QUESTIONS } from './diabetesQuestions'
 import { FormattedMessage } from './FormattedMessage'
-import { DrBot3D } from './DrBot3D'
+// three.js (~600 KB) and the 3D model load only after the page is idle;
+// until then the launcher shows the same robot as a flat image.
+const DrBot3D = lazy(() => import('./DrBot3D').then((m) => ({ default: m.DrBot3D })))
+
+function DrBotStill({ className = '' }) {
+  return (
+    <img
+      src="/images/dr-bot.webp"
+      alt=""
+      className={`object-contain pointer-events-none select-none ${className}`}
+      draggable={false}
+    />
+  )
+}
+
+function useIdleReady(delayMs = 1500) {
+  const [ready, setReady] = useState(false)
+  useEffect(() => {
+    let idleId = null
+    const timer = window.setTimeout(() => {
+      if ('requestIdleCallback' in window) {
+        idleId = window.requestIdleCallback(() => setReady(true), { timeout: 3000 })
+      } else {
+        setReady(true)
+      }
+    }, delayMs)
+    return () => {
+      window.clearTimeout(timer)
+      if (idleId !== null && 'cancelIdleCallback' in window) window.cancelIdleCallback(idleId)
+    }
+  }, [delayMs])
+  return ready
+}
 import { useLanguage } from '@/contexts/LanguageContext'
 import './DiabetesAssistant.css'
 
@@ -196,7 +228,7 @@ function BotAvatar({ size = 'sm' }) {
       aria-hidden="true"
     >
       <span className="flex h-full w-full items-center justify-center overflow-hidden rounded-full bg-white p-0.5 dark:bg-slate-900">
-        <img src="/images/dr-bot.png" alt="" className="h-full w-full object-contain" />
+        <img src="/images/dr-bot.webp" alt="" className="h-full w-full object-contain" />
       </span>
     </span>
   )
@@ -429,6 +461,7 @@ export function DiabetesAssistant() {
   const [greetingIndex, setGreetingIndex] = useState(0)
   // On phones the looping bubble covers page content; greet briefly, then hush.
   const [greetingQuiet, setGreetingQuiet] = useState(false)
+  const show3D = useIdleReady()
 
   const messageEndRef = useRef(null)
   const panelRef = useRef(null)
@@ -1029,7 +1062,7 @@ export function DiabetesAssistant() {
             <div className="flex min-w-0 items-center gap-3">
               <span className="relative">
                 <span className="flex h-12 w-12 items-center justify-center overflow-hidden rounded-2xl bg-white/95 p-1 shadow-lg shadow-teal-950/20">
-                  <img src="/images/dr-bot.png" alt="" className="h-full w-full object-contain" />
+                  <img src="/images/dr-bot.webp" alt="" className="h-full w-full object-contain" />
                 </span>
                 <span className="absolute -bottom-0.5 -right-0.5 h-3.5 w-3.5 rounded-full border-2 border-teal-600 bg-emerald-400" aria-hidden="true" />
               </span>
@@ -1182,7 +1215,13 @@ export function DiabetesAssistant() {
         )}
 
         <div className="relative flex h-[88px] w-[78px] items-center justify-center pointer-events-none">
-          <DrBot3D className="h-full w-full" modelUrl="/3d/dr-bot.glb" />
+          {show3D ? (
+            <Suspense fallback={<DrBotStill className="h-full w-full" />}>
+              <DrBot3D className="h-full w-full" modelUrl="/3d/dr-bot.glb" />
+            </Suspense>
+          ) : (
+            <DrBotStill className="h-full w-full" />
+          )}
         </div>
       </button>
     </div>

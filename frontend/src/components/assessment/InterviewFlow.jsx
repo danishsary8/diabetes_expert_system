@@ -515,12 +515,12 @@ function BmiQuestionCard({
 
       {/* Question illustration (sized and faded by .assessment-illustration) */}
       <img
-        src="/images/png/bmiscale.png"
+        src="/images/png/bmiscale.webp"
         alt="BMI Scale and Medical Record"
         className="assessment-illustration"
         onError={(e) => {
           if (!e.currentTarget.src.includes('bmiscale.png')) {
-            e.currentTarget.src = '/images/png/bmiscale.png'
+            e.currentTarget.src = '/images/png/bmiscale.webp'
           }
         }}
       />
@@ -843,16 +843,16 @@ function WaistQuestionCard({
       <img
         src={
           form?.sex === 'female'
-            ? '/images/png/waist-measurement-female.png'
+            ? '/images/png/waist-measurement-female.webp'
             : form?.sex === 'male'
-              ? '/images/png/waist-measurement-male.png'
-              : '/images/png/waist-measurement.png'
+              ? '/images/png/waist-measurement-male.webp'
+              : '/images/png/waist-measurement.webp'
         }
         alt="Person measuring waist"
         className="assessment-illustration assessment-illustration--bleed"
         onError={(e) => {
           if (!e.currentTarget.src.includes('waist-measurement.png')) {
-            e.currentTarget.src = '/images/png/waist-measurement.png'
+            e.currentTarget.src = '/images/png/waist-measurement.webp'
           }
         }}
       />

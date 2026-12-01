@@ -455,9 +455,16 @@ class AuthService:
 
         if check_user_active:
             user_id = payload.get("sub")
-            user = self.user_repository.get_by_id(int(user_id)) if user_id else None
+            user = self.user_repository.get_with_access(int(user_id)) if user_id else None
             if not user or not user.is_active:
                 raise UnauthorizedError("User account is inactive.")
+            # The token's claims were frozen when it was issued; use the live
+            # roles and permissions (same query as the active check) so a
+            # revoked role stops working at once.
+            role_names = sorted(role.name for role in user.roles)
+            payload["roles"] = role_names
+            payload["role"] = role_names[0] if role_names else "patient"
+            payload["permissions"] = self.user_repository.get_permissions(user)
 
         return payload
 
@@ -537,6 +544,18 @@ class AuthService:
 
         return public_user
 
+    AVATAR_MAX_BYTES = 2 * 1024 * 1024
+
+    @staticmethod
+    def _looks_like_image(data: bytes) -> bool:
+        """Check the file's magic bytes, not just its name."""
+        return (
+            data.startswith(b"\x89PNG\r\n\x1a\n")
+            or data.startswith(b"\xff\xd8\xff")
+            or data[:6] in (b"GIF87a", b"GIF89a")
+            or (data[:4] == b"RIFF" and data[8:12] == b"WEBP")
+        )
+
     def save_avatar(self, user_id: int, file) -> dict:
         if not file or not file.filename:
             raise ValidationError("No image file provided.")
@@ -545,6 +564,13 @@ class AuthService:
         original_ext = Path(file.filename).suffix.lower()
         if original_ext not in allowed_extensions:
             raise ValidationError(f"Invalid image format '{original_ext}'. Allowed formats: PNG, JPG, JPEG, WEBP, GIF.")
+
+        head = file.stream.read(self.AVATAR_MAX_BYTES + 1)
+        file.stream.seek(0)
+        if len(head) > self.AVATAR_MAX_BYTES:
+            raise ValidationError("Image is too large. The limit is 2 MB.")
+        if not self._looks_like_image(head):
+            raise ValidationError("The file is not a valid image.")
 
         user = self.user_repository.get_by_id(user_id)
         if not user:

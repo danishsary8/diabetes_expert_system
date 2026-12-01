@@ -223,6 +223,12 @@ def _ensure_patient_profile_columns():
 def create_app(config_object=Config):
     app = Flask(__name__)
     app.config.from_object(config_object)
+    proxy_count = int(app.config.get("TRUSTED_PROXY_COUNT") or 0)
+    if proxy_count > 0:
+        # Behind Railway's proxy every request would otherwise share the
+        # proxy's IP, so rate limits would count all visitors together.
+        from werkzeug.middleware.proxy_fix import ProxyFix
+        app.wsgi_app = ProxyFix(app.wsgi_app, x_for=proxy_count, x_proto=proxy_count)
     _resolve_startup_database(app)
 
     # Core setup

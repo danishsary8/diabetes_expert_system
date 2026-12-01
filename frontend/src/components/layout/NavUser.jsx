@@ -3,15 +3,16 @@ import { useNavigate } from 'react-router-dom'
 import { CheckCircle2, LogOut, MoreVertical, ShieldCheck, Stethoscope, User } from 'lucide-react'
 import { useAuth } from '@/contexts/AuthContext'
 import { useLanguage } from '@/contexts/LanguageContext'
+// Direct imports (not the ui barrel), so recharts stays out of the entry chunk.
+import { ConfirmDialog } from '@/components/ui/ConfirmDialog'
 import {
-  ConfirmDialog,
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
   DropdownMenuSeparator,
   DropdownMenuTrigger,
-  UserAvatar,
-} from '@/components/ui'
+} from '@/components/ui/dropdown-menu'
+import { UserAvatar } from '@/components/ui/UserAvatar'
 import { cn } from '@/lib/utils'
 
 function getRoleMeta(role, t) {

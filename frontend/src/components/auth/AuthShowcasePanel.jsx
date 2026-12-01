@@ -15,7 +15,7 @@ export function AuthShowcasePanel() {
       aria-label="Diabetes Expert System Showcase"
     >
       <img
-        src="/images/auth-system-showcase.png"
+        src="/images/auth-system-showcase.webp"
         alt="Diabetes Expert System Clinical Decision Support"
         className="w-full h-full object-cover object-center"
         loading="eager"

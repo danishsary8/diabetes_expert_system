@@ -852,7 +852,7 @@ export function ClinicalDashboard({ activeRole }) {
     <div className="w-full space-y-6">
       {/* ── Patient-first command header ────────────────────────── */}
       <section className="clinical-hero dash-fade-up relative overflow-hidden rounded-[1.5rem] border border-primary-100 bg-primary-50 text-slate-900 shadow-soft dark:border-primary-500/25 dark:bg-[#0b2944] dark:text-white">
-        <div className="clinical-hero-image pointer-events-none absolute inset-0 bg-cover bg-center" style={{ backgroundImage: "url('/images/banner2.png')" }} aria-hidden />
+        <div className="clinical-hero-image pointer-events-none absolute inset-0 bg-cover bg-center" style={{ backgroundImage: "url('/images/banner2.webp')" }} aria-hidden />
         <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-white/75 via-white/30 to-transparent dark:from-slate-950/55 dark:via-slate-950/15 dark:to-transparent" aria-hidden />
         <div className="dash-aurora absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-primary-500 via-cyan-400 to-sky-400" aria-hidden />
 

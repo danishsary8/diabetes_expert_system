@@ -37,6 +37,10 @@ export default defineConfig({
           // hoist them into a heavy chunk (e.g. clsx into vendor-charts),
           // forcing the entry to statically import it upfront.
           if (id.includes('clsx') || id.includes('tailwind-merge') || id.includes('class-variance-authority')) return 'vendor-react'
+          // Tiny store helpers shared by @base-ui (eager) and recharts (lazy).
+          // Left alone, Rollup puts them in vendor-charts and every page
+          // preloads the whole 450 KB charts chunk just for them.
+          if (id.includes('use-sync-external-store') || id.includes('/reselect/')) return 'vendor-ui'
           if (id.includes('recharts') || id.includes('d3-') || id.includes('victory-vendor') || id.includes('internmap')) return 'vendor-charts'
           if (id.includes('@xyflow')) return 'vendor-flow'
           if (id.includes('@radix-ui') || id.includes('@base-ui') || id.includes('cmdk')) return 'vendor-ui'

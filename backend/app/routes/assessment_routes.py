@@ -142,7 +142,7 @@ def next_assessment_question():
 
 
 @assessment_bp.post("/complete")
-@optional_auth
+@require_auth(permissions=["diagnosis.run"])
 def complete_assessment_endpoint():
     """Complete assessment flow and return diagnosis."""
     payload = request.get_json(silent=True) or {}
@@ -151,8 +151,10 @@ def complete_assessment_endpoint():
         answers = {k: v for k, v in payload.items() if k not in ["session_id"]}
 
     service = get_conversational_assessment_service()
-    current_user = getattr(g, "current_user", None)
-    result = service.complete_assessment(answers, current_user)
+    # This flow has no way to attach a patient, so it only evaluates and
+    # never saves: saved rows would land in the review queue unlinked.
+    # The app saves real assessments through /evaluate and /submit.
+    result = service.complete_assessment(answers, None)
     return success_response(data=result)
 
 

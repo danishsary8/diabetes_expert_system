@@ -125,6 +125,11 @@ class Config:
     # Rate limiting
     RATELIMIT_DEFAULT = os.getenv("RATELIMIT_DEFAULT", "200 per minute")
     RATELIMIT_STORAGE_URI = os.getenv("RATELIMIT_STORAGE_URI", "memory://")
+    # Reject oversized request bodies (avatars are capped at 2 MB separately).
+    MAX_CONTENT_LENGTH = int(os.getenv("MAX_CONTENT_LENGTH", str(5 * 1024 * 1024)))
+    # Number of trusted reverse proxies in front of the app. Railway adds one;
+    # with 0 the X-Forwarded-For header is ignored (safe default locally).
+    TRUSTED_PROXY_COUNT = int(os.getenv("TRUSTED_PROXY_COUNT", "1" if os.getenv("RAILWAY_ENVIRONMENT") else "0"))
 
     DB_AUTO_CREATE = _as_bool(os.getenv("DB_AUTO_CREATE"), default=False)
     SEED_DEMO_DATA = _as_bool(os.getenv("SEED_DEMO_DATA"), default=True)
