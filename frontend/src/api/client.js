@@ -104,6 +104,15 @@ api.interceptors.response.use(
 
       return api(originalRequest)
     } catch (refreshError) {
+      // Refresh tokens rotate. If another tab refreshed first, our token is
+      // now spent but that tab already stored fresh ones: use those instead
+      // of logging this tab out.
+      const latestRefresh = getRefreshToken()
+      const latestAccess = getAccessToken()
+      if (latestRefresh && latestRefresh !== refreshToken && latestAccess) {
+        originalRequest.headers.Authorization = `Bearer ${latestAccess}`
+        return api(originalRequest)
+      }
       expireSession()
       return Promise.reject(refreshError)
     } finally {

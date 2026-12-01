@@ -8,6 +8,10 @@ from app.models import DiagnosisResult, LabResult, Patient, Symptom
 from app.utils.datetime import serialize_datetime
 
 
+
+def _escape_like(text: str) -> str:
+    return text.replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_")
+
 class PatientRepository:
     def count_patients(self) -> int:
         return Patient.query.count()
@@ -103,10 +107,11 @@ class PatientRepository:
         query = Patient.query
 
         if search:
-            search_term = f"%{search.lower()}%"
+            # Match % and _ literally: they are wildcards in LIKE.
+            search_term = f"%{_escape_like(search.lower())}%"
             query = query.filter(
-                func.lower(Patient.full_name).like(search_term)
-                | func.lower(func.coalesce(Patient.phone, "")).like(search_term)
+                func.lower(Patient.full_name).like(search_term, escape="\\")
+                | func.lower(func.coalesce(Patient.phone, "")).like(search_term, escape="\\")
             )
 
         if gender:
@@ -213,10 +218,11 @@ class PatientRepository:
         query = Patient.query
 
         if search:
-            search_term = f"%{search.lower()}%"
+            # Match % and _ literally: they are wildcards in LIKE.
+            search_term = f"%{_escape_like(search.lower())}%"
             query = query.filter(
-                func.lower(Patient.full_name).like(search_term)
-                | func.lower(func.coalesce(Patient.phone, "")).like(search_term)
+                func.lower(Patient.full_name).like(search_term, escape="\\")
+                | func.lower(func.coalesce(Patient.phone, "")).like(search_term, escape="\\")
             )
 
         if gender:

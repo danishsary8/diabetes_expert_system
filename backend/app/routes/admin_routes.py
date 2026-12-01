@@ -152,7 +152,7 @@ def save_user_access_profile(user_id: int):
 
 
 @admin_bp.get('/audit-logs')
-@require_auth(permissions=['user.view'])
+@require_auth(permissions=['audit.view'])
 def list_audit_logs():
     action = request.args.get('action', default='', type=str).strip() or None
     entity_type = request.args.get('entity_type', default='', type=str).strip() or None

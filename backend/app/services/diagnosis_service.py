@@ -28,6 +28,39 @@ from app.utils.i18n import SUPPORTED_LANGUAGES, bilingual, join_bilingual, pick,
 DT = "diagnosis_texts"
 
 
+
+def _clinician_user_ids() -> list[int]:
+    """Active doctors and nurses: who hears about urgent or submitted cases."""
+    from app.models import Role, User
+
+    users = User.query.join(User.roles).filter(Role.name.in_(("doctor", "nurse")), User.is_active.is_(True)).all()
+    return [u.id for u in users]
+
+
+def _clinician_display_name(user, current_user: dict | None = None) -> str:
+    """"Dr. Lina" for doctors; nurses and others by name, never a made-up title."""
+    name = (user.name if user else None) or ((current_user or {}).get("name")) or "Your care team"
+    role_names = {r.name for r in user.roles} if user else set((current_user or {}).get("roles") or [])
+    if "doctor" in role_names and not name.lower().startswith("dr."):
+        return f"Dr. {name}"
+    return name
+
+
+def _notify(user_ids, **notification) -> None:
+    """Best-effort: a notification failure must never undo a saved result,
+    but it is logged instead of silently ignored."""
+    from flask import current_app
+
+    from app.dependencies import get_notification_repository
+
+    if not user_ids:
+        return
+    try:
+        get_notification_repository().create_many(user_ids=user_ids, **notification)
+    except Exception:
+        db.session.rollback()
+        current_app.logger.exception("Could not send notification %r", notification.get("title"))
+
 class DiagnosisService:
     ALLOWED_ASSESSMENT_MODES = {"screening", "diagnostic"}
 
@@ -141,57 +174,43 @@ class DiagnosisService:
             )
 
         if save_to_db and diagnosis_record:
-            try:
-                from app.dependencies import get_notification_repository
-                from app.models import Role
-                notif_repo = get_notification_repository()
-                patient_name = diagnosis_record.patient.full_name if diagnosis_record.patient else f"Patient #{patient_id}"
+            patient_name = diagnosis_record.patient.full_name if diagnosis_record.patient else f"Patient #{patient_id}"
+            meta = {"diagnosis_id": diagnosis_record.id, "patient_id": patient_id}
 
-                # 1. If Clinician performed this assessment, automatically alert the patient
-                if is_clinician and diagnosis_record.patient and diagnosis_record.patient.user_id:
-                    patient_user_id = diagnosis_record.patient.user_id
-                    if patient_user_id != user_id:
-                        doc_user = diagnosis_record.diagnosed_by_user
-                        doctor_name = doc_user.name if doc_user else (current_user.get("name") or "Your clinician")
-                        notif_repo.create(
-                            user_id=patient_user_id,
-                            title=f"New Assessment by Dr. {doctor_name}",
-                            message=f"Dr. {doctor_name} has completed a clinical assessment for you ({result['diagnosis']}).",
-                            type="diagnosis",
-                            link=f"/diagnosis/result?diagnosis_result_id={diagnosis_record.id}",
-                            metadata={"diagnosis_id": diagnosis_record.id, "patient_id": patient_id},
-                        )
+            # 1. A clinician assessed the patient: tell the patient.
+            if is_clinician and diagnosis_record.patient and diagnosis_record.patient.user_id:
+                patient_user_id = diagnosis_record.patient.user_id
+                if patient_user_id != user_id:
+                    by = _clinician_display_name(diagnosis_record.diagnosed_by_user, current_user)
+                    _notify(
+                        [patient_user_id],
+                        title=f"New assessment by {by}",
+                        message=f"{by} has completed a clinical assessment for you ({result['diagnosis']}).",
+                        type="diagnosis",
+                        link=f"/diagnosis/result?diagnosis_result_id={diagnosis_record.id}",
+                        metadata=meta,
+                    )
 
-                # 2. Urgent triage alerts to doctors/nurses
-                if is_urgent:
-                    doctor_role = Role.query.filter_by(name="doctor").first()
-                    nurse_role = Role.query.filter_by(name="nurse").first()
-                    clinician_users = set((doctor_role.users if doctor_role else []) + (nurse_role.users if nurse_role else []))
-                    for cl_user in clinician_users:
-                        notif_repo.create(
-                            user_id=cl_user.id,
-                            title=f"Urgent Triage Alert: {patient_name}",
-                            message=f"{patient_name} assessed with acute condition: {result['diagnosis']} ({round(result['certainty'] * 100)}% certainty).",
-                            type="urgent",
-                            link="/review",
-                            metadata={"diagnosis_id": diagnosis_record.id, "patient_id": patient_id},
-                        )
-                # 3. Patient explicitly submitted assessment to doctors
-                elif not is_clinician and submitted_to_care_team:
-                    doctor_role = Role.query.filter_by(name="doctor").first()
-                    nurse_role = Role.query.filter_by(name="nurse").first()
-                    clinician_users = set((doctor_role.users if doctor_role else []) + (nurse_role.users if nurse_role else []))
-                    for cl_user in clinician_users:
-                        notif_repo.create(
-                            user_id=cl_user.id,
-                            title=f"Review Requested: {patient_name}",
-                            message=f"{patient_name} submitted an assessment for doctor review ({result['diagnosis']}).",
-                            type="diagnosis",
-                            link="/review",
-                            metadata={"diagnosis_id": diagnosis_record.id, "patient_id": patient_id},
-                        )
-            except Exception:
-                pass
+            # 2. Urgent result: alert every clinician.
+            if is_urgent:
+                _notify(
+                    _clinician_user_ids(),
+                    title=f"Urgent triage alert: {patient_name}",
+                    message=f"{patient_name} assessed with acute condition: {result['diagnosis']} ({round(result['certainty'] * 100)}% certainty).",
+                    type="urgent",
+                    link="/review",
+                    metadata=meta,
+                )
+            # 3. The patient sent it to the care team.
+            elif not is_clinician and submitted_to_care_team:
+                _notify(
+                    _clinician_user_ids(),
+                    title=f"Review requested: {patient_name}",
+                    message=f"{patient_name} submitted an assessment for doctor review ({result['diagnosis']}).",
+                    type="diagnosis",
+                    link="/review",
+                    metadata=meta,
+                )
 
         response = dict(result)
         response["diagnosis_result_id"] = diagnosis_record.id if diagnosis_record else None
@@ -248,27 +267,16 @@ class DiagnosisService:
                     },
                 )
 
-            # Alert doctors about the submitted assessment
-            try:
-                from app.dependencies import get_notification_repository
-                from app.models import Role
-                notif_repo = get_notification_repository()
-                patient_name = result.patient.full_name if result.patient else f"Patient #{result.patient_id}"
-
-                doctor_role = Role.query.filter_by(name="doctor").first()
-                nurse_role = Role.query.filter_by(name="nurse").first()
-                clinician_users = set((doctor_role.users if doctor_role else []) + (nurse_role.users if nurse_role else []))
-                for cl_user in clinician_users:
-                    notif_repo.create(
-                        user_id=cl_user.id,
-                        title=f"Review Requested: {patient_name}",
-                        message=f"{patient_name} submitted an assessment for doctor review ({result.diagnosis}).",
-                        type="diagnosis",
-                        link="/review",
-                        metadata={"diagnosis_id": result.id, "patient_id": result.patient_id},
-                    )
-            except Exception:
-                pass
+            # Alert the care team about the submitted assessment.
+            patient_name = result.patient.full_name if result.patient else f"Patient #{result.patient_id}"
+            _notify(
+                _clinician_user_ids(),
+                title=f"Review requested: {patient_name}",
+                message=f"{patient_name} submitted an assessment for doctor review ({result.diagnosis}).",
+                type="diagnosis",
+                link="/review",
+                metadata={"diagnosis_id": result.id, "patient_id": result.patient_id},
+            )
 
             serialized = self.diagnosis_repository.serialize_result(result)
             return self._rebuild_persisted_response(serialized)
@@ -558,18 +566,18 @@ class DiagnosisService:
             )
 
         if updated.patient and updated.patient.user_id:
-            try:
-                from app.dependencies import get_notification_repository
-                get_notification_repository().create(
-                    user_id=updated.patient.user_id,
-                    title="Doctor Completed Assessment Review",
-                    message=f"Dr. Lina reviewed your recent health summary ({updated.diagnosis}) and updated your care recommendations.",
-                    type="review",
-                    link="/my-results",
-                    metadata={"diagnosis_id": updated.id, "diagnosis": updated.diagnosis},
-                )
-            except Exception:
-                pass
+            # Name whoever actually reviewed it (this used to always say "Dr. Lina").
+            from app.models import User
+
+            by = _clinician_display_name(db.session.get(User, reviewer_user_id), current_user)
+            _notify(
+                [updated.patient.user_id],
+                title="Your assessment was reviewed",
+                message=f"{by} reviewed your recent health summary ({updated.diagnosis}) and updated your care recommendations.",
+                type="review",
+                link="/my-results",
+                metadata={"diagnosis_id": updated.id, "diagnosis": updated.diagnosis},
+            )
 
         return self.diagnosis_repository.serialize_result(updated)
 

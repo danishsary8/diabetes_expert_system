@@ -29,6 +29,37 @@ class NotificationRepository:
         db.session.commit()
         return notification
 
+    def create_many(
+        self,
+        *,
+        user_ids,
+        title: str,
+        message: str,
+        type: str = "info",
+        link: str | None = None,
+        metadata: dict | None = None,
+    ) -> int:
+        """Send the same notification to several users in one commit."""
+        now = utc_now()
+        count = 0
+        for user_id in sorted(set(user_ids)):
+            db.session.add(
+                Notification(
+                    user_id=user_id,
+                    title=title.strip(),
+                    message=message.strip(),
+                    type=type.strip().lower() or "info",
+                    link=link.strip() if link else None,
+                    metadata_json=metadata or {},
+                    is_read=False,
+                    created_at=now,
+                )
+            )
+            count += 1
+        if count:
+            db.session.commit()
+        return count
+
     def get_by_id(self, notification_id: int, user_id: int) -> Notification | None:
         return Notification.query.filter_by(id=notification_id, user_id=user_id).first()
 

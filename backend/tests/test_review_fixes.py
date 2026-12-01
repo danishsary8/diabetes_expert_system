@@ -86,3 +86,51 @@ def test_demo_lock_protects_seeded_accounts(client, app, admin_auth):
 
     with app.app_context():
         assert db.session.get(User, doctor_id).is_active
+
+
+def test_review_notification_names_the_actual_reviewer(client, app, doctor_auth):
+    from app.models import Notification, Patient
+
+    with app.app_context():
+        doctor = db.session.query(User).filter_by(email="doctor@example.com").one()
+        doctor.name = "Sam Rivera"  # anyone but the old hard-coded "Lina"
+        patient_user = db.session.query(User).filter_by(email="patient@example.com").one()
+        patient = db.session.query(Patient).filter_by(user_id=patient_user.id).one()
+        result = DiagnosisResult(patient_id=patient.id, diagnosis="Prediabetes", certainty=0.9, facts_json={}, triggered_rules_json=[])
+        db.session.add(result)
+        db.session.commit()
+        result_id, patient_user_id = result.id, patient_user.id
+
+    response = client.patch(
+        f"/api/diagnosis/{result_id}/review",
+        json={"review_note": "Looks fine", "is_urgent": False},
+        headers=_headers(doctor_auth),
+    )
+    assert response.status_code == 200
+    with app.app_context():
+        note = (
+            db.session.query(Notification)
+            .filter_by(user_id=patient_user_id, type="review")
+            .order_by(Notification.id.desc())
+            .first()
+        )
+        assert note is not None
+        assert "Dr. Sam Rivera" in note.message
+        assert "Lina" not in note.message
+
+
+def test_patient_search_treats_wildcards_literally(client, app, doctor_auth):
+    with app.app_context():
+        from app.models import Patient
+
+        db.session.add(Patient(full_name="Ann_Smith", gender="female"))
+        db.session.add(Patient(full_name="AnnXSmith", gender="female"))
+        db.session.commit()
+    response = client.get("/api/patients", query_string={"search": "ann_s"}, headers=_headers(doctor_auth))
+    names = [p["full_name"] for p in response.get_json()["data"]]
+    assert "Ann_Smith" in names and "AnnXSmith" not in names
+
+
+def test_audit_logs_need_audit_permission(client, app, admin_auth, doctor_auth):
+    assert client.get("/api/admin/audit-logs", headers=_headers(admin_auth)).status_code == 200
+    assert client.get("/api/admin/audit-logs", headers=_headers(doctor_auth)).status_code == 403

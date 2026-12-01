@@ -33,3 +33,6 @@ dist/
 .cursor/
 .agents/
 .mcp.json
+
+# User uploads (avatars) — runtime data, never commit
+backend/instance/uploads/

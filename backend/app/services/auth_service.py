@@ -194,9 +194,11 @@ class AuthService:
                 if "Wrong number of segments in token" in str(e):
                     is_access_token = True
                 else:
-                    raise UnauthorizedError(f"Invalid Google credential: {e}")
+                    current_app.logger.warning("Google ID token rejected: %s", e)
+                    raise UnauthorizedError("Invalid Google credential.") from e
             except Exception as e:
-                raise UnauthorizedError(f"Failed to verify Google credential: {e}")
+                current_app.logger.warning("Google ID token check failed: %s", e)
+                raise UnauthorizedError("Could not verify your Google sign-in. Please try again.") from e
 
         if is_access_token:
             try:
@@ -228,7 +230,9 @@ class AuthService:
             except UnauthorizedError:
                 raise
             except Exception as e:
-                raise UnauthorizedError(f"Failed to verify Google credential: {e}")
+                # Network or parsing details stay in the server log.
+                current_app.logger.warning("Google access token check failed: %s", e)
+                raise UnauthorizedError("Could not verify your Google sign-in. Please try again.") from e
 
         if not id_info.get("email_verified"):
             raise UnauthorizedError("Google account email is not verified.")
@@ -499,7 +503,8 @@ class AuthService:
 
     @staticmethod
     def get_avatar_dir() -> Path:
-        avatar_dir = Path(current_app.instance_path) / "uploads" / "avatars"
+        configured = current_app.config.get("AVATAR_UPLOAD_DIR")
+        avatar_dir = Path(configured) if configured else Path(current_app.instance_path) / "uploads" / "avatars"
         avatar_dir.mkdir(parents=True, exist_ok=True)
         return avatar_dir
 

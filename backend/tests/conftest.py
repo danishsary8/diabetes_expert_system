@@ -51,6 +51,7 @@ def app(tmp_path):
         DEMO_MODE = True
         # Most admin tests edit the seeded accounts; the lock has its own test.
         DEMO_LOCK_SEEDED_ACCOUNTS = False
+        AVATAR_UPLOAD_DIR = str(tmp_path / "avatars")  # never write into the repo
         SECRET_KEY = "test-secret-key"
         CORS_ORIGINS = ["*"]
         SQLALCHEMY_DATABASE_URI = database_url

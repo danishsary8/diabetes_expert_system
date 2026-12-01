@@ -25,7 +25,7 @@ Patients answer a guided health check, a rule-based expert system shows its resu
 
 ## At a glance
 
-| 59 | 99 | 219 | 2,695 |
+| 59 | 99 | 230 | 2,695 |
 | :---: | :---: | :---: | :---: |
 | clinical rules | clinical facts | backend tests | strings, each in English and Khmer |
 
@@ -120,7 +120,7 @@ More screens (patient record, knowledge base, diabetes guide, landing page) are 
 - A guided, multi-step health check with medical input validation. Patients can answer for themselves or someone else.
 - Patient records with visits, symptoms, lab results and every past result.
 - A review queue for doctors to add notes, flag urgent cases and sign off results.
-- Treatment and care plans with goals, medication and appointments.
+- Treatment plans that doctors write for a patient, saved on the server and shown in that patient's care plan.
 
 **Knowledge base**
 - A rule editor for clinicians to create, edit and archive rules without touching code.
@@ -227,12 +227,14 @@ When `SEED_DEMO_DATA=true`, these accounts are created:
 | Nurse | nurse@example.com | `nurse123` |
 | Patient | patient@example.com | `patient123` |
 
+In demo mode (`DEMO_MODE=true`) these sign-ins are public, so admins can't edit, deactivate or change the roles of these accounts. Accounts that visitors create can still be managed normally. Set `DEMO_LOCK_SEEDED_ACCOUNTS=0` to turn this off.
+
 ---
 
 ## Testing
 
 ```bash
-# Backend (219 tests)
+# Backend (230 tests)
 cd backend && source .venv/bin/activate && pytest
 
 # Frontend tests and production build
