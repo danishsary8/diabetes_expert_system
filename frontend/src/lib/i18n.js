@@ -11,20 +11,45 @@
  * SUPPORTED_LANGUAGES, messages, normalizeLanguage, getLocaleForLanguage,
  * translate, exactTextMap, translateExact.
  */
-import enMessages from '@/locales/en.json'
-import kmMessages from '@/locales/km.json'
-import exactEnKm from '@/locales/exact-en-km.json'
 
 export const DEFAULT_LANGUAGE = 'km'
 export const LANGUAGE_STORAGE_KEY = 'app-language'
 export const SUPPORTED_LANGUAGES = ['en', 'km']
 
-export const messages = {
-  en: enMessages,
-  km: kmMessages,
+// Each language's strings (~180–360 KB) are a separate chunk, loaded on
+// demand: a visitor downloads only the language they use. `messages` and
+// `exactTextMap` are filled in place, so existing imports keep working.
+export const messages = {}
+export const exactTextMap = {}
+
+const LOADERS = {
+  en: () => import('@/locales/en.json').then((m) => {
+    messages.en = m.default
+  }),
+  // Khmer also needs the exact English→Khmer map for backend-seeded text.
+  km: () => Promise.all([import('@/locales/km.json'), import('@/locales/exact-en-km.json')]).then(([km, exact]) => {
+    messages.km = km.default
+    Object.assign(exactTextMap, exact.default)
+  }),
+}
+const pending = {}
+
+export function isLanguageLoaded(language) {
+  return Boolean(messages[normalizeLanguage(language)])
 }
 
-export const exactTextMap = exactEnKm
+/** Load a language's strings once; later calls reuse the same promise. */
+export function loadLanguage(language) {
+  const normalized = normalizeLanguage(language)
+  if (messages[normalized]) return Promise.resolve()
+  if (!pending[normalized]) {
+    pending[normalized] = LOADERS[normalized]().catch((error) => {
+      delete pending[normalized]
+      throw error
+    })
+  }
+  return pending[normalized]
+}
 
 function getNestedValue(object, path) {
   return path.split('.').reduce((value, segment) => (value == null ? undefined : value[segment]), object)
@@ -51,9 +76,11 @@ export function translate(language, key, valuesOrFallback, maybeValues) {
   const normalized = normalizeLanguage(language)
   const values = typeof valuesOrFallback === 'string' ? maybeValues : valuesOrFallback
   const fallback = typeof valuesOrFallback === 'string' ? valuesOrFallback : undefined
-  const defaultMessage = getNestedValue(messages[DEFAULT_LANGUAGE], key)
   const localizedMessage = getNestedValue(messages[normalized], key)
-  const resolved = localizedMessage ?? defaultMessage ?? fallback
+  // Both catalogs have every key (checked by `npm run check:locales`), so the
+  // other language is only a safety net when it happens to be loaded.
+  const otherMessage = localizedMessage ?? getNestedValue(messages[normalized === 'km' ? 'en' : 'km'], key)
+  const resolved = localizedMessage ?? otherMessage ?? fallback
 
   if (typeof resolved === 'string') {
     return interpolate(resolved, values)

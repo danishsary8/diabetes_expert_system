@@ -3,13 +3,17 @@ import ReactDOM from 'react-dom/client'
 import { BrowserRouter } from 'react-router-dom'
 import App from './App'
 import { AuthProvider } from '@/contexts/AuthContext'
-import { LanguageProvider } from '@/contexts/LanguageContext'
+import { LanguageProvider, getStoredLanguage } from '@/contexts/LanguageContext'
+import { loadLanguage } from '@/lib/i18n'
 import { NotificationProvider } from '@/contexts/NotificationContext'
 import { ErrorBoundary } from '@/components/ErrorBoundary'
 import { GoogleOAuthProvider } from '@react-oauth/google'
 import './styles/app.css'
 
 const googleClientId = import.meta.env.VITE_GOOGLE_CLIENT_ID || ''
+
+// Start downloading the visitor's language right away, in parallel with React.
+loadLanguage(getStoredLanguage()).catch(() => {})
 
 function GoogleAuthProviderWrapper({ children }) {
   const effectiveClientId = googleClientId || 'google-auth-disabled'
