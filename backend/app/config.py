@@ -127,7 +127,14 @@ class Config:
 
     # Rate limiting
     RATELIMIT_DEFAULT = os.getenv("RATELIMIT_DEFAULT", "200 per minute")
-    RATELIMIT_STORAGE_URI = os.getenv("RATELIMIT_STORAGE_URI", "memory://")
+    # Rate-limit counters must be shared by every gunicorn worker, or each
+    # worker counts separately (4 workers = 4x the limit). Railway's Redis
+    # add-on sets REDIS_URL; without it we fall back to per-process memory.
+    RATELIMIT_STORAGE_URI = os.getenv("RATELIMIT_STORAGE_URI") or os.getenv("REDIS_URL") or "memory://"
+    # If Redis is briefly unreachable, keep serving with in-memory limits
+    # instead of failing every request.
+    RATELIMIT_IN_MEMORY_FALLBACK_ENABLED = True
+    RATELIMIT_SWALLOW_ERRORS = True
     # Reject oversized request bodies (avatars are capped at 2 MB separately).
     MAX_CONTENT_LENGTH = int(os.getenv("MAX_CONTENT_LENGTH", str(5 * 1024 * 1024)))
     # Number of trusted reverse proxies in front of the app. Railway adds one;

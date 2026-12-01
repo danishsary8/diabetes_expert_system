@@ -250,6 +250,11 @@ def create_app(config_object=Config):
     db.init_app(app)
     migrate.init_app(app, db, directory=str(MIGRATIONS_DIR))
     limiter.init_app(app)
+    storage = str(app.config.get("RATELIMIT_STORAGE_URI") or "memory://")
+    if storage.startswith("memory"):
+        app.logger.info("Rate limits use per-process memory; set REDIS_URL to share them across workers.")
+    else:
+        app.logger.info("Rate limits use shared storage: %s", storage.split("://", 1)[0])
 
     # Ensure models are imported before migration autogeneration.
     from . import models  # noqa: F401
