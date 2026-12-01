@@ -37,7 +37,7 @@ give a score with no reason why, and doctors have no quick way to see who needs 
 shows its evidence, a review queue for doctors, and a care plan the patient can follow.
 
 **Numbers** (checked against the code): 59 clinical rules · 99 clinical facts ·
-230 backend tests passing · 2,695 strings in both English and Khmer.
+222 backend tests passing · 2,695 strings in both English and Khmer.
 
 **Future development plan**
 - Dark mode on every screen

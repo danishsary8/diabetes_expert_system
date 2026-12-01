@@ -25,7 +25,7 @@ Patients answer a guided health check, a rule-based expert system shows its resu
 
 ## At a glance
 
-| 59 | 99 | 230 | 2,695 |
+| 59 | 99 | 222 | 2,695 |
 | :---: | :---: | :---: | :---: |
 | clinical rules | clinical facts | backend tests | strings, each in English and Khmer |
 
@@ -234,10 +234,10 @@ In demo mode (`DEMO_MODE=true`) these sign-ins are public, so admins can't edit,
 ## Testing
 
 ```bash
-# Backend (230 tests)
+# Backend (222 tests)
 cd backend && source .venv/bin/activate && pytest
 
-# Frontend tests and production build
+# Frontend (43 tests) and production build
 cd frontend && npm test && npm run build
 ```
 

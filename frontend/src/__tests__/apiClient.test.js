@@ -1,0 +1,73 @@
+// @vitest-environment jsdom
+import { beforeEach, describe, expect, it, vi } from 'vitest'
+import axios from 'axios'
+import api, { AUTH_EXPIRED_EVENT, setAuthTokens } from '@/api/client'
+
+// A fake network: each call is answered by the handler for its URL.
+let handlers
+function adapter(config) {
+  const url = config.url.replace(api.defaults.baseURL, '')
+  const reply = handlers[url](config)
+  return Promise.resolve(reply).then((res) => {
+    const response = { data: res.data, status: res.status, statusText: '', headers: {}, config }
+    if (res.status >= 400) {
+      const error = new Error(`HTTP ${res.status}`)
+      error.config = config
+      error.response = response
+      throw error
+    }
+    return response
+  })
+}
+
+beforeEach(() => {
+  localStorage.clear()
+  api.defaults.adapter = adapter
+  axios.defaults.adapter = adapter
+})
+
+const ok = (data) => ({ status: 200, data: { success: true, data } })
+
+describe('login session refresh', () => {
+  it('refreshes an expired access token once and retries the request', async () => {
+    setAuthTokens('old-access', 'refresh-1')
+    const refresh = vi.fn(() => ok({ access_token: 'new-access', refresh_token: 'refresh-2' }))
+    handlers = {
+      '/auth/refresh': refresh,
+      '/patients': (config) => (config.headers.Authorization === 'Bearer new-access' ? ok(['p']) : { status: 401, data: {} }),
+    }
+    const response = await api.get('/patients')
+    expect(response.data.data).toEqual(['p'])
+    expect(refresh).toHaveBeenCalledTimes(1)
+    expect(localStorage.getItem('refresh_token')).toBe('refresh-2')
+  })
+
+  it('signs the user out when the refresh token is rejected', async () => {
+    setAuthTokens('old-access', 'refresh-1')
+    const expired = vi.fn()
+    window.addEventListener(AUTH_EXPIRED_EVENT, expired)
+    handlers = {
+      '/auth/refresh': () => ({ status: 401, data: {} }),
+      '/patients': () => ({ status: 401, data: {} }),
+    }
+    await expect(api.get('/patients')).rejects.toBeTruthy()
+    expect(expired).toHaveBeenCalled()
+    expect(localStorage.getItem('access_token')).toBeNull()
+    window.removeEventListener(AUTH_EXPIRED_EVENT, expired)
+  })
+
+  it('uses tokens another tab just stored instead of signing out', async () => {
+    setAuthTokens('old-access', 'refresh-1')
+    handlers = {
+      // Another tab already rotated refresh-1; it stored fresh tokens meanwhile.
+      '/auth/refresh': () => {
+        setAuthTokens('tab2-access', 'refresh-2')
+        return { status: 401, data: {} }
+      },
+      '/patients': (config) => (config.headers.Authorization === 'Bearer tab2-access' ? ok(['p']) : { status: 401, data: {} }),
+    }
+    const response = await api.get('/patients')
+    expect(response.data.data).toEqual(['p'])
+    expect(localStorage.getItem('access_token')).toBe('tab2-access')
+  })
+})

@@ -9,7 +9,7 @@
  *
  * Every number below was checked against the code on 27 Nov 2026:
  *   59 rules and 99 clinical facts in the seeded knowledge base,
- *   230 backend tests passing, 2,695 strings in both en.json and km.json,
+ *   222 backend tests passing, 2,695 strings in both en.json and km.json,
  *   5 built-in roles over 19 permissions.
  */
 
@@ -170,7 +170,7 @@ export const diabetesProject = {
     stats: [
       { value: 59, label: "clinical rules" },
       { value: 99, label: "clinical facts" },
-      { value: 230, label: "backend tests" },
+      { value: 222, label: "backend tests" },
       { value: 2695, label: "strings in Khmer" },
     ],
 
