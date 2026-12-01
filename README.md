@@ -237,7 +237,7 @@ In demo mode (`DEMO_MODE=true`) these sign-ins are public, so admins can't edit,
 # Backend (222 tests)
 cd backend && source .venv/bin/activate && pytest
 
-# Frontend (62 tests) and production build
+# Frontend (63 tests) and production build
 cd frontend && npm test && npm run build
 ```
 

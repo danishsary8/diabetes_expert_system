@@ -123,12 +123,20 @@ export function getTypeLabelKey(type) {
   return 'undetermined'
 }
 
+/** "Normal" / "no diabetes" results — but never "abnormal" or "not normal"
+    (clinicians can type their own diagnosis). */
+export function isReassuring(text) {
+  const d = String(text || '').toLowerCase()
+  if (/\babnormal|\bnot normal/.test(d)) return false
+  return /\bnormal\b/.test(d) || d.includes('no diabetes')
+}
+
 export function getRiskCategory(diagnosis, percent) {
   const d = String(diagnosis || '').toLowerCase()
   if (
     d.includes('no strong') ||
     d.includes('healthy') ||
-    d.includes('normal') ||
+    isReassuring(d) ||
     d.includes('low risk') ||
     d.includes('insufficient') ||
     d.includes('negative') ||
@@ -185,7 +193,7 @@ export function getPrimaryHeadline(result, percent, t, tExact) {
 
   // Reassuring results first: "normal" must never fall through to the
   // certainty-based wording below (85% sure it's normal is not an 85% signal).
-  if (diagnosis.includes('normal') || diagnosis.includes('no diabetes')) return translateKey('lowRisk', 'Low Risk of Diabetes')
+  if (isReassuring(diagnosis)) return translateKey('lowRisk', 'Low Risk of Diabetes')
   if (diagnosis.includes('emergency') || diagnosis.includes('urgent')) return translateKey('urgent', 'Urgent Diabetes Evaluation — Seek Care Now')
   if (diagnosis.includes('confirmed')) return translateKey('diabetesConfirmed', 'Diabetes Confirmed by Lab Results')
   if (diagnosis.includes('highly likely') || (diagnosis.includes('likely') && percent >= 80)) return translateKey('diabetesLikely', 'Diabetes Likely')

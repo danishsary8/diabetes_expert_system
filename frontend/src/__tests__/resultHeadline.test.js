@@ -34,3 +34,11 @@ describe('result headline and risk colour', () => {
     }
   })
 })
+
+describe('free-text diagnoses typed by clinicians', () => {
+  it('does not read "abnormal" as a normal result', () => {
+    expect(getPrimaryHeadline({ diagnosis: 'Abnormal glucose tolerance' }, 80)).toBe('Abnormal glucose tolerance')
+    expect(getRiskCategory('Abnormal glucose tolerance', 80)).not.toBe('normal')
+    expect(getRiskCategory('Fasting glucose not normal', 60)).not.toBe('normal')
+  })
+})

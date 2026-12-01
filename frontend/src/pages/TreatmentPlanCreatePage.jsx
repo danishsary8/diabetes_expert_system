@@ -608,7 +608,7 @@ export function TreatmentPlanCreatePage() {
                     className="w-full rounded-xl border border-slate-200/80 bg-slate-50/70 p-2.5 text-xs font-medium text-slate-800 focus:bg-white focus:outline-none focus:ring-1 focus:ring-primary-500 dark:border-slate-700 dark:bg-slate-800/60 dark:text-slate-100"
                     required
                   >
-                    <option value="">{patients.length ? 'Choose a patient…' : 'No patients match your search'}</option>
+                    <option value="">{!patients.length && patientQuery.trim() ? 'No patients match your search' : 'Choose a patient…'}</option>
                     {/* Keep the chosen patient selectable when a new search hides them. */}
                     {formData.patientRecordId && !patients.some((p) => String(p.id) === formData.patientRecordId) ? (
                       <option value={formData.patientRecordId}>{formData.patientName || 'Selected patient'} (#{formData.patientRecordId})</option>

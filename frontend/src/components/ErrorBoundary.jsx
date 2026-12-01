@@ -11,10 +11,11 @@ function getBoundaryText() {
   const language = normalizeLanguage(stored)
 
   return {
-    title: translate(language, 'errors.boundary.title'),
-    description: translate(language, 'errors.boundary.description'),
-    tryAgain: translate(language, 'errors.boundary.tryAgain'),
-    goHome: translate(language, 'errors.boundary.goHome'),
+    // Fallbacks: this can render before (or without) the language file.
+    title: translate(language, 'errors.boundary.title', 'Something went wrong'),
+    description: translate(language, 'errors.boundary.description', 'The page hit an unexpected error. Try again, or go back to the home page.'),
+    tryAgain: translate(language, 'errors.boundary.tryAgain', 'Try again'),
+    goHome: translate(language, 'errors.boundary.goHome', 'Go home'),
   }
 }
 

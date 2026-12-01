@@ -940,7 +940,7 @@ export function getFactLabel(key, factsMap, language, t) {
    sentence ("Which sensations Does he…") is lower-cased afterwards. */
 export function adaptSubjectGrammar(text, isOther = false, sex = null, language = 'en') {
   const adapted = adaptSubjectGrammarRaw(text, isOther, sex, language)
-  if (typeof adapted !== 'string' || language === 'km') return adapted
+  if (!isOther || typeof adapted !== 'string' || language === 'km') return adapted
   return adapted.replace(/(\w) (Does|Do|Did|Has|Have|Is|Are) (he|she|they)\b/g, (_, before, verb, who) => `${before} ${verb.toLowerCase()} ${who}`)
 }
 
@@ -1129,7 +1129,7 @@ function adaptSubjectGrammarRaw(text, isOther = false, sex = null, language = 'e
     .replace(/Are you experiencing/gi, 'Are they experiencing')
     .replace(/Are you/gi, 'Are they')
     .replace(/Did your\b/gi, 'Did their')
-      .replace(/Did you\b/gi, 'Did they')
+    .replace(/Did you\b/gi, 'Did they')
     .replace(/How much water do you drink/gi, 'How much water do they drink')
     .replace(/How many times do you wake up/gi, 'How many times do they wake up')
     .replace(/How frequently do you drink/gi, 'How frequently do they drink')
