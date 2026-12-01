@@ -935,7 +935,16 @@ export function getFactLabel(key, factsMap, language, t) {
  * Adapts second-person questions/helpers ("you / your / my") into third-person
  * ("she / her / he / his / they / their / the person") when assessing someone else.
  */
+/* Rewrites "you" questions for someone else ("Does he…", "Did her…").
+   The replacements capitalise their verb, so a phrase that lands mid-
+   sentence ("Which sensations Does he…") is lower-cased afterwards. */
 export function adaptSubjectGrammar(text, isOther = false, sex = null, language = 'en') {
+  const adapted = adaptSubjectGrammarRaw(text, isOther, sex, language)
+  if (typeof adapted !== 'string' || language === 'km') return adapted
+  return adapted.replace(/(\w) (Does|Do|Did|Has|Have|Is|Are) (he|she|they)\b/g, (_, before, verb, who) => `${before} ${verb.toLowerCase()} ${who}`)
+}
+
+function adaptSubjectGrammarRaw(text, isOther = false, sex = null, language = 'en') {
   if (!isOther || !text || typeof text !== 'string') return text
 
   if (language === 'km') {
@@ -992,7 +1001,8 @@ export function adaptSubjectGrammar(text, isOther = false, sex = null, language 
       .replace(/Are you currently/gi, 'Is she currently')
       .replace(/Are you experiencing/gi, 'Is she experiencing')
       .replace(/Are you/gi, 'Is she')
-      .replace(/Did you/gi, 'Did she')
+      .replace(/Did your\b/gi, 'Did her')
+      .replace(/Did you\b/gi, 'Did she')
       .replace(/How much water do you drink/gi, 'How much water does she drink')
       .replace(/How many times do you wake up/gi, 'How many times does she wake up')
       .replace(/How frequently do you drink/gi, 'How frequently does she drink')
@@ -1058,7 +1068,8 @@ export function adaptSubjectGrammar(text, isOther = false, sex = null, language 
       .replace(/Are you currently/gi, 'Is he currently')
       .replace(/Are you experiencing/gi, 'Is he experiencing')
       .replace(/Are you/gi, 'Is he')
-      .replace(/Did you/gi, 'Did he')
+      .replace(/Did your\b/gi, 'Did his')
+      .replace(/Did you\b/gi, 'Did he')
       .replace(/How much water do you drink/gi, 'How much water does he drink')
       .replace(/How many times do you wake up/gi, 'How many times does he wake up')
       .replace(/How frequently do you drink/gi, 'How frequently does he drink')
@@ -1117,7 +1128,8 @@ export function adaptSubjectGrammar(text, isOther = false, sex = null, language 
     .replace(/Are you currently/gi, 'Are they currently')
     .replace(/Are you experiencing/gi, 'Are they experiencing')
     .replace(/Are you/gi, 'Are they')
-    .replace(/Did you/gi, 'Did they')
+    .replace(/Did your\b/gi, 'Did their')
+      .replace(/Did you\b/gi, 'Did they')
     .replace(/How much water do you drink/gi, 'How much water do they drink')
     .replace(/How many times do you wake up/gi, 'How many times do they wake up')
     .replace(/How frequently do you drink/gi, 'How frequently do they drink')

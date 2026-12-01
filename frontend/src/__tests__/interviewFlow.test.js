@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import {
   INTERVIEW_NODES,
+  adaptSubjectGrammar,
   applicableNodes,
   buildFactsFromAnswers,
   firstOpenNode,
@@ -42,5 +43,23 @@ describe('health check question flow', () => {
       smoking: false,
       age: 52,
     })
+  })
+})
+
+describe('questions about someone else', () => {
+  it('uses the right possessive, not "Did her" for a man', () => {
+    const q = 'Did your symptoms appear rapidly over days to weeks?'
+    expect(adaptSubjectGrammar(q, true, 'male')).toBe('Did his symptoms appear rapidly over days to weeks?')
+    expect(adaptSubjectGrammar(q, true, 'female')).toBe('Did her symptoms appear rapidly over days to weeks?')
+    expect(adaptSubjectGrammar(q, true, null)).toBe('Did their symptoms appear rapidly over days to weeks?')
+  })
+
+  it('keeps a mid-sentence verb lower-case', () => {
+    expect(adaptSubjectGrammar('Which sensations do you experience during those spells?', true, 'male'))
+      .toBe('Which sensations does he experience during those spells?')
+  })
+
+  it('leaves questions for yourself unchanged', () => {
+    expect(adaptSubjectGrammar('Did you lose weight?', false, 'male')).toBe('Did you lose weight?')
   })
 })
