@@ -29,18 +29,37 @@ DT = "diagnosis_texts"
 
 
 
+# These helpers run after a result is already saved, so like _notify they
+# never raise: a failure is logged and the request still succeeds.
+
+
 def _clinician_user_ids() -> list[int]:
     """Active doctors and nurses: who hears about urgent or submitted cases."""
+    from flask import current_app
+
     from app.models import Role, User
 
-    users = User.query.join(User.roles).filter(Role.name.in_(("doctor", "nurse")), User.is_active.is_(True)).all()
-    return [u.id for u in users]
+    try:
+        users = User.query.join(User.roles).filter(Role.name.in_(("doctor", "nurse")), User.is_active.is_(True)).all()
+        return [u.id for u in users]
+    except Exception:
+        db.session.rollback()
+        current_app.logger.exception("Could not look up clinicians to notify")
+        return []
 
 
 def _clinician_display_name(user, current_user: dict | None = None) -> str:
     """"Dr. Lina" for doctors; nurses and others by name, never a made-up title."""
-    name = (user.name if user else None) or ((current_user or {}).get("name")) or "Your care team"
-    role_names = {r.name for r in user.roles} if user else set((current_user or {}).get("roles") or [])
+    from flask import current_app
+
+    fallback = (current_user or {}).get("name") or "Your care team"
+    try:
+        name = (user.name if user else None) or fallback
+        role_names = {r.name for r in user.roles} if user else set((current_user or {}).get("roles") or [])
+    except Exception:
+        db.session.rollback()
+        current_app.logger.exception("Could not look up the clinician's name")
+        return fallback
     if "doctor" in role_names and not name.lower().startswith("dr."):
         return f"Dr. {name}"
     return name
@@ -569,7 +588,12 @@ class DiagnosisService:
             # Name whoever actually reviewed it (this used to always say "Dr. Lina").
             from app.models import User
 
-            by = _clinician_display_name(db.session.get(User, reviewer_user_id), current_user)
+            try:
+                reviewer = db.session.get(User, reviewer_user_id)
+            except Exception:
+                db.session.rollback()
+                reviewer = None
+            by = _clinician_display_name(reviewer, current_user)
             _notify(
                 [updated.patient.user_id],
                 title="Your assessment was reviewed",

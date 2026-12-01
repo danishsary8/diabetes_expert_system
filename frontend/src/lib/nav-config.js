@@ -16,7 +16,7 @@ import { translate } from '@/lib/i18n'
 export const NAV_ITEMS = [
   { to: '/dashboard', labelKey: 'nav.dashboard', patientLabelKey: 'nav.patientHome', icon: LayoutDashboard, section: 'workspace' },
   { to: '/diagnosis', labelKey: 'nav.assessment', patientLabelKey: 'nav.patientAssessment', icon: Microscope, section: 'workspace', permissions: ['diagnosis.run'] },
-  { to: '/treatment-plans', labelKey: 'nav.treatmentPlans', icon: Stethoscope, section: 'workspace', notRoles: ['patient'], permissions: ['diagnosis.review_any', 'rule.view', 'patient.view'], permissionMode: 'any' },
+  { to: '/treatment-plans', labelKey: 'nav.treatmentPlans', icon: Stethoscope, section: 'workspace', notRoles: ['patient'], permissions: ['patient.view'] },
   { to: '/patients', labelKey: 'nav.patients', icon: Users, section: 'workspace', permissions: ['patient.view'] },
   { to: '/rules', labelKey: 'nav.knowledgeBase', icon: BookOpen, section: 'documents', permissions: ['rule.view'] },
   { to: '/review', labelKey: 'nav.patientReview', icon: ClipboardCheck, section: 'documents', permissions: ['diagnosis.review_any'] },

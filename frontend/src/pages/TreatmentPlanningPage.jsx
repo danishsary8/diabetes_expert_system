@@ -50,17 +50,10 @@ export function TreatmentPlanningPage() {
   const [statusFilter, setStatusFilter] = useState('all') // 'all' | 'Approved' | 'In Progress' | 'Pending'
 
   const isStaff = user?.role === 'doctor' || user?.role === 'admin' || user?.role === 'nurse'
-  const canCreatePlan =
-    user?.role === 'doctor' ||
-    user?.role === 'admin' ||
-    user?.role === 'super_admin' ||
-    user?.role === 'knowledge_manager' ||
-    user?.permissions?.includes('diagnosis.review_any') ||
-    user?.permissions?.includes('rule.manage')
+  // Same rule as the create route: writing plans needs patient.manage.
+  const canCreatePlan = user?.role !== 'nurse' && Boolean(user?.permissions?.includes('patient.manage'))
 
   // If patient, default to their own treatment plan
-  // Patients only ever receive their own plans from the server.
-  const myPlan = useMemo(() => (isStaff ? null : plans[0] || null), [isStaff, plans])
 
   const selectedPlan = useMemo(() => {
     if (selectedPlanId) {

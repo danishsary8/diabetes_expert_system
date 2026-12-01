@@ -519,7 +519,10 @@ function BmiQuestionCard({
         alt="BMI Scale and Medical Record"
         className="assessment-illustration"
         onError={(e) => {
-          if (!e.currentTarget.src.includes('bmiscale.png')) {
+          // Try the fallback once; never loop if it fails too.
+          if (e.currentTarget.dataset.fallbackTried) return
+          e.currentTarget.dataset.fallbackTried = '1'
+          if (!e.currentTarget.src.endsWith('/images/png/bmiscale.webp')) {
             e.currentTarget.src = '/images/png/bmiscale.webp'
           }
         }}
@@ -851,7 +854,10 @@ function WaistQuestionCard({
         alt="Person measuring waist"
         className="assessment-illustration assessment-illustration--bleed"
         onError={(e) => {
-          if (!e.currentTarget.src.includes('waist-measurement.png')) {
+          // Try the generic photo once; never loop if it fails too.
+          if (e.currentTarget.dataset.fallbackTried) return
+          e.currentTarget.dataset.fallbackTried = '1'
+          if (!e.currentTarget.src.endsWith('/images/png/waist-measurement.webp')) {
             e.currentTarget.src = '/images/png/waist-measurement.webp'
           }
         }}
@@ -945,8 +951,12 @@ function QuestionCard({
           className="assessment-illustration"
           loading="eager"
           onError={(e) => {
+            // `src` is absolute and fallbackImage is relative: compare the
+            // path, and only try the fallback once.
             const current = e.currentTarget.src
-            if (displayMedia?.fallbackImage && current !== displayMedia.fallbackImage) {
+            if (e.currentTarget.dataset.fallbackTried) return
+            e.currentTarget.dataset.fallbackTried = '1'
+            if (displayMedia?.fallbackImage && !current.endsWith(displayMedia.fallbackImage)) {
               e.currentTarget.src = displayMedia.fallbackImage
             }
           }}

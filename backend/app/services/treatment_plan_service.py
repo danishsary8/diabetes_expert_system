@@ -117,13 +117,16 @@ class TreatmentPlanService:
         plan = db.session.get(TreatmentPlan, plan_id)
         if not plan:
             raise NotFoundError("Treatment plan not found.")
+        changes = self._clean_details(payload)
         details = dict(plan.details_json or {})
-        details.update(self._clean_details(payload))
+        details.update(changes)
         plan.details_json = details
         if "status" in payload:
             plan.status = self._clean_status(payload.get("status"), default=plan.status)
+            changes["status"] = plan.status
         db.session.commit()
-        self._audit("treatment_plan.update", plan, current_user, {"fields": sorted(payload.keys())})
+        # Log only the fields that were applied, not whatever the client sent.
+        self._audit("treatment_plan.update", plan, current_user, {"fields": sorted(changes)})
         return self.to_dict(plan)
 
     # ---- helpers ---------------------------------------------------------

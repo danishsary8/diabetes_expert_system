@@ -134,3 +134,30 @@ def test_patient_search_treats_wildcards_literally(client, app, doctor_auth):
 def test_audit_logs_need_audit_permission(client, app, admin_auth, doctor_auth):
     assert client.get("/api/admin/audit-logs", headers=_headers(admin_auth)).status_code == 200
     assert client.get("/api/admin/audit-logs", headers=_headers(doctor_auth)).status_code == 403
+
+
+def test_notification_lookups_never_raise_after_a_save(app, monkeypatch):
+    """They run after the result is committed; a failure must not become a 500."""
+    from app.services import diagnosis_service as ds
+    from app.repositories.notification_repository import NotificationRepository
+
+    class Boom:
+        def __getattr__(self, name):
+            raise RuntimeError("database went away")
+
+    with app.test_request_context():
+        monkeypatch.setattr(User, "query", Boom())
+        assert ds._clinician_user_ids() == []
+
+        class BrokenUser:
+            @property
+            def name(self):
+                raise RuntimeError("lazy load failed")
+
+        assert ds._clinician_display_name(BrokenUser(), {"name": "Nurse Sarah"}) == "Nurse Sarah"
+
+        def explode(*args, **kwargs):
+            raise RuntimeError("insert failed")
+
+        monkeypatch.setattr(NotificationRepository, "create_many", explode)
+        ds._notify([1], title="t", message="m")  # logged, not raised

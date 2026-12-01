@@ -215,13 +215,7 @@ export function TreatmentPlanCreatePage() {
   const initialData = location.state?.initialData || {}
 
   // Verify doctor or staff authorization
-  const isDoctorOrStaff =
-    user?.role === 'doctor' ||
-    user?.role === 'admin' ||
-    user?.role === 'super_admin' ||
-    user?.role === 'knowledge_manager' ||
-    user?.permissions?.includes('diagnosis.review_any') ||
-    user?.permissions?.includes('rule.manage')
+  const isDoctorOrStaff = user?.role !== 'nurse' && Boolean(user?.permissions?.includes('patient.manage'))
 
   useEffect(() => {
     if (user && !isDoctorOrStaff) {

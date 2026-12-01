@@ -152,7 +152,7 @@ function AuthenticatedRoutes() {
         <Route
           path="/treatment-plans"
           element={(
-            <RoleGuard user={user} notRoles={['patient']} permissions={['diagnosis.review_any', 'patient.view', 'rule.view']} permissionMode="any">
+            <RoleGuard user={user} notRoles={['patient']} permissions={['patient.view']}>
               <TreatmentPlanningPage />
             </RoleGuard>
           )}
@@ -160,7 +160,7 @@ function AuthenticatedRoutes() {
         <Route
           path="/treatment-plans/create"
           element={(
-            <RoleGuard user={user} notRoles={['patient', 'nurse']} permissions={['diagnosis.review_any', 'rule.manage']} permissionMode="any">
+            <RoleGuard user={user} notRoles={['patient', 'nurse']} permissions={['patient.manage']}>
               <TreatmentPlanCreatePage />
             </RoleGuard>
           )}
