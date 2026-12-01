@@ -624,7 +624,7 @@ export function DiagnosisHistoryPage() {
                               <Stethoscope className="mt-0.5 h-4 w-4 shrink-0 text-cyan-600 dark:text-cyan-400" />
                               <div className="min-w-0 flex-1 text-xs leading-relaxed text-slate-700 dark:text-slate-300">
                                 <span className="font-bold text-slate-900 dark:text-slate-100">
-                                  {result.reviewed_by_name ? `Dr. ${result.reviewed_by_name}: ` : `${t('myResults.timeline.doctorNote', 'Doctor Note')}: `}
+                                  {result.reviewed_by_name ? `${/^dr\.?\s/i.test(result.reviewed_by_name) ? result.reviewed_by_name : `Dr. ${result.reviewed_by_name}`}: ` : `${t('myResults.timeline.doctorNote', 'Doctor Note')}: `}
                                 </span>
                                 <span className="italic">"{reviewSummary}"</span>
                               </div>

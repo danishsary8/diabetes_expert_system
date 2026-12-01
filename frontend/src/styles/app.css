@@ -1812,71 +1812,178 @@
     display: none;
   }
 
-  html.dark [class~='bg-white'] {
+  /* ── Dark-mode safety net ─────────────────────────────────────────────
+     Many components were written light-first. In dark mode these rules
+     map their light utilities to dark equivalents, but ONLY when the
+     element doesn't declare its own dark: variant for that property —
+     otherwise the net would fight it (e.g. an active chip with
+     dark:bg-white dark:text-slate-900 became dark text on near-black). */
+  html.dark [class~='bg-white']:not([class*='dark:bg-']):not([class*='dark:from-']) {
     background-color: var(--dark-surface);
   }
 
-  html.dark [class~='bg-slate-50'] {
+  html.dark [class~='bg-slate-50']:not([class*='dark:bg-']):not([class*='dark:from-']) {
     background-color: var(--dark-elevated);
   }
 
-  html.dark [class~='bg-slate-100'] {
+  html.dark [class~='bg-slate-100']:not([class*='dark:bg-']):not([class*='dark:from-']) {
     background-color: var(--dark-elevated);
   }
 
-  html.dark [class~='bg-slate-700'] {
+  html.dark [class~='bg-gray-50']:not([class*='dark:bg-']):not([class*='dark:from-']) {
+    background-color: var(--dark-elevated);
+  }
+
+  html.dark [class~='bg-gray-100']:not([class*='dark:bg-']):not([class*='dark:from-']) {
+    background-color: var(--dark-elevated);
+  }
+
+  html.dark [class~='bg-slate-700']:not([class*='dark:bg-']):not([class*='dark:from-']) {
     background-color: #17182c;
   }
 
-  html.dark [class~='bg-slate-800'] {
+  html.dark [class~='bg-slate-800']:not([class*='dark:bg-']):not([class*='dark:from-']) {
     background-color: #101020;
   }
 
-  html.dark [class~='bg-slate-900'] {
+  html.dark [class~='bg-slate-900']:not([class*='dark:bg-']):not([class*='dark:from-']) {
     background-color: #090b18;
   }
 
-  html.dark [class~='bg-slate-200'] {
+  html.dark [class~='bg-slate-200']:not([class*='dark:bg-']):not([class*='dark:from-']) {
     background-color: #25253f;
   }
 
-  html.dark [class~='text-slate-900'] {
+  html.dark :is([class~='bg-white/5'], [class~='bg-white/10'], [class~='bg-white/15'], [class~='bg-white/20'], [class~='bg-white/25'], [class~='bg-white/30'], [class~='bg-white/40'], [class~='bg-white/50'], [class~='bg-white/60'], [class~='bg-white/65'], [class~='bg-white/70'], [class~='bg-white/75'], [class~='bg-white/80'], [class~='bg-white/85'], [class~='bg-white/90'], [class~='bg-white/95'], [class~='bg-slate-50/5'], [class~='bg-slate-50/10'], [class~='bg-slate-50/15'], [class~='bg-slate-50/20'], [class~='bg-slate-50/25'], [class~='bg-slate-50/30'], [class~='bg-slate-50/40'], [class~='bg-slate-50/50'], [class~='bg-slate-50/60'], [class~='bg-slate-50/65'], [class~='bg-slate-50/70'], [class~='bg-slate-50/75'], [class~='bg-slate-50/80'], [class~='bg-slate-50/85'], [class~='bg-slate-50/90'], [class~='bg-slate-50/95'], [class~='bg-slate-100/5'], [class~='bg-slate-100/10'], [class~='bg-slate-100/15'], [class~='bg-slate-100/20'], [class~='bg-slate-100/25'], [class~='bg-slate-100/30'], [class~='bg-slate-100/40'], [class~='bg-slate-100/50'], [class~='bg-slate-100/60'], [class~='bg-slate-100/65'], [class~='bg-slate-100/70'], [class~='bg-slate-100/75'], [class~='bg-slate-100/80'], [class~='bg-slate-100/85'], [class~='bg-slate-100/90'], [class~='bg-slate-100/95'], [class~='bg-gray-50/5'], [class~='bg-gray-50/10'], [class~='bg-gray-50/15'], [class~='bg-gray-50/20'], [class~='bg-gray-50/25'], [class~='bg-gray-50/30'], [class~='bg-gray-50/40'], [class~='bg-gray-50/50'], [class~='bg-gray-50/60'], [class~='bg-gray-50/65'], [class~='bg-gray-50/70'], [class~='bg-gray-50/75'], [class~='bg-gray-50/80'], [class~='bg-gray-50/85'], [class~='bg-gray-50/90'], [class~='bg-gray-50/95']):not([class*='dark:bg-']):not([class*='dark:from-']) {
+    background-color: rgb(255 255 255 / 0.04);
+  }
+
+  html.dark :is([class~='from-white'], [class~='from-white/5'], [class~='from-white/10'], [class~='from-white/15'], [class~='from-white/20'], [class~='from-white/25'], [class~='from-white/30'], [class~='from-white/40'], [class~='from-white/50'], [class~='from-white/60'], [class~='from-white/65'], [class~='from-white/70'], [class~='from-white/75'], [class~='from-white/80'], [class~='from-white/85'], [class~='from-white/90'], [class~='from-white/95'], [class~='from-slate-50'], [class~='from-slate-50/5'], [class~='from-slate-50/10'], [class~='from-slate-50/15'], [class~='from-slate-50/20'], [class~='from-slate-50/25'], [class~='from-slate-50/30'], [class~='from-slate-50/40'], [class~='from-slate-50/50'], [class~='from-slate-50/60'], [class~='from-slate-50/65'], [class~='from-slate-50/70'], [class~='from-slate-50/75'], [class~='from-slate-50/80'], [class~='from-slate-50/85'], [class~='from-slate-50/90'], [class~='from-slate-50/95'], [class~='from-gray-50'], [class~='from-gray-50/5'], [class~='from-gray-50/10'], [class~='from-gray-50/15'], [class~='from-gray-50/20'], [class~='from-gray-50/25'], [class~='from-gray-50/30'], [class~='from-gray-50/40'], [class~='from-gray-50/50'], [class~='from-gray-50/60'], [class~='from-gray-50/65'], [class~='from-gray-50/70'], [class~='from-gray-50/75'], [class~='from-gray-50/80'], [class~='from-gray-50/85'], [class~='from-gray-50/90'], [class~='from-gray-50/95'], [class~='from-sky-50'], [class~='from-sky-50/5'], [class~='from-sky-50/10'], [class~='from-sky-50/15'], [class~='from-sky-50/20'], [class~='from-sky-50/25'], [class~='from-sky-50/30'], [class~='from-sky-50/40'], [class~='from-sky-50/50'], [class~='from-sky-50/60'], [class~='from-sky-50/65'], [class~='from-sky-50/70'], [class~='from-sky-50/75'], [class~='from-sky-50/80'], [class~='from-sky-50/85'], [class~='from-sky-50/90'], [class~='from-sky-50/95'], [class~='from-cyan-50'], [class~='from-cyan-50/5'], [class~='from-cyan-50/10'], [class~='from-cyan-50/15'], [class~='from-cyan-50/20'], [class~='from-cyan-50/25'], [class~='from-cyan-50/30'], [class~='from-cyan-50/40'], [class~='from-cyan-50/50'], [class~='from-cyan-50/60'], [class~='from-cyan-50/65'], [class~='from-cyan-50/70'], [class~='from-cyan-50/75'], [class~='from-cyan-50/80'], [class~='from-cyan-50/85'], [class~='from-cyan-50/90'], [class~='from-cyan-50/95'], [class~='from-blue-50'], [class~='from-blue-50/5'], [class~='from-blue-50/10'], [class~='from-blue-50/15'], [class~='from-blue-50/20'], [class~='from-blue-50/25'], [class~='from-blue-50/30'], [class~='from-blue-50/40'], [class~='from-blue-50/50'], [class~='from-blue-50/60'], [class~='from-blue-50/65'], [class~='from-blue-50/70'], [class~='from-blue-50/75'], [class~='from-blue-50/80'], [class~='from-blue-50/85'], [class~='from-blue-50/90'], [class~='from-blue-50/95'], [class~='from-indigo-50'], [class~='from-indigo-50/5'], [class~='from-indigo-50/10'], [class~='from-indigo-50/15'], [class~='from-indigo-50/20'], [class~='from-indigo-50/25'], [class~='from-indigo-50/30'], [class~='from-indigo-50/40'], [class~='from-indigo-50/50'], [class~='from-indigo-50/60'], [class~='from-indigo-50/65'], [class~='from-indigo-50/70'], [class~='from-indigo-50/75'], [class~='from-indigo-50/80'], [class~='from-indigo-50/85'], [class~='from-indigo-50/90'], [class~='from-indigo-50/95'], [class~='from-violet-50'], [class~='from-violet-50/5'], [class~='from-violet-50/10'], [class~='from-violet-50/15'], [class~='from-violet-50/20'], [class~='from-violet-50/25'], [class~='from-violet-50/30'], [class~='from-violet-50/40'], [class~='from-violet-50/50'], [class~='from-violet-50/60'], [class~='from-violet-50/65'], [class~='from-violet-50/70'], [class~='from-violet-50/75'], [class~='from-violet-50/80'], [class~='from-violet-50/85'], [class~='from-violet-50/90'], [class~='from-violet-50/95'], [class~='from-purple-50'], [class~='from-purple-50/5'], [class~='from-purple-50/10'], [class~='from-purple-50/15'], [class~='from-purple-50/20'], [class~='from-purple-50/25'], [class~='from-purple-50/30'], [class~='from-purple-50/40'], [class~='from-purple-50/50'], [class~='from-purple-50/60'], [class~='from-purple-50/65'], [class~='from-purple-50/70'], [class~='from-purple-50/75'], [class~='from-purple-50/80'], [class~='from-purple-50/85'], [class~='from-purple-50/90'], [class~='from-purple-50/95'], [class~='from-emerald-50'], [class~='from-emerald-50/5'], [class~='from-emerald-50/10'], [class~='from-emerald-50/15'], [class~='from-emerald-50/20'], [class~='from-emerald-50/25'], [class~='from-emerald-50/30'], [class~='from-emerald-50/40'], [class~='from-emerald-50/50'], [class~='from-emerald-50/60'], [class~='from-emerald-50/65'], [class~='from-emerald-50/70'], [class~='from-emerald-50/75'], [class~='from-emerald-50/80'], [class~='from-emerald-50/85'], [class~='from-emerald-50/90'], [class~='from-emerald-50/95'], [class~='from-green-50'], [class~='from-green-50/5'], [class~='from-green-50/10'], [class~='from-green-50/15'], [class~='from-green-50/20'], [class~='from-green-50/25'], [class~='from-green-50/30'], [class~='from-green-50/40'], [class~='from-green-50/50'], [class~='from-green-50/60'], [class~='from-green-50/65'], [class~='from-green-50/70'], [class~='from-green-50/75'], [class~='from-green-50/80'], [class~='from-green-50/85'], [class~='from-green-50/90'], [class~='from-green-50/95'], [class~='from-teal-50'], [class~='from-teal-50/5'], [class~='from-teal-50/10'], [class~='from-teal-50/15'], [class~='from-teal-50/20'], [class~='from-teal-50/25'], [class~='from-teal-50/30'], [class~='from-teal-50/40'], [class~='from-teal-50/50'], [class~='from-teal-50/60'], [class~='from-teal-50/65'], [class~='from-teal-50/70'], [class~='from-teal-50/75'], [class~='from-teal-50/80'], [class~='from-teal-50/85'], [class~='from-teal-50/90'], [class~='from-teal-50/95'], [class~='from-amber-50'], [class~='from-amber-50/5'], [class~='from-amber-50/10'], [class~='from-amber-50/15'], [class~='from-amber-50/20'], [class~='from-amber-50/25'], [class~='from-amber-50/30'], [class~='from-amber-50/40'], [class~='from-amber-50/50'], [class~='from-amber-50/60'], [class~='from-amber-50/65'], [class~='from-amber-50/70'], [class~='from-amber-50/75'], [class~='from-amber-50/80'], [class~='from-amber-50/85'], [class~='from-amber-50/90'], [class~='from-amber-50/95'], [class~='from-orange-50'], [class~='from-orange-50/5'], [class~='from-orange-50/10'], [class~='from-orange-50/15'], [class~='from-orange-50/20'], [class~='from-orange-50/25'], [class~='from-orange-50/30'], [class~='from-orange-50/40'], [class~='from-orange-50/50'], [class~='from-orange-50/60'], [class~='from-orange-50/65'], [class~='from-orange-50/70'], [class~='from-orange-50/75'], [class~='from-orange-50/80'], [class~='from-orange-50/85'], [class~='from-orange-50/90'], [class~='from-orange-50/95'], [class~='from-rose-50'], [class~='from-rose-50/5'], [class~='from-rose-50/10'], [class~='from-rose-50/15'], [class~='from-rose-50/20'], [class~='from-rose-50/25'], [class~='from-rose-50/30'], [class~='from-rose-50/40'], [class~='from-rose-50/50'], [class~='from-rose-50/60'], [class~='from-rose-50/65'], [class~='from-rose-50/70'], [class~='from-rose-50/75'], [class~='from-rose-50/80'], [class~='from-rose-50/85'], [class~='from-rose-50/90'], [class~='from-rose-50/95'], [class~='from-red-50'], [class~='from-red-50/5'], [class~='from-red-50/10'], [class~='from-red-50/15'], [class~='from-red-50/20'], [class~='from-red-50/25'], [class~='from-red-50/30'], [class~='from-red-50/40'], [class~='from-red-50/50'], [class~='from-red-50/60'], [class~='from-red-50/65'], [class~='from-red-50/70'], [class~='from-red-50/75'], [class~='from-red-50/80'], [class~='from-red-50/85'], [class~='from-red-50/90'], [class~='from-red-50/95'], [class~='from-pink-50'], [class~='from-pink-50/5'], [class~='from-pink-50/10'], [class~='from-pink-50/15'], [class~='from-pink-50/20'], [class~='from-pink-50/25'], [class~='from-pink-50/30'], [class~='from-pink-50/40'], [class~='from-pink-50/50'], [class~='from-pink-50/60'], [class~='from-pink-50/65'], [class~='from-pink-50/70'], [class~='from-pink-50/75'], [class~='from-pink-50/80'], [class~='from-pink-50/85'], [class~='from-pink-50/90'], [class~='from-pink-50/95'], [class~='from-primary-50'], [class~='from-primary-50/5'], [class~='from-primary-50/10'], [class~='from-primary-50/15'], [class~='from-primary-50/20'], [class~='from-primary-50/25'], [class~='from-primary-50/30'], [class~='from-primary-50/40'], [class~='from-primary-50/50'], [class~='from-primary-50/60'], [class~='from-primary-50/65'], [class~='from-primary-50/70'], [class~='from-primary-50/75'], [class~='from-primary-50/80'], [class~='from-primary-50/85'], [class~='from-primary-50/90'], [class~='from-primary-50/95']):not([class*='dark:bg-']):not([class*='dark:from-']) {
+    background-image: none;
+    background-color: var(--dark-surface);
+  }
+
+  html.dark :is([class~='bg-sky-50'], [class~='bg-sky-50/5'], [class~='bg-sky-50/10'], [class~='bg-sky-50/15'], [class~='bg-sky-50/20'], [class~='bg-sky-50/25'], [class~='bg-sky-50/30'], [class~='bg-sky-50/40'], [class~='bg-sky-50/50'], [class~='bg-sky-50/60'], [class~='bg-sky-50/65'], [class~='bg-sky-50/70'], [class~='bg-sky-50/75'], [class~='bg-sky-50/80'], [class~='bg-sky-50/85'], [class~='bg-sky-50/90'], [class~='bg-sky-50/95'], [class~='bg-cyan-50'], [class~='bg-cyan-50/5'], [class~='bg-cyan-50/10'], [class~='bg-cyan-50/15'], [class~='bg-cyan-50/20'], [class~='bg-cyan-50/25'], [class~='bg-cyan-50/30'], [class~='bg-cyan-50/40'], [class~='bg-cyan-50/50'], [class~='bg-cyan-50/60'], [class~='bg-cyan-50/65'], [class~='bg-cyan-50/70'], [class~='bg-cyan-50/75'], [class~='bg-cyan-50/80'], [class~='bg-cyan-50/85'], [class~='bg-cyan-50/90'], [class~='bg-cyan-50/95'], [class~='bg-blue-50'], [class~='bg-blue-50/5'], [class~='bg-blue-50/10'], [class~='bg-blue-50/15'], [class~='bg-blue-50/20'], [class~='bg-blue-50/25'], [class~='bg-blue-50/30'], [class~='bg-blue-50/40'], [class~='bg-blue-50/50'], [class~='bg-blue-50/60'], [class~='bg-blue-50/65'], [class~='bg-blue-50/70'], [class~='bg-blue-50/75'], [class~='bg-blue-50/80'], [class~='bg-blue-50/85'], [class~='bg-blue-50/90'], [class~='bg-blue-50/95'], [class~='bg-indigo-50'], [class~='bg-indigo-50/5'], [class~='bg-indigo-50/10'], [class~='bg-indigo-50/15'], [class~='bg-indigo-50/20'], [class~='bg-indigo-50/25'], [class~='bg-indigo-50/30'], [class~='bg-indigo-50/40'], [class~='bg-indigo-50/50'], [class~='bg-indigo-50/60'], [class~='bg-indigo-50/65'], [class~='bg-indigo-50/70'], [class~='bg-indigo-50/75'], [class~='bg-indigo-50/80'], [class~='bg-indigo-50/85'], [class~='bg-indigo-50/90'], [class~='bg-indigo-50/95'], [class~='bg-violet-50'], [class~='bg-violet-50/5'], [class~='bg-violet-50/10'], [class~='bg-violet-50/15'], [class~='bg-violet-50/20'], [class~='bg-violet-50/25'], [class~='bg-violet-50/30'], [class~='bg-violet-50/40'], [class~='bg-violet-50/50'], [class~='bg-violet-50/60'], [class~='bg-violet-50/65'], [class~='bg-violet-50/70'], [class~='bg-violet-50/75'], [class~='bg-violet-50/80'], [class~='bg-violet-50/85'], [class~='bg-violet-50/90'], [class~='bg-violet-50/95'], [class~='bg-purple-50'], [class~='bg-purple-50/5'], [class~='bg-purple-50/10'], [class~='bg-purple-50/15'], [class~='bg-purple-50/20'], [class~='bg-purple-50/25'], [class~='bg-purple-50/30'], [class~='bg-purple-50/40'], [class~='bg-purple-50/50'], [class~='bg-purple-50/60'], [class~='bg-purple-50/65'], [class~='bg-purple-50/70'], [class~='bg-purple-50/75'], [class~='bg-purple-50/80'], [class~='bg-purple-50/85'], [class~='bg-purple-50/90'], [class~='bg-purple-50/95'], [class~='bg-emerald-50'], [class~='bg-emerald-50/5'], [class~='bg-emerald-50/10'], [class~='bg-emerald-50/15'], [class~='bg-emerald-50/20'], [class~='bg-emerald-50/25'], [class~='bg-emerald-50/30'], [class~='bg-emerald-50/40'], [class~='bg-emerald-50/50'], [class~='bg-emerald-50/60'], [class~='bg-emerald-50/65'], [class~='bg-emerald-50/70'], [class~='bg-emerald-50/75'], [class~='bg-emerald-50/80'], [class~='bg-emerald-50/85'], [class~='bg-emerald-50/90'], [class~='bg-emerald-50/95'], [class~='bg-green-50'], [class~='bg-green-50/5'], [class~='bg-green-50/10'], [class~='bg-green-50/15'], [class~='bg-green-50/20'], [class~='bg-green-50/25'], [class~='bg-green-50/30'], [class~='bg-green-50/40'], [class~='bg-green-50/50'], [class~='bg-green-50/60'], [class~='bg-green-50/65'], [class~='bg-green-50/70'], [class~='bg-green-50/75'], [class~='bg-green-50/80'], [class~='bg-green-50/85'], [class~='bg-green-50/90'], [class~='bg-green-50/95'], [class~='bg-teal-50'], [class~='bg-teal-50/5'], [class~='bg-teal-50/10'], [class~='bg-teal-50/15'], [class~='bg-teal-50/20'], [class~='bg-teal-50/25'], [class~='bg-teal-50/30'], [class~='bg-teal-50/40'], [class~='bg-teal-50/50'], [class~='bg-teal-50/60'], [class~='bg-teal-50/65'], [class~='bg-teal-50/70'], [class~='bg-teal-50/75'], [class~='bg-teal-50/80'], [class~='bg-teal-50/85'], [class~='bg-teal-50/90'], [class~='bg-teal-50/95'], [class~='bg-amber-50'], [class~='bg-amber-50/5'], [class~='bg-amber-50/10'], [class~='bg-amber-50/15'], [class~='bg-amber-50/20'], [class~='bg-amber-50/25'], [class~='bg-amber-50/30'], [class~='bg-amber-50/40'], [class~='bg-amber-50/50'], [class~='bg-amber-50/60'], [class~='bg-amber-50/65'], [class~='bg-amber-50/70'], [class~='bg-amber-50/75'], [class~='bg-amber-50/80'], [class~='bg-amber-50/85'], [class~='bg-amber-50/90'], [class~='bg-amber-50/95'], [class~='bg-orange-50'], [class~='bg-orange-50/5'], [class~='bg-orange-50/10'], [class~='bg-orange-50/15'], [class~='bg-orange-50/20'], [class~='bg-orange-50/25'], [class~='bg-orange-50/30'], [class~='bg-orange-50/40'], [class~='bg-orange-50/50'], [class~='bg-orange-50/60'], [class~='bg-orange-50/65'], [class~='bg-orange-50/70'], [class~='bg-orange-50/75'], [class~='bg-orange-50/80'], [class~='bg-orange-50/85'], [class~='bg-orange-50/90'], [class~='bg-orange-50/95'], [class~='bg-rose-50'], [class~='bg-rose-50/5'], [class~='bg-rose-50/10'], [class~='bg-rose-50/15'], [class~='bg-rose-50/20'], [class~='bg-rose-50/25'], [class~='bg-rose-50/30'], [class~='bg-rose-50/40'], [class~='bg-rose-50/50'], [class~='bg-rose-50/60'], [class~='bg-rose-50/65'], [class~='bg-rose-50/70'], [class~='bg-rose-50/75'], [class~='bg-rose-50/80'], [class~='bg-rose-50/85'], [class~='bg-rose-50/90'], [class~='bg-rose-50/95'], [class~='bg-red-50'], [class~='bg-red-50/5'], [class~='bg-red-50/10'], [class~='bg-red-50/15'], [class~='bg-red-50/20'], [class~='bg-red-50/25'], [class~='bg-red-50/30'], [class~='bg-red-50/40'], [class~='bg-red-50/50'], [class~='bg-red-50/60'], [class~='bg-red-50/65'], [class~='bg-red-50/70'], [class~='bg-red-50/75'], [class~='bg-red-50/80'], [class~='bg-red-50/85'], [class~='bg-red-50/90'], [class~='bg-red-50/95'], [class~='bg-pink-50'], [class~='bg-pink-50/5'], [class~='bg-pink-50/10'], [class~='bg-pink-50/15'], [class~='bg-pink-50/20'], [class~='bg-pink-50/25'], [class~='bg-pink-50/30'], [class~='bg-pink-50/40'], [class~='bg-pink-50/50'], [class~='bg-pink-50/60'], [class~='bg-pink-50/65'], [class~='bg-pink-50/70'], [class~='bg-pink-50/75'], [class~='bg-pink-50/80'], [class~='bg-pink-50/85'], [class~='bg-pink-50/90'], [class~='bg-pink-50/95'], [class~='bg-primary-50'], [class~='bg-primary-50/5'], [class~='bg-primary-50/10'], [class~='bg-primary-50/15'], [class~='bg-primary-50/20'], [class~='bg-primary-50/25'], [class~='bg-primary-50/30'], [class~='bg-primary-50/40'], [class~='bg-primary-50/50'], [class~='bg-primary-50/60'], [class~='bg-primary-50/65'], [class~='bg-primary-50/70'], [class~='bg-primary-50/75'], [class~='bg-primary-50/80'], [class~='bg-primary-50/85'], [class~='bg-primary-50/90'], [class~='bg-primary-50/95'], [class~='bg-sky-100'], [class~='bg-sky-100/5'], [class~='bg-sky-100/10'], [class~='bg-sky-100/15'], [class~='bg-sky-100/20'], [class~='bg-sky-100/25'], [class~='bg-sky-100/30'], [class~='bg-sky-100/40'], [class~='bg-sky-100/50'], [class~='bg-sky-100/60'], [class~='bg-sky-100/65'], [class~='bg-sky-100/70'], [class~='bg-sky-100/75'], [class~='bg-sky-100/80'], [class~='bg-sky-100/85'], [class~='bg-sky-100/90'], [class~='bg-sky-100/95'], [class~='bg-cyan-100'], [class~='bg-cyan-100/5'], [class~='bg-cyan-100/10'], [class~='bg-cyan-100/15'], [class~='bg-cyan-100/20'], [class~='bg-cyan-100/25'], [class~='bg-cyan-100/30'], [class~='bg-cyan-100/40'], [class~='bg-cyan-100/50'], [class~='bg-cyan-100/60'], [class~='bg-cyan-100/65'], [class~='bg-cyan-100/70'], [class~='bg-cyan-100/75'], [class~='bg-cyan-100/80'], [class~='bg-cyan-100/85'], [class~='bg-cyan-100/90'], [class~='bg-cyan-100/95'], [class~='bg-blue-100'], [class~='bg-blue-100/5'], [class~='bg-blue-100/10'], [class~='bg-blue-100/15'], [class~='bg-blue-100/20'], [class~='bg-blue-100/25'], [class~='bg-blue-100/30'], [class~='bg-blue-100/40'], [class~='bg-blue-100/50'], [class~='bg-blue-100/60'], [class~='bg-blue-100/65'], [class~='bg-blue-100/70'], [class~='bg-blue-100/75'], [class~='bg-blue-100/80'], [class~='bg-blue-100/85'], [class~='bg-blue-100/90'], [class~='bg-blue-100/95'], [class~='bg-indigo-100'], [class~='bg-indigo-100/5'], [class~='bg-indigo-100/10'], [class~='bg-indigo-100/15'], [class~='bg-indigo-100/20'], [class~='bg-indigo-100/25'], [class~='bg-indigo-100/30'], [class~='bg-indigo-100/40'], [class~='bg-indigo-100/50'], [class~='bg-indigo-100/60'], [class~='bg-indigo-100/65'], [class~='bg-indigo-100/70'], [class~='bg-indigo-100/75'], [class~='bg-indigo-100/80'], [class~='bg-indigo-100/85'], [class~='bg-indigo-100/90'], [class~='bg-indigo-100/95'], [class~='bg-violet-100'], [class~='bg-violet-100/5'], [class~='bg-violet-100/10'], [class~='bg-violet-100/15'], [class~='bg-violet-100/20'], [class~='bg-violet-100/25'], [class~='bg-violet-100/30'], [class~='bg-violet-100/40'], [class~='bg-violet-100/50'], [class~='bg-violet-100/60'], [class~='bg-violet-100/65'], [class~='bg-violet-100/70'], [class~='bg-violet-100/75'], [class~='bg-violet-100/80'], [class~='bg-violet-100/85'], [class~='bg-violet-100/90'], [class~='bg-violet-100/95'], [class~='bg-purple-100'], [class~='bg-purple-100/5'], [class~='bg-purple-100/10'], [class~='bg-purple-100/15'], [class~='bg-purple-100/20'], [class~='bg-purple-100/25'], [class~='bg-purple-100/30'], [class~='bg-purple-100/40'], [class~='bg-purple-100/50'], [class~='bg-purple-100/60'], [class~='bg-purple-100/65'], [class~='bg-purple-100/70'], [class~='bg-purple-100/75'], [class~='bg-purple-100/80'], [class~='bg-purple-100/85'], [class~='bg-purple-100/90'], [class~='bg-purple-100/95'], [class~='bg-emerald-100'], [class~='bg-emerald-100/5'], [class~='bg-emerald-100/10'], [class~='bg-emerald-100/15'], [class~='bg-emerald-100/20'], [class~='bg-emerald-100/25'], [class~='bg-emerald-100/30'], [class~='bg-emerald-100/40'], [class~='bg-emerald-100/50'], [class~='bg-emerald-100/60'], [class~='bg-emerald-100/65'], [class~='bg-emerald-100/70'], [class~='bg-emerald-100/75'], [class~='bg-emerald-100/80'], [class~='bg-emerald-100/85'], [class~='bg-emerald-100/90'], [class~='bg-emerald-100/95'], [class~='bg-green-100'], [class~='bg-green-100/5'], [class~='bg-green-100/10'], [class~='bg-green-100/15'], [class~='bg-green-100/20'], [class~='bg-green-100/25'], [class~='bg-green-100/30'], [class~='bg-green-100/40'], [class~='bg-green-100/50'], [class~='bg-green-100/60'], [class~='bg-green-100/65'], [class~='bg-green-100/70'], [class~='bg-green-100/75'], [class~='bg-green-100/80'], [class~='bg-green-100/85'], [class~='bg-green-100/90'], [class~='bg-green-100/95'], [class~='bg-teal-100'], [class~='bg-teal-100/5'], [class~='bg-teal-100/10'], [class~='bg-teal-100/15'], [class~='bg-teal-100/20'], [class~='bg-teal-100/25'], [class~='bg-teal-100/30'], [class~='bg-teal-100/40'], [class~='bg-teal-100/50'], [class~='bg-teal-100/60'], [class~='bg-teal-100/65'], [class~='bg-teal-100/70'], [class~='bg-teal-100/75'], [class~='bg-teal-100/80'], [class~='bg-teal-100/85'], [class~='bg-teal-100/90'], [class~='bg-teal-100/95'], [class~='bg-amber-100'], [class~='bg-amber-100/5'], [class~='bg-amber-100/10'], [class~='bg-amber-100/15'], [class~='bg-amber-100/20'], [class~='bg-amber-100/25'], [class~='bg-amber-100/30'], [class~='bg-amber-100/40'], [class~='bg-amber-100/50'], [class~='bg-amber-100/60'], [class~='bg-amber-100/65'], [class~='bg-amber-100/70'], [class~='bg-amber-100/75'], [class~='bg-amber-100/80'], [class~='bg-amber-100/85'], [class~='bg-amber-100/90'], [class~='bg-amber-100/95'], [class~='bg-orange-100'], [class~='bg-orange-100/5'], [class~='bg-orange-100/10'], [class~='bg-orange-100/15'], [class~='bg-orange-100/20'], [class~='bg-orange-100/25'], [class~='bg-orange-100/30'], [class~='bg-orange-100/40'], [class~='bg-orange-100/50'], [class~='bg-orange-100/60'], [class~='bg-orange-100/65'], [class~='bg-orange-100/70'], [class~='bg-orange-100/75'], [class~='bg-orange-100/80'], [class~='bg-orange-100/85'], [class~='bg-orange-100/90'], [class~='bg-orange-100/95'], [class~='bg-rose-100'], [class~='bg-rose-100/5'], [class~='bg-rose-100/10'], [class~='bg-rose-100/15'], [class~='bg-rose-100/20'], [class~='bg-rose-100/25'], [class~='bg-rose-100/30'], [class~='bg-rose-100/40'], [class~='bg-rose-100/50'], [class~='bg-rose-100/60'], [class~='bg-rose-100/65'], [class~='bg-rose-100/70'], [class~='bg-rose-100/75'], [class~='bg-rose-100/80'], [class~='bg-rose-100/85'], [class~='bg-rose-100/90'], [class~='bg-rose-100/95'], [class~='bg-red-100'], [class~='bg-red-100/5'], [class~='bg-red-100/10'], [class~='bg-red-100/15'], [class~='bg-red-100/20'], [class~='bg-red-100/25'], [class~='bg-red-100/30'], [class~='bg-red-100/40'], [class~='bg-red-100/50'], [class~='bg-red-100/60'], [class~='bg-red-100/65'], [class~='bg-red-100/70'], [class~='bg-red-100/75'], [class~='bg-red-100/80'], [class~='bg-red-100/85'], [class~='bg-red-100/90'], [class~='bg-red-100/95'], [class~='bg-pink-100'], [class~='bg-pink-100/5'], [class~='bg-pink-100/10'], [class~='bg-pink-100/15'], [class~='bg-pink-100/20'], [class~='bg-pink-100/25'], [class~='bg-pink-100/30'], [class~='bg-pink-100/40'], [class~='bg-pink-100/50'], [class~='bg-pink-100/60'], [class~='bg-pink-100/65'], [class~='bg-pink-100/70'], [class~='bg-pink-100/75'], [class~='bg-pink-100/80'], [class~='bg-pink-100/85'], [class~='bg-pink-100/90'], [class~='bg-pink-100/95'], [class~='bg-primary-100'], [class~='bg-primary-100/5'], [class~='bg-primary-100/10'], [class~='bg-primary-100/15'], [class~='bg-primary-100/20'], [class~='bg-primary-100/25'], [class~='bg-primary-100/30'], [class~='bg-primary-100/40'], [class~='bg-primary-100/50'], [class~='bg-primary-100/60'], [class~='bg-primary-100/65'], [class~='bg-primary-100/70'], [class~='bg-primary-100/75'], [class~='bg-primary-100/80'], [class~='bg-primary-100/85'], [class~='bg-primary-100/90'], [class~='bg-primary-100/95']):not([class*='dark:bg-']):not([class*='dark:from-']) {
+    background-color: rgb(255 255 255 / 0.06);
+  }
+
+  html.dark [class~='text-slate-950']:not([class*='dark:text-']) {
+    color: rgb(248 250 252);
+  }
+
+  html.dark [class~='text-slate-900']:not([class*='dark:text-']) {
     color: rgb(241 245 249);
   }
 
-  html.dark [class~='text-slate-800'] {
+  html.dark [class~='text-slate-800']:not([class*='dark:text-']) {
     color: rgb(226 232 240);
   }
 
-  html.dark [class~='text-slate-700'] {
+  html.dark [class~='text-slate-700']:not([class*='dark:text-']) {
     color: rgb(203 213 225);
   }
 
-  html.dark [class~='text-slate-600'] {
+  html.dark [class~='text-slate-600']:not([class*='dark:text-']) {
     color: rgb(203 213 225);
   }
 
-  html.dark [class~='text-slate-500'] {
+  html.dark [class~='text-slate-500']:not([class*='dark:text-']) {
     color: rgb(148 163 184);
   }
 
-  html.dark [class~='border-slate-200'] {
+  html.dark [class~='text-gray-900']:not([class*='dark:text-']) {
+    color: rgb(241 245 249);
+  }
+
+  html.dark [class~='text-gray-700']:not([class*='dark:text-']) {
+    color: rgb(203 213 225);
+  }
+
+  html.dark :is([class~='text-sky-700'], [class~='text-sky-800'], [class~='text-sky-900']):not([class*='dark:text-']) {
+    color: #7dd3fc;
+  }
+
+  html.dark :is([class~='text-cyan-700'], [class~='text-cyan-800'], [class~='text-cyan-900']):not([class*='dark:text-']) {
+    color: #67e8f9;
+  }
+
+  html.dark :is([class~='text-blue-700'], [class~='text-blue-800'], [class~='text-blue-900']):not([class*='dark:text-']) {
+    color: #93c5fd;
+  }
+
+  html.dark :is([class~='text-indigo-700'], [class~='text-indigo-800'], [class~='text-indigo-900']):not([class*='dark:text-']) {
+    color: #a5b4fc;
+  }
+
+  html.dark :is([class~='text-violet-700'], [class~='text-violet-800'], [class~='text-violet-900']):not([class*='dark:text-']) {
+    color: #c4b5fd;
+  }
+
+  html.dark :is([class~='text-purple-700'], [class~='text-purple-800'], [class~='text-purple-900']):not([class*='dark:text-']) {
+    color: #d8b4fe;
+  }
+
+  html.dark :is([class~='text-emerald-700'], [class~='text-emerald-800'], [class~='text-emerald-900']):not([class*='dark:text-']) {
+    color: #6ee7b7;
+  }
+
+  html.dark :is([class~='text-green-700'], [class~='text-green-800'], [class~='text-green-900']):not([class*='dark:text-']) {
+    color: #86efac;
+  }
+
+  html.dark :is([class~='text-teal-700'], [class~='text-teal-800'], [class~='text-teal-900']):not([class*='dark:text-']) {
+    color: #5eead4;
+  }
+
+  html.dark :is([class~='text-amber-700'], [class~='text-amber-800'], [class~='text-amber-900']):not([class*='dark:text-']) {
+    color: #fcd34d;
+  }
+
+  html.dark :is([class~='text-orange-700'], [class~='text-orange-800'], [class~='text-orange-900']):not([class*='dark:text-']) {
+    color: #fdba74;
+  }
+
+  html.dark :is([class~='text-rose-700'], [class~='text-rose-800'], [class~='text-rose-900']):not([class*='dark:text-']) {
+    color: #fda4af;
+  }
+
+  html.dark :is([class~='text-red-700'], [class~='text-red-800'], [class~='text-red-900']):not([class*='dark:text-']) {
+    color: #fca5a5;
+  }
+
+  html.dark :is([class~='text-pink-700'], [class~='text-pink-800'], [class~='text-pink-900']):not([class*='dark:text-']) {
+    color: #f9a8d4;
+  }
+
+  html.dark :is([class~='text-primary-700'], [class~='text-primary-800'], [class~='text-primary-900']):not([class*='dark:text-']) {
+    color: #93c5fd;
+  }
+
+  html.dark [class~='border-slate-200']:not([class*='dark:border-']) {
     border-color: var(--dark-border);
   }
 
-  html.dark [class~='border-slate-300'] {
+  html.dark [class~='border-slate-300']:not([class*='dark:border-']) {
     border-color: var(--dark-border);
   }
 
-  html.dark [class~='border-slate-600'],
-  html.dark [class~='border-slate-700'] {
+  html.dark [class~='border-slate-100']:not([class*='dark:border-']) {
     border-color: var(--dark-border);
   }
 
-  html.dark [class~='border-slate-200']:hover,
-  html.dark [class~='border-slate-300']:hover,
-  html.dark [class~='border-slate-600']:hover,
-  html.dark [class~='border-slate-700']:hover {
+  html.dark [class~='border-gray-200']:not([class*='dark:border-']) {
+    border-color: var(--dark-border);
+  }
+
+  html.dark :is([class~='border-slate-200/5'], [class~='border-slate-200/10'], [class~='border-slate-200/15'], [class~='border-slate-200/20'], [class~='border-slate-200/25'], [class~='border-slate-200/30'], [class~='border-slate-200/40'], [class~='border-slate-200/50'], [class~='border-slate-200/60'], [class~='border-slate-200/65'], [class~='border-slate-200/70'], [class~='border-slate-200/75'], [class~='border-slate-200/80'], [class~='border-slate-200/85'], [class~='border-slate-200/90'], [class~='border-slate-200/95'], [class~='border-white/5'], [class~='border-white/10'], [class~='border-white/15'], [class~='border-white/20'], [class~='border-white/25'], [class~='border-white/30'], [class~='border-white/40'], [class~='border-white/50'], [class~='border-white/60'], [class~='border-white/65'], [class~='border-white/70'], [class~='border-white/75'], [class~='border-white/80'], [class~='border-white/85'], [class~='border-white/90'], [class~='border-white/95'], [class~='border-slate-100/5'], [class~='border-slate-100/10'], [class~='border-slate-100/15'], [class~='border-slate-100/20'], [class~='border-slate-100/25'], [class~='border-slate-100/30'], [class~='border-slate-100/40'], [class~='border-slate-100/50'], [class~='border-slate-100/60'], [class~='border-slate-100/65'], [class~='border-slate-100/70'], [class~='border-slate-100/75'], [class~='border-slate-100/80'], [class~='border-slate-100/85'], [class~='border-slate-100/90'], [class~='border-slate-100/95']):not([class*='dark:border-']) {
+    border-color: var(--dark-border);
+  }
+
+  html.dark :is([class~='border-slate-600'], [class~='border-slate-700']):not([class*='dark:border-']) {
+    border-color: var(--dark-border);
+  }
+
+  html.dark :is([class~='border-slate-200'], [class~='border-slate-300'], [class~='border-slate-600'], [class~='border-slate-700']):not([class*='dark:border-']):hover {
     border-color: var(--dark-border-hover);
   }
 
