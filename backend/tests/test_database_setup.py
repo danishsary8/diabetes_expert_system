@@ -25,6 +25,9 @@ def test_session_pooler_keeps_prepared_statements():
 
 
 def test_health_reports_active_database(app, client):
+    monitor = client.head("/health")
+    assert monitor.status_code == 200
+    assert monitor.data == b""
     data = client.get("/api/health").get_json()["data"]
     expected = make_url(app.config["SQLALCHEMY_DATABASE_URI"]).get_backend_name()
     assert data["database"] == expected
@@ -46,6 +49,9 @@ def test_health_rejects_unavailable_database(client, monkeypatch):
         raise OperationalError("query", {}, Exception("private diagnostics"))
 
     monkeypatch.setattr(db.session, "execute", fail_query)
+    monitor = client.head("/health")
+    assert monitor.status_code == 503
+    assert monitor.data == b""
     for path in ("/health", "/api/health"):
         response = client.get(path)
         assert response.status_code == 503

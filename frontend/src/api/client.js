@@ -51,13 +51,47 @@ function expireSession() {
   window.dispatchEvent(new Event(AUTH_EXPIRED_EVENT))
 }
 
+function storedAccountId() {
+  try {
+    return JSON.parse(localStorage.getItem('user'))?.id ?? null
+  } catch {
+    return null
+  }
+}
+
 api.interceptors.request.use((config) => {
+  config._accountId = storedAccountId()
   const token = getAccessToken()
   if (token) {
     config.headers.Authorization = `Bearer ${token}`
   }
   return config
 })
+
+// Share the entire rotation (including storage and expiry), not just the POST.
+async function refreshSession(refreshToken) {
+  let response
+  try {
+    response = await axios.post(
+      `${api.defaults.baseURL}/auth/refresh`,
+      { refresh_token: refreshToken },
+      { timeout: api.defaults.timeout },
+    )
+  } catch (error) {
+    // Another tab may already have rotated the single-use refresh token.
+    if (getRefreshToken() !== refreshToken) {
+      if (getRefreshToken() && getAccessToken()) return
+      throw error
+    }
+    if ([400, 401, 403].includes(error.response?.status)) expireSession()
+    throw error
+  }
+  // Never restore a session that was signed out while refresh was pending.
+  if (getRefreshToken() !== refreshToken) return
+  const data = getApiData(response)
+  setAuthTokens(data.access_token, data.refresh_token)
+  if (data.user) localStorage.setItem('user', JSON.stringify(data.user))
+}
 
 let refreshPromise = null
 
@@ -79,7 +113,7 @@ api.interceptors.response.use(
       }
     }
 
-    if (!originalRequest || status !== 401) {
+    if (!originalRequest || status !== 401 || originalRequest.signal?.aborted) {
       return Promise.reject(error)
     }
 
@@ -89,54 +123,30 @@ api.interceptors.response.use(
       return Promise.reject(error)
     }
 
+    if (originalRequest._accountId !== storedAccountId()) throw error
+    originalRequest._retry = true
+    const access = getAccessToken()
+    // A concurrent request may already have rotated the rejected token.
+    if (access && originalRequest.headers.Authorization !== `Bearer ${access}`) {
+      return api(originalRequest)
+    }
+
     const refreshToken = getRefreshToken()
     if (!refreshToken) {
-      expireSession()
-      return Promise.reject(error)
+      if (access) expireSession()
+      throw error
     }
 
-    originalRequest._retry = true
-
-    try {
-      if (!refreshPromise) {
-        refreshPromise = axios.post(
-          `${api.defaults.baseURL}/auth/refresh`,
-          { refresh_token: refreshToken },
-          { timeout: api.defaults.timeout },
-        )
-      }
-
-      const refreshResponse = await refreshPromise
-      const refreshData = getApiData(refreshResponse)
-      setAuthTokens(refreshData.access_token, refreshData.refresh_token)
-      if (refreshData.user) {
-        localStorage.setItem('user', JSON.stringify(refreshData.user))
-      }
-
-      const accessToken = getAccessToken()
-      if (accessToken) {
-        originalRequest.headers.Authorization = `Bearer ${accessToken}`
-      }
-
-      return api(originalRequest)
-    } catch (refreshError) {
-      // Refresh tokens rotate. If another tab refreshed first, our token is
-      // now spent but that tab already stored fresh ones: use those instead
-      // of logging this tab out.
-      const latestRefresh = getRefreshToken()
-      const latestAccess = getAccessToken()
-      if (latestRefresh && latestRefresh !== refreshToken && latestAccess) {
-        originalRequest.headers.Authorization = `Bearer ${latestAccess}`
-        return api(originalRequest)
-      }
-      // A timeout or service outage does not establish that the token is invalid.
-      if ([400, 401, 403].includes(refreshError.response?.status)) {
-        expireSession()
-      }
-      return Promise.reject(refreshError)
-    } finally {
-      refreshPromise = null
+    if (!refreshPromise) {
+      refreshPromise = refreshSession(refreshToken).finally(() => {
+        refreshPromise = null
+      })
     }
+    await refreshPromise
+    if (originalRequest.signal?.aborted || originalRequest._accountId !== storedAccountId() || !getAccessToken()) {
+      throw error
+    }
+    return api(originalRequest)
   },
 )
 

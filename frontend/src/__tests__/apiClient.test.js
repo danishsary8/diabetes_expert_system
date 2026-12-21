@@ -98,3 +98,41 @@ it('recovers from a temporary database failure and stops after one retry', async
   await expect(load()).rejects.toThrow('HTTP 503')
   expect(read).toHaveBeenCalledTimes(4)
 })
+
+it('expires the session once when notifications and dashboard share a rejected refresh', async () => {
+  setAuthTokens('old-access', 'old-refresh')
+  const expired = vi.fn()
+  const refresh = vi.fn(() => ({ status: 401 }))
+  handlers = {
+    '/notifications': () => ({ status: 401 }),
+    '/diagnosis/mine': () => ({ status: 401 }),
+    '/auth/refresh': refresh,
+  }
+  window.addEventListener(AUTH_EXPIRED_EVENT, expired)
+  try {
+    const results = await Promise.allSettled([api.get('/notifications'), api.get('/diagnosis/mine')])
+    expect(results.map(r => r.status)).toEqual(['rejected', 'rejected'])
+    expect(refresh).toHaveBeenCalledTimes(1)
+    expect(expired).toHaveBeenCalledTimes(1)
+    expect(localStorage.getItem('refresh_token')).toBeNull()
+  } finally {
+    window.removeEventListener(AUTH_EXPIRED_EVENT, expired)
+  }
+})
+
+it('reuses the rotated access token for a late dashboard 401', async () => {
+  setAuthTokens('old-access', 'old-refresh')
+  let release
+  const delayed = new Promise(resolve => { release = resolve })
+  const refresh = vi.fn(() => ok({ access_token: 'rotated', refresh_token: 'new-refresh' }))
+  handlers = {
+    '/notifications': config => config.headers.Authorization === 'Bearer rotated' ? ok([]) : { status: 401 },
+    '/diagnosis/mine': config => config.headers.Authorization === 'Bearer rotated' ? ok([]) : delayed,
+    '/auth/refresh': refresh,
+  }
+  const dashboard = api.get('/diagnosis/mine')
+  await api.get('/notifications')
+  release({ status: 401 })
+  expect((await dashboard).data.data).toEqual([])
+  expect(refresh).toHaveBeenCalledTimes(1)
+})

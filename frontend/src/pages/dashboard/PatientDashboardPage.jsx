@@ -37,7 +37,7 @@ import {
   Cigarette,
   Armchair,
 } from 'lucide-react'
-import api, { getApiData, getApiErrorMessage } from '@/api/client'
+import api, { getApiData } from '@/api/client'
 import { ErrorAlert, DashboardSkeleton } from '@/components/ui'
 import { useAuth } from '@/contexts/AuthContext'
 import { useLanguage } from '@/contexts/LanguageContext'
@@ -49,6 +49,11 @@ import { useChartPalette } from '@/components/patient/patient-palette'
 // ============================================================================
 // CONSTANTS & TARGET CLINICAL THRESHOLDS
 // ============================================================================
+const SUMMARY_SLOW_MS = 4000
+// A sleeping Render worker can take 50+ seconds to start. Offer recovery
+// early, but let a cold request finish within one shared time budget.
+const DASHBOARD_READ_MS = 65000
+const SUMMARY_DEADLINE_MS = 75000
 const TARGET_GLUCOSE_MIN = 80
 const TARGET_GLUCOSE_MAX = 130
 
@@ -170,9 +175,8 @@ export function PatientDashboardPage() {
   const { t, language } = useLanguage()
   const locale = getLocaleForLanguage(language)
   const [patientResults, setPatientResults] = useState([])
-  const [loading, setLoading] = useState(true)
+  const [summaryState, setSummaryState] = useState('loading')
   const [attempt, setAttempt] = useState(0)
-  const [error, setError] = useState('')
 
   // Calendar week offset (0 = current week)
   const [weekOffset, setWeekOffset] = useState(0)
@@ -184,43 +188,52 @@ export function PatientDashboardPage() {
   // Timeline category filter
   const [timelineFilter, setTimelineFilter] = useState('all')
 
-  // Load patient clinical records
+  // Axios timeouts restart on replay. Bound the whole read, including any
+  // shared token refresh, without cancelling refresh for other requests.
   useEffect(() => {
-    let cancelled = false
-
     const controller = new AbortController()
-    async function loadPatientResults() {
-      setLoading(true)
-      setError('')
-      try {
-        const response = await api.get('/diagnosis/mine', { params: { view: 'dashboard', limit: 1 }, retryDashboardRead: true, signal: controller.signal })
-        if (!cancelled) {
-          setPatientResults(getApiData(response) || [])
-        }
-      } catch (err) {
-        if (!cancelled) {
-          setError(getApiErrorMessage(err, t('patientDashboard.errors.loadFailed', 'Failed to load records')))
-        }
-      } finally {
-        if (!cancelled) {
-          setLoading(false)
-        }
-      }
+    const { signal } = controller
+    setSummaryState('loading')
+    const slow = setTimeout(() => setSummaryState('slow'), SUMMARY_SLOW_MS)
+    const deadline = setTimeout(() => {
+      controller.abort()
+      setSummaryState('timeout')
+    }, SUMMARY_DEADLINE_MS)
+    function clearTimers() {
+      clearTimeout(slow)
+      clearTimeout(deadline)
     }
 
-    loadPatientResults()
+    api.get('/diagnosis/mine', {
+      params: { view: 'dashboard', limit: 1 },
+      timeout: DASHBOARD_READ_MS,
+      retryDashboardRead: true,
+      signal,
+    }).then(response => {
+      if (signal.aborted) return
+      const results = getApiData(response)
+      if (!Array.isArray(results)) {
+        setSummaryState('failed')
+        return
+      }
+      setPatientResults(results)
+      setSummaryState('ready')
+    }).catch(() => {
+      if (!signal.aborted) setSummaryState('failed')
+    }).finally(clearTimers)
+
     return () => {
-      cancelled = true
+      clearTimers()
       controller.abort()
     }
-  }, [t, attempt])
+  }, [attempt])
 
   // Health profile (risk factors captured during profile setup)
   const [profile, setProfile] = useState(null)
   useEffect(() => {
     let cancelled = false
     const controller = new AbortController()
-    api.get('/patients/mine', { retryDashboardRead: true, signal: controller.signal })
+    api.get('/patients/mine', { timeout: DASHBOARD_READ_MS, retryDashboardRead: true, signal: controller.signal })
       .then((response) => {
         if (!cancelled) setProfile(getApiData(response) || null)
       })
@@ -435,16 +448,21 @@ export function PatientDashboardPage() {
   const isFemale = (profile?.gender || facts.gender) === 'female'
   const waistPreset = isFemale ? RANGE_PRESETS.waistFemale : RANGE_PRESETS.waistMale
 
-  if (loading && !patientResults.length) {
-    return <DashboardSkeleton />
-  }
+  if (summaryState === 'loading') return <DashboardSkeleton />
 
-  if (error) {
+  if (summaryState !== 'ready') {
+    const message = summaryState === 'timeout'
+      ? t('patientDashboard.errors.timeout', 'Your latest assessment did not load in time. Please try again.')
+      : t('patientDashboard.errors.loadFailed', 'Failed to load your dashboard data')
     return (
       <div className="space-y-4">
-        <ErrorAlert message={error} />
+        {summaryState === 'slow' ? (
+          <p role="status">{t('patientDashboard.slow', 'Your latest assessment is taking longer than usual. You can wait or try again.')}</p>
+        ) : (
+          <ErrorAlert message={message} />
+        )}
         <button type="button" className="rounded-lg bg-teal-700 px-4 py-2 text-white" onClick={() => setAttempt(n => n + 1)}>
-          {language === 'km' ? 'ព្យាយាមម្ដងទៀត' : 'Try again'}
+          {t('patientDashboard.retry', 'Try again')}
         </button>
       </div>
     )
