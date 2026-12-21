@@ -126,3 +126,16 @@ def test_history_list_keeps_recommendations(client):
     row = rows[0]
     assert row["diagnosis"]
     assert row["recommendation"]
+
+
+def test_dashboard_only_returns_latest_summary(client, patient_auth):
+    headers = {"Authorization": f"Bearer {patient_auth['access_token']}"}
+    for _ in range(2):
+        _run_classic_symptom_assessment(client, headers)
+    url = "/api/diagnosis/mine"
+    history = client.get(url, headers=headers).get_json()["data"]
+    assert len(history) >= 2
+    response = client.get(url + "?view=dashboard", headers=headers)
+    assert response.status_code == 200
+    fields = ("id", "created_at", "facts", "is_urgent", "diagnosis", "certainty", "recommendation")
+    assert response.get_json()["data"] == [{key: history[0][key] for key in fields}]

@@ -95,8 +95,15 @@ def _engine_options(url: str) -> dict:
         "max_overflow": int(os.getenv("DB_MAX_OVERFLOW", "10")),
         "pool_pre_ping": True,
     }
-    if _uses_transaction_pooler(url):
-        options["connect_args"] = {"prepare_threshold": None}
+    if url.startswith("postgresql"):
+        # Bound new connections in the request pool as well as the startup probe.
+        connect_args = {}
+        if "connect_timeout" not in make_url(url).query:
+            connect_args["connect_timeout"] = int(os.getenv("DB_CONNECT_TIMEOUT", "10"))
+        if _uses_transaction_pooler(url):
+            connect_args["prepare_threshold"] = None
+        if connect_args:
+            options["connect_args"] = connect_args
     return options
 
 

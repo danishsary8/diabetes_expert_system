@@ -301,6 +301,15 @@ class DiagnosisService(DiagnosisInputMixin, DiagnosisPresentationMixin):
         eval_payload["submitted_to_care_team"] = True
         return self.evaluate(eval_payload, current_user=current_user)
 
+    def latest_dashboard_results(self, current_user: dict) -> list[dict]:
+        patient_id = self._resolve_patient_id(payload={}, current_user=current_user, user_roles={"patient"})
+        result = self.diagnosis_repository.latest_dashboard_result(patient_id)
+        if result is None:
+            return []
+        if result["recommendation"]:
+            result["recommendation"] = rewrite_recommendation(str(result["recommendation"]))
+        return [result]
+
     def list_my_results(self, current_user: dict, limit: int = 100) -> list[dict]:
         patient_id = self._resolve_patient_id(payload={}, current_user=current_user, user_roles={"patient"})
         safe_limit = min(max(1, int(limit or 100)), 200)

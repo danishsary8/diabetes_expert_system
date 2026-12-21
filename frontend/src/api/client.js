@@ -87,7 +87,11 @@ api.interceptors.response.use(
 
     try {
       if (!refreshPromise) {
-        refreshPromise = axios.post(`${api.defaults.baseURL}/auth/refresh`, { refresh_token: refreshToken })
+        refreshPromise = axios.post(
+          `${api.defaults.baseURL}/auth/refresh`,
+          { refresh_token: refreshToken },
+          { timeout: api.defaults.timeout },
+        )
       }
 
       const refreshResponse = await refreshPromise
@@ -113,7 +117,10 @@ api.interceptors.response.use(
         originalRequest.headers.Authorization = `Bearer ${latestAccess}`
         return api(originalRequest)
       }
-      expireSession()
+      // A timeout or service outage does not establish that the token is invalid.
+      if ([400, 401, 403].includes(refreshError.response?.status)) {
+        expireSession()
+      }
       return Promise.reject(refreshError)
     } finally {
       refreshPromise = null

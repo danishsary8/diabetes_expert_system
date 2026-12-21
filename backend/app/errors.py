@@ -1,6 +1,7 @@
 from dataclasses import dataclass
 
 from flask import current_app, jsonify
+from sqlalchemy.exc import OperationalError, TimeoutError as PoolTimeout
 from werkzeug.exceptions import HTTPException
 
 
@@ -59,6 +60,13 @@ def register_error_handlers(app):
     @app.errorhandler(HTTPException)
     def handle_http_error(error: HTTPException):
         return jsonify(_error_payload(code=error.name.lower().replace(" ", "_"), message=error.description)), error.code
+
+    @app.errorhandler(PoolTimeout)
+    @app.errorhandler(OperationalError)
+    def handle_database_failure(error):
+        # SQLAlchemy exception messages can include sensitive query parameters.
+        current_app.logger.error("Database request failed (%s)", type(error).__name__)
+        return jsonify(_error_payload("database_unavailable", "Database unavailable. Please try again.")), 503
 
     @app.errorhandler(Exception)
     def handle_unexpected_error(error: Exception):

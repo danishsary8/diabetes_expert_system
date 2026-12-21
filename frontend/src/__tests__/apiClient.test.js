@@ -71,3 +71,18 @@ describe('login session refresh', () => {
     expect(localStorage.getItem('access_token')).toBe('tab2-access')
   })
 })
+
+it('bounds refresh time and allows retry after a temporary outage', async () => {
+  setAuthTokens('old-access', 'refresh-1')
+  const refresh = vi.fn()
+    .mockReturnValueOnce({ status: 503, data: {} })
+    .mockReturnValueOnce(ok({ access_token: 'new-access', refresh_token: 'refresh-2' }))
+  handlers = {
+    '/auth/refresh': refresh,
+    '/patients': config => config.headers.Authorization === 'Bearer new-access' ? ok(['p']) : { status: 401, data: {} },
+  }
+  await expect(api.get('/patients')).rejects.toThrow('HTTP 503')
+  expect(refresh.mock.calls[0][0].timeout).toBe(api.defaults.timeout)
+  expect(localStorage.getItem('refresh_token')).toBe('refresh-1')
+  expect((await api.get('/patients')).data.data).toEqual(['p'])
+})

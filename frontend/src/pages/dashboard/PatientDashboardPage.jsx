@@ -170,7 +170,8 @@ export function PatientDashboardPage() {
   const { t, language } = useLanguage()
   const locale = getLocaleForLanguage(language)
   const [patientResults, setPatientResults] = useState([])
-  const [loading, setLoading] = useState(false)
+  const [loading, setLoading] = useState(true)
+  const [attempt, setAttempt] = useState(0)
   const [error, setError] = useState('')
 
   // Calendar week offset (0 = current week)
@@ -187,11 +188,12 @@ export function PatientDashboardPage() {
   useEffect(() => {
     let cancelled = false
 
+    const controller = new AbortController()
     async function loadPatientResults() {
       setLoading(true)
       setError('')
       try {
-        const response = await api.get('/diagnosis/mine')
+        const response = await api.get('/diagnosis/mine', { params: { view: 'dashboard', limit: 1 }, signal: controller.signal })
         if (!cancelled) {
           setPatientResults(getApiData(response) || [])
         }
@@ -209,8 +211,9 @@ export function PatientDashboardPage() {
     loadPatientResults()
     return () => {
       cancelled = true
+      controller.abort()
     }
-  }, [t])
+  }, [t, attempt])
 
   // Health profile (risk factors captured during profile setup)
   const [profile, setProfile] = useState(null)
@@ -434,9 +437,19 @@ export function PatientDashboardPage() {
     return <DashboardSkeleton />
   }
 
+  if (error) {
+    return (
+      <div className="space-y-4">
+        <ErrorAlert message={error} />
+        <button type="button" className="rounded-lg bg-teal-700 px-4 py-2 text-white" onClick={() => setAttempt(n => n + 1)}>
+          {language === 'km' ? 'ព្យាយាមម្ដងទៀត' : 'Try again'}
+        </button>
+      </div>
+    )
+  }
+
   return (
     <div className="min-w-0 pb-10">
-      <ErrorAlert message={error} />
 
       {/* ================================================================ */}
       {/* TODAY HERO — greeting, next step, and the fasting-glucose ribbon  */}

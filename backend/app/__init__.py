@@ -4,9 +4,10 @@ import sys
 from contextlib import contextmanager
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
+from time import monotonic
 
 import click
-from flask import Flask
+from flask import Flask, g, request
 from flask_cors import CORS
 from sqlalchemy import create_engine, inspect, text
 from sqlalchemy.engine import make_url
@@ -46,6 +47,24 @@ def _configure_logging(app: Flask):
     app.logger.handlers.clear()
     app.logger.addHandler(stream_handler)
     app.logger.setLevel(log_level)
+
+    @app.before_request
+    def start_request_timer():
+        g.request_started = monotonic()
+
+    @app.after_request
+    def log_slow_or_failed_requests(response):
+        started = getattr(g, "request_started", None)
+        if started is None:
+            return response
+        elapsed_ms = (monotonic() - started) * 1000
+        if elapsed_ms >= 1000 or response.status_code >= 500:
+            # The endpoint name excludes patient IDs, query strings and request bodies.
+            app.logger.warning(
+                "endpoint=%s method=%s status=%d duration_ms=%.0f",
+                request.endpoint, request.method, response.status_code, elapsed_ms,
+            )
+        return response
 
     # Quiet noisy loggers
     logging.getLogger("sqlalchemy.engine").setLevel(logging.WARNING)
@@ -316,6 +335,12 @@ def create_app(config_object=Config):
     @app.get("/health")
     @app.get("/api/health")
     def health():
+        # A live Flask process can still have an unreachable or uninitialized DB.
+        try:
+            db.session.execute(text("SELECT id FROM users LIMIT 1")).first()
+        except SQLAlchemyError as exc:
+            app.logger.warning("Database readiness failed (%s)", type(exc).__name__)
+            return {"success": False, "data": {"status": "unavailable"}}, 503
         return success_response(
             data={
                 "status": "ok",

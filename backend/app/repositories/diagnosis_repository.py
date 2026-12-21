@@ -88,6 +88,34 @@ class DiagnosisRepository:
         db.session.commit()
         return result
 
+    def latest_dashboard_result(self, patient_id: int) -> dict | None:
+        # Avoid loading history, explanation traces and clinician relationships on Home.
+        row = (
+            db.session.query(
+                DiagnosisResult.id,
+                DiagnosisResult.created_at,
+                DiagnosisResult.facts_json,
+                DiagnosisResult.is_urgent,
+                DiagnosisResult.diagnosis,
+                DiagnosisResult.certainty,
+                DiagnosisResult.recommendation,
+            )
+            .filter(DiagnosisResult.patient_id == patient_id)
+            .order_by(DiagnosisResult.created_at.desc(), DiagnosisResult.id.desc())
+            .first()
+        )
+        if row is None:
+            return None
+        return {
+            "id": row.id,
+            "created_at": serialize_datetime(row.created_at),
+            "facts": row.facts_json,
+            "is_urgent": bool(row.is_urgent),
+            "diagnosis": row.diagnosis,
+            "certainty": float(row.certainty),
+            "recommendation": row.recommendation,
+        }
+
     def list_by_patient_id(self, patient_id: int, limit: int = 100) -> list[dict]:
         rows = (
             DiagnosisResult.query.options(

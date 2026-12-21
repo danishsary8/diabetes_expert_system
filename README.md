@@ -25,7 +25,7 @@ Patients answer a guided health check, a rule-based expert system shows its resu
 
 ## At a glance
 
-| 59 | 99 | 222 | 2,695 |
+| 59 | 99 | 234 | 2,695 |
 | :---: | :---: | :---: | :---: |
 | clinical rules | clinical facts | backend tests | strings, each in English and Khmer |
 
@@ -181,7 +181,7 @@ DATABASE_URL=postgresql+psycopg://postgres.[PROJECT-REF]:[PASSWORD]@aws-0-[REGIO
 FLASK_RUN_PORT=5001
 ```
 
-Start the API (with `DB_AUTO_CREATE=1`, the default, the first run creates the tables and seeds demo data):
+For a new local demo database, keep `DB_AUTO_CREATE=1` and `SEED_DEMO_DATA=1` from the example file. Without an explicit setting, automatic table creation is disabled. Use migrations for an existing database. Start the API with the following command.
 
 ```bash
 python run.py
@@ -231,20 +231,26 @@ In demo mode (`DEMO_MODE=true`) these sign-ins are public, so admins can't edit,
 
 ---
 
+## Diagnosing dashboard delays
+
+Check `GET /api/health` on the Flask host. A 200 response confirms that the app can query the users table. A 503 indicates that the database or table is unavailable. Check connectivity, migrations and connection limits before restarting workers.
+
+The patient dashboard requests `GET /api/diagnosis/mine?view=dashboard&limit=1` with a bearer token. It returns zero or one summary. The full history remains available from `/api/diagnosis/mine`. If loading stalls, compare browser network timings with Flask log entries containing `endpoint`, `status` and `duration_ms`. Flask logs these fields for requests taking at least one second and for 5xx responses. A delay before the request reaches Flask will not appear in that timer. Keep tokens and patient data out of shared logs.
+
 ## Testing
 
 ```bash
-# Backend (222 tests)
-cd backend && source .venv/bin/activate && pytest
+# From the repository root
+(cd backend && .venv/bin/python -m pytest)
 
-# Frontend (63 tests) and production build
-cd frontend && npm test && npm run build
+# Frontend tests and production build
+(cd frontend && npm test && npm run build)
 ```
 
 To run the backend suite against a real PostgreSQL, point `TEST_DATABASE_URL` at a **throwaway** database (its `public` schema is dropped and recreated for every test):
 
 ```bash
-TEST_DATABASE_URL=postgresql://user:pass@127.0.0.1:6543/test_db pytest tests
+(cd backend && TEST_DATABASE_URL=postgresql://user:pass@127.0.0.1:6543/test_db .venv/bin/python -m pytest tests)
 ```
 
 ---

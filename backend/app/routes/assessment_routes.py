@@ -45,6 +45,8 @@ def submit_assessment_to_care_team():
 def get_my_assessments():
     """List assessment results for the current patient user."""
     limit = min(max(1, request.args.get("limit", default=100, type=int)), 200)
+    if request.args.get("view") == "dashboard":
+        return success_response(data=get_diagnosis_service().latest_dashboard_results(g.current_user))
     results = get_diagnosis_service().list_my_results(g.current_user, limit=limit)
     return success_response(data=results)
 
