@@ -5,6 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
+    "prebuild": "node scripts/check-production-api.mjs",
     "build": "vite build",
     "preview": "vite preview",
     "check:locales": "node scripts/check-locale-parity.js",
