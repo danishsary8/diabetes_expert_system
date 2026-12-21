@@ -37,8 +37,8 @@ import {
   Cigarette,
   Armchair,
 } from 'lucide-react'
-import api, { getApiData } from '@/api/client'
-import { ErrorAlert, DashboardSkeleton } from '@/components/ui'
+import api, { STARTUP_READ_MS, getApiData } from '@/api/client'
+import { ErrorAlert } from '@/components/ui'
 import { useAuth } from '@/contexts/AuthContext'
 import { useLanguage } from '@/contexts/LanguageContext'
 import { getLocaleForLanguage } from '@/lib/i18n'
@@ -52,7 +52,6 @@ import { useChartPalette } from '@/components/patient/patient-palette'
 const SUMMARY_SLOW_MS = 4000
 // A sleeping Render worker can take 50+ seconds to start. Offer recovery
 // early, but let a cold request finish within one shared time budget.
-const DASHBOARD_READ_MS = 65000
 const SUMMARY_DEADLINE_MS = 75000
 const TARGET_GLUCOSE_MIN = 80
 const TARGET_GLUCOSE_MAX = 130
@@ -206,7 +205,7 @@ export function PatientDashboardPage() {
 
     api.get('/diagnosis/mine', {
       params: { view: 'dashboard', limit: 1 },
-      timeout: DASHBOARD_READ_MS,
+      timeout: STARTUP_READ_MS,
       retryDashboardRead: true,
       signal,
     }).then(response => {
@@ -233,7 +232,7 @@ export function PatientDashboardPage() {
   useEffect(() => {
     let cancelled = false
     const controller = new AbortController()
-    api.get('/patients/mine', { timeout: DASHBOARD_READ_MS, retryDashboardRead: true, signal: controller.signal })
+    api.get('/patients/mine', { timeout: STARTUP_READ_MS, retryDashboardRead: true, signal: controller.signal })
       .then((response) => {
         if (!cancelled) setProfile(getApiData(response) || null)
       })
@@ -448,23 +447,30 @@ export function PatientDashboardPage() {
   const isFemale = (profile?.gender || facts.gender) === 'female'
   const waistPreset = isFemale ? RANGE_PRESETS.waistFemale : RANGE_PRESETS.waistMale
 
-  if (summaryState === 'loading') return <DashboardSkeleton />
-
   if (summaryState !== 'ready') {
     const message = summaryState === 'timeout'
       ? t('patientDashboard.errors.timeout', 'Your latest assessment did not load in time. Please try again.')
       : t('patientDashboard.errors.loadFailed', 'Failed to load your dashboard data')
     return (
-      <div className="space-y-4">
-        {summaryState === 'slow' ? (
-          <p role="status">{t('patientDashboard.slow', 'Your latest assessment is taking longer than usual. You can wait or try again.')}</p>
+      <section className="space-y-5 rounded-3xl border border-teal-100 bg-white p-6 dark:border-slate-700 dark:bg-slate-900">
+        <h1 className="text-xl font-semibold">{t('patientDashboard.hero.eyebrow', 'Patient Dashboard')}</h1>
+        <div className="flex flex-wrap gap-3">
+          <Link className="rounded-xl bg-teal-700 px-4 py-3 text-white" to="/diagnosis">{t('nav.patientAssessment', 'Health check')}</Link>
+          <Link className="rounded-xl border border-teal-500 px-4 py-3" to="/guide">{t('nav.diabetesGuide', 'Diabetes Guide')}</Link>
+        </div>
+        {summaryState === 'loading' || summaryState === 'slow' ? (
+          <p role="status">{summaryState === 'slow'
+            ? t('patientDashboard.slow', 'Your latest assessment is taking longer than usual. You can wait or try again.')
+            : t('patientDashboard.loadingSummary', 'Loading your latest assessment…')}</p>
         ) : (
           <ErrorAlert message={message} />
         )}
-        <button type="button" className="rounded-lg bg-teal-700 px-4 py-2 text-white" onClick={() => setAttempt(n => n + 1)}>
-          {t('patientDashboard.retry', 'Try again')}
-        </button>
-      </div>
+        {summaryState !== 'loading' && (
+          <button type="button" className="rounded-lg border px-4 py-2" onClick={() => setAttempt(n => n + 1)}>
+            {t('patientDashboard.retry', 'Try again')}
+          </button>
+        )}
+      </section>
     )
   }
 

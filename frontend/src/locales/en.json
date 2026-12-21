@@ -629,6 +629,7 @@
     "loadFailed": "Could not load your health profile."
   },
   "patientDashboard": {
+    "loadingSummary": "Loading your latest assessment…",
     "slow": "Your latest assessment is taking longer than usual. You can wait or try again.",
     "retry": "Try again",
     "errors": {

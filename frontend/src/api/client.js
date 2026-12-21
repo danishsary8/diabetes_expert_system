@@ -2,6 +2,8 @@ import axios from 'axios'
 
 export const ACCESS_TOKEN_KEY = 'access_token'
 export const REFRESH_TOKEN_KEY = 'refresh_token'
+// A sleeping Render instance may need over 50 seconds for the first read.
+export const STARTUP_READ_MS = 65000
 const DEFAULT_API_TIMEOUT_MS = 30000
 
 function resolveApiTimeout() {

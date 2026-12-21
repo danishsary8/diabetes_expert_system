@@ -48,6 +48,8 @@ it('bounds the entire load, including delayed retries, and ignores an obsolete r
   })
   const view = render(<MemoryRouter future={{ v7_startTransition: true, v7_relativeSplatPath: true }}><PatientDashboardPage /></MemoryRouter>)
   try {
+    expect(screen.getByRole("link", { name: "Health check" }).getAttribute("href")).toBe("/diagnosis")
+    expect(screen.getByRole("link", { name: "Diabetes Guide" }).getAttribute("href")).toBe("/guide")
     await act(() => vi.advanceTimersByTimeAsync(4000))
     expect(screen.getByRole('status').textContent).toMatch(/taking longer/)
     expect(firstSignal.aborted).toBe(false)

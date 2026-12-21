@@ -1,5 +1,5 @@
 import { createContext, useContext, useEffect, useMemo, useState } from 'react'
-import api, { AUTH_EXPIRED_EVENT, clearAuthStorage, getAccessToken, getApiData, getRefreshToken, setAuthTokens } from '../api/client'
+import api, { STARTUP_READ_MS, AUTH_EXPIRED_EVENT, clearAuthStorage, getAccessToken, getApiData, getRefreshToken, setAuthTokens } from '../api/client'
 
 const AuthContext = createContext(null)
 
@@ -39,7 +39,7 @@ export function AuthProvider({ children }) {
   useEffect(() => {
     if (!getAccessToken()) return
     let cancelled = false
-    api.get('/auth/me')
+    api.get('/auth/me', { timeout: STARTUP_READ_MS })
       .then((response) => {
         const data = getApiData(response)
         const nextUser = data?.user || data
@@ -70,7 +70,7 @@ export function AuthProvider({ children }) {
   }
 
   const refreshUser = async () => {
-    const response = await api.get('/auth/me')
+    const response = await api.get('/auth/me', { timeout: STARTUP_READ_MS })
     const data = getApiData(response)
     const nextUser = data?.user || data
     if (nextUser?.email) setUser((current) => ({ ...current, ...nextUser }))

@@ -35,7 +35,6 @@ export function LandingPage() {
   const { user }  = useAuth()
   const { t }     = useLanguage()
   const canvasRef = useRef(null)
-  const pageRef   = useRef(null)
   const fullText  = t('landing.title')
 
   // ── Animation States
@@ -130,9 +129,8 @@ export function LandingPage() {
   }, [fullText])
 
   const handleStart = () => {
-    if (pageRef.current) pageRef.current.style.opacity = '0'
     const target = user ? '/dashboard' : '/login'
-    setTimeout(() => navigate(target), 600)
+    navigate(target)
   }
 
   return (
@@ -152,7 +150,7 @@ export function LandingPage() {
 
       <canvas ref={canvasRef} style={{ position: 'fixed', inset: 0, zIndex: 1, pointerEvents: 'none' }} />
 
-      <main ref={pageRef} className="lp-main" style={{ position: 'relative', zIndex: 3, minHeight: '100vh', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', padding: '4rem 2rem 6rem', textAlign: 'center', transition: 'opacity 0.6s ease' }}>
+      <main className="lp-main" style={{ position: 'relative', zIndex: 3, minHeight: '100vh', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', padding: '4rem 2rem 6rem', textAlign: 'center' }}>
         
         {/* ── 1. Hero Logo ── */}
         <div className="lp-logo" style={{ position: 'relative', width: 104, height: 104, marginBottom: '2.5rem', animation: 'lpFadeInDown 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards' }}>

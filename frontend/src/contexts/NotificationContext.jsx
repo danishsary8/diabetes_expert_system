@@ -1,30 +1,40 @@
-import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react'
-import api, { getApiData } from '../api/client'
+import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react'
+import api, { STARTUP_READ_MS, getApiData } from '../api/client'
 import { useAuth } from './AuthContext'
 
 const NotificationContext = createContext(null)
 
 export function NotificationProvider({ children }) {
   const { user } = useAuth()
+  const userId = user?.id
+  const activeRead = useRef(null)
   const [notifications, setNotifications] = useState([])
   const [unreadCount, setUnreadCount] = useState(0)
   const [totalCount, setTotalCount] = useState(0)
   const [loading, setLoading] = useState(false)
 
   const fetchNotifications = useCallback(async (options = {}) => {
-    if (!user) {
+    if (!userId) {
       setNotifications([])
       setUnreadCount(0)
       setTotalCount(0)
       return
     }
 
+    // Focus events and the 45s poll can overlap the initial cold request.
+    if (activeRead.current) return
+    const controller = new AbortController()
+    activeRead.current = controller
     if (options.silent !== true) {
       setLoading(true)
     }
 
     try {
-      const response = await api.get('/notifications?limit=50')
+      const response = await api.get('/notifications?limit=50', {
+        timeout: STARTUP_READ_MS,
+        signal: controller.signal,
+      })
+      if (controller.signal.aborted) return
       const data = getApiData(response) || {}
       setNotifications(data.notifications || [])
       setUnreadCount(Number(data.unread_count || 0))
@@ -32,13 +42,20 @@ export function NotificationProvider({ children }) {
     } catch {
       // Background fetch silent ignore
     } finally {
-      setLoading(false)
+      if (activeRead.current === controller) {
+        activeRead.current = null
+        setLoading(false)
+      }
     }
-  }, [user])
+  }, [userId])
 
   // Periodic polling when window is active
   useEffect(() => {
-    if (!user) return
+    setNotifications([])
+    setUnreadCount(0)
+    setTotalCount(0)
+    setLoading(false)
+    if (!userId) return
 
     fetchNotifications()
 
@@ -54,10 +71,12 @@ export function NotificationProvider({ children }) {
 
     window.addEventListener('focus', onFocus)
     return () => {
+      activeRead.current?.abort()
+      activeRead.current = null
       clearInterval(interval)
       window.removeEventListener('focus', onFocus)
     }
-  }, [user, fetchNotifications])
+  }, [userId, fetchNotifications])
 
   const markAsRead = useCallback(async (id) => {
     // Optimistic update
