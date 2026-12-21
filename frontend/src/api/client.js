@@ -67,6 +67,18 @@ api.interceptors.response.use(
     const originalRequest = error?.config
     const status = error?.response?.status
 
+    // Retry fast, transient dashboard read failures once. Never replay writes.
+    if (originalRequest?.method === 'get' && originalRequest.retryDashboardRead &&
+        ([502, 503, 504].includes(status) || error.code === 'ERR_NETWORK') &&
+        !originalRequest.signal?.aborted) {
+      originalRequest.retryDashboardRead = false
+      const token = getAccessToken()
+      await new Promise(resolve => setTimeout(resolve, 350))
+      if (token === getAccessToken() && !originalRequest.signal?.aborted) {
+        return api(originalRequest)
+      }
+    }
+
     if (!originalRequest || status !== 401) {
       return Promise.reject(error)
     }

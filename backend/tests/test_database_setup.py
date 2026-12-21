@@ -65,3 +65,22 @@ def test_database_outage_is_reported_without_sensitive_details(app, client, capl
     assert "endpoint=simulate_outage method=GET status=503 duration_ms=" in caplog.text
     for value in ("735194", "private_query", "private_sql"):
         assert value not in caplog.text + response.get_data(as_text=True)
+
+
+def test_access_token_uses_one_database_query(app, patient_auth):
+    from sqlalchemy import event
+    from app.dependencies import get_auth_service
+
+    with app.app_context():
+        statements = []
+
+        def record_query(conn, cursor, statement, parameters, context, executemany):
+            statements.append(statement)
+
+        event.listen(db.engine, "before_cursor_execute", record_query)
+        try:
+            claims = get_auth_service().decode_access_token(patient_auth["access_token"])
+        finally:
+            event.remove(db.engine, "before_cursor_execute", record_query)
+        assert "diagnosis.view_own" in claims["permissions"]
+        assert len(statements) == 1

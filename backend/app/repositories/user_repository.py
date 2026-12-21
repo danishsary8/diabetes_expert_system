@@ -2,7 +2,7 @@ from sqlalchemy import func
 from sqlalchemy.orm import joinedload, selectinload
 
 from app.extensions import db
-from app.models import Permission, Role, User, user_roles
+from app.models import Permission, RevokedToken, Role, User, user_roles
 from app.utils.datetime import serialize_datetime
 
 
@@ -16,15 +16,16 @@ class UserRepository:
     def get_by_id(self, user_id: int) -> User | None:
         return db.session.get(User, user_id)
 
-    def get_with_access(self, user_id: int) -> User | None:
-        """Load a user with roles and permissions in a single query."""
-        from sqlalchemy.orm import joinedload
-
-        return (
-            User.query.options(joinedload(User.roles).joinedload(Role.permissions))
-            .filter(User.id == user_id)
-            .first()
-        )
+    def get_with_access(self, user_id: int, jti: str | None = None) -> tuple[User | None, bool]:
+        """Read current permissions and token revocation in one database round trip."""
+        query = User.query.options(
+            joinedload(User.roles).joinedload(Role.permissions)
+        ).filter(User.id == user_id)
+        if not jti:
+            return query.first(), False
+        revoked = RevokedToken.query.filter_by(jti=jti).exists()
+        row = query.add_columns(revoked).first()
+        return (row[0], row[1]) if row else (None, False)
 
     def paginate_users(
         self,

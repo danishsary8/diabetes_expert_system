@@ -193,7 +193,7 @@ export function PatientDashboardPage() {
       setLoading(true)
       setError('')
       try {
-        const response = await api.get('/diagnosis/mine', { params: { view: 'dashboard', limit: 1 }, signal: controller.signal })
+        const response = await api.get('/diagnosis/mine', { params: { view: 'dashboard', limit: 1 }, retryDashboardRead: true, signal: controller.signal })
         if (!cancelled) {
           setPatientResults(getApiData(response) || [])
         }
@@ -219,7 +219,8 @@ export function PatientDashboardPage() {
   const [profile, setProfile] = useState(null)
   useEffect(() => {
     let cancelled = false
-    api.get('/patients/mine')
+    const controller = new AbortController()
+    api.get('/patients/mine', { retryDashboardRead: true, signal: controller.signal })
       .then((response) => {
         if (!cancelled) setProfile(getApiData(response) || null)
       })
@@ -228,6 +229,7 @@ export function PatientDashboardPage() {
       })
     return () => {
       cancelled = true
+      controller.abort()
     }
   }, [])
 

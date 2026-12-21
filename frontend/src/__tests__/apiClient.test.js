@@ -86,3 +86,15 @@ it('bounds refresh time and allows retry after a temporary outage', async () => 
   expect(localStorage.getItem('refresh_token')).toBe('refresh-1')
   expect((await api.get('/patients')).data.data).toEqual(['p'])
 })
+
+it('recovers from a temporary database failure and stops after one retry', async () => {
+  const read = vi.fn()
+    .mockReturnValueOnce({ status: 503 })
+    .mockReturnValueOnce(ok([]))
+    .mockReturnValue({ status: 503 })
+  handlers = { '/diagnosis/mine': read }
+  const load = () => api.get('/diagnosis/mine', { retryDashboardRead: true })
+  expect((await load()).data.data).toEqual([])
+  await expect(load()).rejects.toThrow('HTTP 503')
+  expect(read).toHaveBeenCalledTimes(4)
+})

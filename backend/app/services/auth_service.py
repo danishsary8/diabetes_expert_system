@@ -454,12 +454,16 @@ class AuthService:
             raise UnauthorizedError(f"Invalid token type. Expected {expected_type}.")
 
         jti = payload.get("jti")
-        if check_revoked and jti and self.token_repository.is_revoked(jti):
+        if not check_user_active and check_revoked and jti and self.token_repository.is_revoked(jti):
             raise UnauthorizedError("Token has been revoked.")
 
         if check_user_active:
             user_id = payload.get("sub")
-            user = self.user_repository.get_with_access(int(user_id)) if user_id else None
+            if not user_id:
+                raise UnauthorizedError("User account is inactive.")
+            user, revoked = self.user_repository.get_with_access(int(user_id), jti if check_revoked else None)
+            if revoked:
+                raise UnauthorizedError("Token has been revoked.")
             if not user or not user.is_active:
                 raise UnauthorizedError("User account is inactive.")
             # The token's claims were frozen when it was issued; use the live
