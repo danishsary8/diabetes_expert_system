@@ -14,7 +14,7 @@ export async function checkApi(base, request = fetch) {
     throw new Error('VITE_API_BASE_URL must be an HTTPS API base URL without credentials or parameters')
   }
   const api = url.href.replace(/\/+$/, '')
-  const options = { redirect: 'error', signal: AbortSignal.timeout(15000) }
+  const options = { redirect: 'error', signal: AbortSignal.timeout(60000) }
   const health = await request(api + '/health', { ...options, headers: { Origin: origin } })
   if (!health.ok) throw new Error('API health returned HTTP ' + health.status)
   const body = await health.json()
