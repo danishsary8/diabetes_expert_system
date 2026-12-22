@@ -48,6 +48,7 @@ def app(tmp_path):
 
     class TestConfig(Config):
         TESTING = True
+        TURNSTILE_SECRET_KEY = ""  # Auth tests opt in with mocked Siteverify.
         DEMO_MODE = True
         # Most admin tests edit the seeded accounts; the lock has its own test.
         DEMO_LOCK_SEEDED_ACCOUNTS = False

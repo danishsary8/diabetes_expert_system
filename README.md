@@ -269,3 +269,7 @@ This repository is an independently maintained continuation for personal upgrade
 ---
 
 <sub>This system is for research, demonstration and clinical-assistance prototyping. It does not replace a qualified healthcare professional's diagnosis or treatment. All people and records in the screenshots are synthetic demo data.</sub>
+
+## Login verification
+
+See [Cloudflare Turnstile setup](docs/TURNSTILE.md) for activation, verification and rollback.

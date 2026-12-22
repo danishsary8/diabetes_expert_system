@@ -129,6 +129,12 @@ class Config:
         default=["http://127.0.0.1:5173", "http://localhost:5173"],
     )
 
+    TURNSTILE_SECRET_KEY = os.getenv("TURNSTILE_SECRET_KEY", "").strip()
+    TURNSTILE_HOSTNAMES = [
+        host.strip().lower()
+        for host in os.getenv("TURNSTILE_HOSTNAMES", "diabetes-expert-system-chi.vercel.app").split(",")
+        if host.strip()
+    ]
     GOOGLE_CLIENT_ID = os.getenv("GOOGLE_CLIENT_ID", "").strip() or None
 
 

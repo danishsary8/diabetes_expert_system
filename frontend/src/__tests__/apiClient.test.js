@@ -136,3 +136,13 @@ it('reuses the rotated access token for a late dashboard 401', async () => {
   expect((await dashboard).data.data).toEqual([])
   expect(refresh).toHaveBeenCalledTimes(1)
 })
+
+it('does not refresh or replay a rejected Google sign-in with a single-use challenge', async () => {
+  setAuthTokens('old-access', 'old-refresh')
+  const refresh = vi.fn(() => ok({ access_token: 'rotated' }))
+  const google = vi.fn(() => ({ status: 401 }))
+  handlers = { '/auth/google': google, '/auth/refresh': refresh }
+  await expect(api.post('/auth/google', { turnstile_token: 'one-use' })).rejects.toThrow('HTTP 401')
+  expect(refresh).not.toHaveBeenCalled()
+  expect(google).toHaveBeenCalledTimes(1)
+})

@@ -3,16 +3,25 @@ from flask import Blueprint, g, request, send_from_directory
 from app.dependencies import get_auth_service
 from app.errors import ValidationError
 from app.extensions import limiter
+from app.services.turnstile import verify_turnstile
 from app.utils.api_response import success_response
 from app.utils.auth import require_auth
 
 auth_bp = Blueprint("auth", __name__)
 
 
+def _session_payload():
+    payload = request.get_json(silent=True)
+    if not isinstance(payload, dict):
+        raise ValidationError("A JSON object is required.")
+    verify_turnstile(payload.pop("turnstile_token", None))
+    return payload
+
+
 @auth_bp.post("/login")
 @limiter.limit("10 per minute")
 def login():
-    payload = request.get_json(silent=True) or {}
+    payload = _session_payload()
     result = get_auth_service().login(
         email=str(payload.get("email", "")).strip(),
         password=str(payload.get("password", "")),
@@ -23,7 +32,7 @@ def login():
 @auth_bp.post("/google")
 @limiter.limit("10 per minute")
 def google_login():
-    payload = request.get_json(silent=True) or {}
+    payload = _session_payload()
     credential = payload.get("credential")
     if not credential or not isinstance(credential, str):
         raise ValidationError("credential is required.")
@@ -35,7 +44,7 @@ def google_login():
 @auth_bp.post("/register")
 @limiter.limit("5 per minute")
 def register():
-    payload = request.get_json(silent=True) or {}
+    payload = _session_payload()
     result = get_auth_service().register(payload)
     return success_response(data=result, message="Registration successful.", status_code=201)
 

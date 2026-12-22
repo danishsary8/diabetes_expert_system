@@ -120,7 +120,9 @@ api.interceptors.response.use(
     }
 
     const requestUrl = originalRequest.url || ''
-    const isAuthEndpoint = requestUrl.includes('/auth/login') || requestUrl.includes('/auth/refresh')
+    // Never replay session creation with an already-consumed Turnstile token.
+    const isAuthEndpoint = ['/auth/login', '/auth/google', '/auth/register', '/auth/refresh']
+      .some(path => requestUrl.includes(path))
     if (originalRequest._retry || isAuthEndpoint) {
       return Promise.reject(error)
     }

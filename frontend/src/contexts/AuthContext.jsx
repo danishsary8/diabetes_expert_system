@@ -49,8 +49,8 @@ export function AuthProvider({ children }) {
     return () => { cancelled = true }
   }, [])
 
-  const loginWithGoogle = async (credential) => {
-    const response = await api.post('/auth/google', { credential })
+  const loginWithGoogle = async (credential, verification = {}) => {
+    const response = await api.post('/auth/google', { credential, ...verification })
     const data = getApiData(response)
     setAuthTokens(data.access_token || data.token, data.refresh_token)
     setUser(data.user)

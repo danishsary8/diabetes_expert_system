@@ -1,4 +1,4 @@
-import { useState, useMemo, useEffect, useRef } from 'react'
+import { useState, useMemo } from 'react'
 import { AlertCircle, Eye, EyeOff, LockKeyhole, Mail, User, UserPlus, Languages, ShieldCheck, Stethoscope } from 'lucide-react'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
 import api, { getApiData, getApiErrorMessage, setAuthTokens } from '../api/client'
@@ -6,6 +6,7 @@ import { useAuth } from '@/contexts/AuthContext'
 import { useLanguage } from '@/contexts/LanguageContext'
 import { LanguageSwitcher } from '@/components/auth/LanguageSwitcher'
 import { AuthShowcasePanel } from '@/components/auth/AuthShowcasePanel'
+import { useAuthVerification } from '@/components/auth/useAuthVerification'
 import { GoogleAuthButton } from '@/components/auth/GoogleAuthButton'
 
 const googleClientId = import.meta.env.VITE_GOOGLE_CLIENT_ID
@@ -15,6 +16,7 @@ export function SignUpPage() {
   const { language, t } = useLanguage()
   const location = useLocation()
   const navigate = useNavigate()
+  const verification = useAuthVerification()
 
 
 
@@ -51,6 +53,7 @@ export function SignUpPage() {
 
   async function handleSubmit(event) {
     event.preventDefault()
+    if (!verification.ready || loading) return
     if (!isValid) return
 
     setLoading(true)
@@ -61,13 +64,14 @@ export function SignUpPage() {
         name: formData.name,
         email: formData.email,
         password: formData.password,
+        ...verification.fields,
       })
       const data = getApiData(response)
       setAuthTokens(data.access_token || data.token, data.refresh_token)
       setUser(data.user)
       navigate('/profile-setup')
     } catch (err) {
-      setError(getApiErrorMessage(err, t('auth.errorRegistrationFailed', 'Registration failed')))
+      setError(verification.onFailure(err) || getApiErrorMessage(err, t('auth.errorRegistrationFailed', 'Registration failed')))
     } finally {
       setLoading(false)
     }
@@ -75,18 +79,18 @@ export function SignUpPage() {
 
   async function handleGoogleSuccess(tokenOrCredential) {
     const token = tokenOrCredential?.access_token || tokenOrCredential?.credential || tokenOrCredential
-    if (!token) return
+    if (!token || !verification.ready || loading) return
     setLoading(true)
     setError('')
     try {
-      const user = await loginWithGoogle(token)
+      const user = await loginWithGoogle(token, verification.fields)
       if (user?.role === 'patient' && !user?.profile_completed) {
         navigate('/profile-setup')
       } else {
         navigate('/dashboard')
       }
     } catch (err) {
-      setError(getApiErrorMessage(err, t('auth.errorGoogleLoginFailed', 'Google sign-in failed. Please try again.')))
+      setError(verification.onFailure(err) || getApiErrorMessage(err, t('auth.errorGoogleLoginFailed', 'Google sign-in failed. Please try again.')))
     } finally {
       setLoading(false)
     }
@@ -341,10 +345,12 @@ export function SignUpPage() {
               </label>
             </div>
 
+            {verification.widget}
+
             {/* Submit Button */}
             <button
               type="submit"
-              disabled={loading || !isValid}
+              disabled={loading || !isValid || !verification.ready}
               className="group w-full min-h-12 py-3 px-4 rounded-2xl bg-gradient-to-r from-teal-600 via-emerald-600 to-cyan-600 text-white font-semibold text-sm shadow-lg shadow-teal-600/30 hover:-translate-y-0.5 hover:shadow-xl hover:shadow-teal-600/35 hover:brightness-105 active:translate-y-0 active:scale-[0.99] disabled:opacity-60 disabled:cursor-not-allowed disabled:hover:translate-y-0 disabled:shadow-none transition-all duration-200 flex items-center justify-center gap-2 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-teal-500/30 motion-reduce:hover:translate-y-0"
               style={{ fontFamily: 'var(--font-latin-display)' }}
             >
@@ -374,7 +380,7 @@ export function SignUpPage() {
                   mode="signup"
                   onSuccess={handleGoogleSuccess}
                   onError={handleGoogleError}
-                  disabled={loading}
+                  disabled={loading || !verification.ready}
                 />
               </>
             ) : null}
