@@ -1,6 +1,6 @@
 import { test } from 'vitest'
 import assert from 'node:assert/strict'
-import { checkApi } from './check-production-api.mjs'
+import { checkApi, waitForApi } from './check-production-api.mjs'
 
 const base = 'https://example.org/api/'
 const ready = { status: 'ok', database: 'postgresql', database_fallback_active: false }
@@ -22,3 +22,14 @@ test('rejects database fallback and errors', async () => {
 })
 test('rejects missing authorization preflight', () =>
   assert.rejects(checkApi(base, mock(ready, 'Content-Type')), /preflight/))
+
+test('waits through a short Render restart and still rejects a persistent outage', async () => {
+  let calls = 0
+  const delays = []
+  const pause = async ms => delays.push(ms)
+  await waitForApi(async () => {
+    if (++calls < 4) throw new Error('HTTP 503')
+  }, pause)
+  assert.deepEqual(delays, [5000, 15000, 30000])
+  await assert.rejects(waitForApi(async () => { throw new Error('HTTP 503') }, pause), /503/)
+})

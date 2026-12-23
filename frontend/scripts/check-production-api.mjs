@@ -40,16 +40,22 @@ export async function checkApi(base, request = fetch) {
   }
 }
 
-if (process.env.VERCEL_ENV === 'production' && import.meta.url === pathToFileURL(process.argv[1]).href) {
-  if (!process.env.VITE_API_BASE_URL) throw new Error('Missing production VITE_API_BASE_URL')
-  for (let attempt = 1; attempt <= 2; attempt++) {
+// Frontend and API deploy concurrently. Allow a brief worker restart without
+// skipping readiness checks or retrying indefinitely.
+export async function waitForApi(check, pause = delay) {
+  const waits = [5000, 15000, 30000]
+  for (const ms of waits) {
     try {
-      await checkApi(process.env.VITE_API_BASE_URL)
-      console.log('PostgreSQL readiness and dashboard preflights passed')
-      break
-    } catch (error) {
-      if (attempt === 2) throw error
-      await delay(1500)
+      return await check()
+    } catch {
+      await pause(ms)
     }
   }
+  return check()
+}
+
+if (process.env.VERCEL_ENV === 'production' && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  if (!process.env.VITE_API_BASE_URL) throw new Error('Missing production VITE_API_BASE_URL')
+  await waitForApi(() => checkApi(process.env.VITE_API_BASE_URL))
+  console.log('PostgreSQL readiness and dashboard preflights passed')
 }
