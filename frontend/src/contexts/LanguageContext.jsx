@@ -12,7 +12,7 @@ export function getStoredLanguage() {
   }
 }
 
-export function LanguageProvider({ children }) {
+export function LanguageProvider({ children, landingOnly = false }) {
   const [language, setLanguage] = useState(getStoredLanguage)
   // Strings are loaded per language; render once the active one is ready so
   // the first paint is already translated (main.jsx starts the download early).
@@ -21,7 +21,7 @@ export function LanguageProvider({ children }) {
   const requested = useRef(language)
 
   useEffect(() => {
-    if (ready) return undefined
+    if (ready || landingOnly) return undefined
     let cancelled = false
     const done = () => { if (!cancelled) setReady(true) }
     loadLanguage(language)
@@ -30,7 +30,7 @@ export function LanguageProvider({ children }) {
     // Never leave the page blank: after 8 s show it with fallback text.
     const timer = window.setTimeout(done, 8000)
     return () => { cancelled = true; window.clearTimeout(timer) }
-  }, [language, ready])
+  }, [language, ready, landingOnly])
 
   useEffect(() => {
     window.localStorage.setItem(LANGUAGE_STORAGE_KEY, language)
@@ -57,7 +57,7 @@ export function LanguageProvider({ children }) {
 
   return (
     <LanguageContext.Provider value={value}>
-      {ready ? children : <div className="flex min-h-screen items-center justify-center" role="status" aria-label="Loading"><span className="h-8 w-8 animate-spin rounded-full border-2 border-sky-500 border-t-transparent" /></div>}
+      {ready || landingOnly ? children : <div className="startup-shell" role="status" aria-label="Loading" />}
     </LanguageContext.Provider>
   )
 }

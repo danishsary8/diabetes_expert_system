@@ -1,12 +1,16 @@
-import { useEffect } from 'react'
+import { Suspense, useEffect } from 'react'
 import { AppRouter } from './app/router'
 // Import directly (not via the ui barrel) so recharts — pulled in by
 // ui/chart.jsx through the barrel — stays out of the eagerly-loaded entry chunk.
 import { Toaster } from '@/components/ui/sonner'
-import { DiabetesAssistant } from '@/features/diabetes-assistant/DiabetesAssistant'
+import { lazyWithRetry } from '@/lib/lazyWithRetry'
 import { DemoModeBanner } from '@/components/DemoModeBanner'
 import { useAuth } from '@/contexts/AuthContext'
 import { useRoleAccess } from '@/hooks/useRoleAccess'
+
+const DiabetesAssistant = lazyWithRetry(() =>
+  import('@/features/diabetes-assistant/DiabetesAssistant').then(m => ({ default: m.DiabetesAssistant }))
+)
 
 function App() {
   const { user } = useAuth()
@@ -30,7 +34,7 @@ function App() {
     <>
       <AppRouter />
       <DemoModeBanner />
-      {showPatientAssistant && <DiabetesAssistant />}
+      {showPatientAssistant && <Suspense fallback={null}><DiabetesAssistant /></Suspense>}
       <Toaster richColors />
     </>
   )

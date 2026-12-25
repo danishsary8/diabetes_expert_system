@@ -4,22 +4,22 @@ import { useAuth } from '../contexts/AuthContext'
 import { ProtectedRoute } from '../components/guards/ProtectedRoute'
 import { RoleGuard } from '../components/guards/RoleGuard'
 import { ProfileGate } from '../components/guards/ProfileGate'
-import { AppLayout } from '../components/layout/AppLayout'
+import { LandingPage } from '../pages/LandingPage'
 import { RouteLoading } from '../components/RouteLoading'
 import { UnauthorizedPage } from '../pages/public/UnauthorizedPage'
 import { NotFoundPage } from '../pages/public/NotFoundPage'
-import { PrivacyPage } from '../pages/public/PrivacyPage'
-import { TermsPage } from '../pages/public/TermsPage'
 import { lazyWithRetry } from '@/lib/lazyWithRetry'
 
 /*
- * Route-level code splitting: each page ships as its own chunk and is fetched
+ * The public landing page ships with the entry. Other pages are fetched
  * on first navigation, keeping the initial bundle small (the landing/login
  * screens no longer download admin, chart, or rule-editor code). Tiny shared
  * pages (404 / unauthorized) stay eagerly imported to avoid extra chunks.
  * Uses lazyWithRetry to automatically recover from stale chunk hashes on deployments.
  */
-const LandingPage = lazyWithRetry(() => import('../pages/LandingPage').then((m) => ({ default: m.LandingPage })))
+const PrivacyPage = lazyWithRetry(() => import('../pages/public/PrivacyPage').then((m) => ({ default: m.PrivacyPage })))
+const TermsPage = lazyWithRetry(() => import('../pages/public/TermsPage').then((m) => ({ default: m.TermsPage })))
+const AppLayout = lazyWithRetry(() => import('../components/layout/AppLayout').then((m) => ({ default: m.AppLayout })))
 const LoginPage = lazyWithRetry(() => import('../pages/LoginPage').then((m) => ({ default: m.LoginPage })))
 const SignUpPage = lazyWithRetry(() => import('../pages/SignUpPage').then((m) => ({ default: m.SignUpPage })))
 const DashboardPage = lazyWithRetry(() => import('../pages/DashboardPage').then((m) => ({ default: m.DashboardPage })))
@@ -68,7 +68,7 @@ function AuthenticatedRoutes() {
         <Route path="/not-found" element={<NotFoundPage isAuthenticated />} />
 
         {/* App shell (sidebar + topbar) around every other authenticated page */}
-        <Route element={<AppLayout />}>
+        <Route element={<Suspense fallback={<RouteLoading />}><AppLayout /></Suspense>}>
         {/* Dashboard is no longer at root, but at /dashboard */}
         <Route path="/dashboard" element={<DashboardPage />} />
         <Route path="/guide" element={<DiabetesGuidePage />} />
@@ -235,18 +235,11 @@ export function AppRouter() {
   return (
     <Routes>
       {/* Privacy policy and terms: public for everyone, signed in or not */}
-      <Route path="/privacy" element={<PrivacyPage />} />
-      <Route path="/terms" element={<TermsPage />} />
+      <Route path="/privacy" element={<Suspense fallback={<RouteLoading />}><PrivacyPage /></Suspense>} />
+      <Route path="/terms" element={<Suspense fallback={<RouteLoading />}><TermsPage /></Suspense>} />
 
       {/* Root is ALWAYS the Landing Page */}
-      <Route
-        path="/"
-        element={(
-          <Suspense fallback={<RouteLoading />}>
-            <LandingPage />
-          </Suspense>
-        )}
-      />
+      <Route path="/" element={<LandingPage />} />
 
       {/* Wildcard to sub-routers */}
       <Route path="/*" element={user ? <AuthenticatedRoutes /> : <PublicRoutes />} />

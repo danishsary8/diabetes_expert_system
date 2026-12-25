@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { useGoogleLogin } from '@react-oauth/google'
+import { GoogleOAuthProvider, useGoogleLogin } from '@react-oauth/google'
 import { useLanguage } from '@/contexts/LanguageContext'
 
 export function GoogleIcon({ className = 'w-4 h-4 shrink-0' }) {
@@ -29,7 +29,15 @@ export function GoogleIcon({ className = 'w-4 h-4 shrink-0' }) {
  * Custom Google Sign-In / Sign-Up Button styled to match the primary form button
  * with full width, rounded-xl corners (12px), matching height, typography, and micro-interactions.
  */
-export function GoogleAuthButton({
+export function GoogleAuthButton(props) {
+  return (
+    <GoogleOAuthProvider clientId={import.meta.env.VITE_GOOGLE_CLIENT_ID || 'google-auth-disabled'}>
+      <GoogleButtonContent {...props} />
+    </GoogleOAuthProvider>
+  )
+}
+
+function GoogleButtonContent({
   mode = 'signin',
   onSuccess,
   onError,

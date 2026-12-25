@@ -76,7 +76,7 @@ export function translate(language, key, valuesOrFallback, maybeValues) {
   const normalized = normalizeLanguage(language)
   const values = typeof valuesOrFallback === 'string' ? maybeValues : valuesOrFallback
   const fallback = typeof valuesOrFallback === 'string' ? valuesOrFallback : undefined
-  const localizedMessage = getNestedValue(messages[normalized], key)
+  const localizedMessage = getNestedValue(messages[normalized] ?? __STARTUP_COPY__[normalized], key)
   // Both catalogs have every key (checked by `npm run check:locales`), so the
   // other language is only a safety net when it happens to be loaded.
   const otherMessage = localizedMessage ?? getNestedValue(messages[normalized === 'km' ? 'en' : 'km'], key)
