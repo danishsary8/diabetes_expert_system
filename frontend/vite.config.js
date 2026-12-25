@@ -1,8 +1,16 @@
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 import path from 'node:path'
+import en from './src/locales/en.json'
+import km from './src/locales/km.json'
+
+function startupCopy({ landing, errors }) {
+  return { landing, errors: { boundary: errors.boundary } }
+}
 
 export default defineConfig({
+  // Embed only public landing copy. Full catalogs remain dynamic imports.
+  define: { __STARTUP_COPY__: JSON.stringify({ en: startupCopy(en), km: startupCopy(km) }) },
   plugins: [react()],
   resolve: {
     alias: {

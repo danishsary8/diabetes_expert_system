@@ -1,5 +1,4 @@
-/* Google Fonts are loaded via <link rel="stylesheet"> in index.html for
-   parallel discovery — CSS @import would delay them behind the CSS bundle. */
+/* index.html discovers Google Fonts early. main.jsx enables them after the shell. */
 
 @import './palette.css';
 
