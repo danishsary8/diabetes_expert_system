@@ -47,6 +47,18 @@
     "yearsShort": "ឆ្នាំ"
   },
   "auth": {
+    "clinicalSubtitle": "ជំនួយការសម្រេចចិត្តគ្លីនិក",
+    "welcomeHeading": "សូមស្វាគមន៍មកវិញ",
+    "signInSubtitle": "ចូលទៅកាន់គណនីរបស់អ្នក",
+    "enterEmail": "បញ្ចូលអាសយដ្ឋានអ៊ីមែលរបស់អ្នក",
+    "enterPassword": "បញ្ចូលពាក្យសម្ងាត់របស់អ្នក",
+    "concealPassword": "លាក់ពាក្យសម្ងាត់",
+    "revealPassword": "បង្ហាញពាក្យសម្ងាត់",
+    "passwordHelp": "ភ្លេចពាក្យសម្ងាត់?",
+    "passwordAdvice": "សូមទាក់ទងអ្នកគ្រប់គ្រងគណនីដើម្បីទទួលបានជំនួយក្នុងការចូលគណនីឡើងវិញ។",
+    "challengeTitle": "ការផ្ទៀងផ្ទាត់សុវត្ថិភាព",
+    "signInAction": "ចូល",
+    "createAction": "បង្កើតគណនី",
     "verificationFailed": "មិនអាចផ្ទុកការផ្ទៀងផ្ទាត់បានទេ។ សូមអនុញ្ញាត Cloudflare ហើយព្យាយាមម្ដងទៀត។",
     "verificationRetry": "ព្យាយាមម្ដងទៀត",
     "verificationUnavailable": "ការផ្ទៀងផ្ទាត់មិនអាចប្រើបានជាបណ្ដោះអាសន្ន។ សូមព្យាយាមម្ដងទៀត។",

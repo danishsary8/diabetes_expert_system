@@ -47,6 +47,18 @@
     "yearsShort": "yrs"
   },
   "auth": {
+    "clinicalSubtitle": "Clinical decision support",
+    "welcomeHeading": "Welcome back",
+    "signInSubtitle": "Sign in to your account",
+    "enterEmail": "Enter your email address",
+    "enterPassword": "Enter your password",
+    "concealPassword": "Hide password",
+    "revealPassword": "Show password",
+    "passwordHelp": "Forgot password?",
+    "passwordAdvice": "Contact your account administrator for help recovering access.",
+    "challengeTitle": "Security check",
+    "signInAction": "Sign in",
+    "createAction": "Create account",
     "verificationFailed": "Verification could not load. Allow Cloudflare and try again.",
     "verificationRetry": "Try again",
     "verificationUnavailable": "Verification is temporarily unavailable. Please try again.",

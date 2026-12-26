@@ -30,8 +30,8 @@ afterEach(() => {
 function form(siteKey) {
   vi.stubEnv('VITE_TURNSTILE_SITE_KEY', siteKey)
   render(<MemoryRouter future={{ v7_startTransition: true, v7_relativeSplatPath: true }}><LoginPage /></MemoryRouter>)
-  fireEvent.change(screen.getByPlaceholderText('Email address'), { target: { value: 'user@example.org' } })
-  fireEvent.change(screen.getByPlaceholderText('Password'), { target: { value: 'example' } })
+  fireEvent.change(screen.getByPlaceholderText('Enter your email address'), { target: { value: 'user@example.org' } })
+  fireEvent.change(screen.getByPlaceholderText('Enter your password'), { target: { value: 'example' } })
   return document.querySelector('button[type=submit]')
 }
 
