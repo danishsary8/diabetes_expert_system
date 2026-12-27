@@ -199,8 +199,10 @@
   .login-card { row-gap: 16px; }
 }
 
+.signup-scene,
 .login-page {
   gap: clamp(12px, 2vh, 24px);
   padding-block-start: clamp(12px, 2vh, 24px);
 }
+.signup-scene .login-card,
 .login-page .login-card { align-self: start; }
