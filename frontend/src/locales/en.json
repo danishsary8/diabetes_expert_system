@@ -47,6 +47,10 @@
     "yearsShort": "yrs"
   },
   "auth": {
+    "emailStepSubtitle": "Enter your email to continue",
+    "continueLogin": "Continue",
+    "changeEmail": "Change",
+    "backToEmail": "Back to email sign-in",
     "clinicalSubtitle": "Clinical decision support",
     "welcomeHeading": "Welcome back",
     "signInSubtitle": "Sign in to your account",

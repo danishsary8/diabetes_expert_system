@@ -91,3 +91,38 @@
   .login-submit,
   .login-card .login-google { min-height: 44px; }
 }
+
+.login-scene:lang(en) {
+  font-family: "Brandon Grotesque", "Avenir Next", Avenir, "Trebuchet MS", sans-serif;
+}
+.login-scene:lang(en) .login-heading h1 {
+  font-family: "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+  font-size: clamp(1.65rem, 3.1vw, 2.6rem);
+  font-weight: 700;
+  letter-spacing: -.025em;
+}
+.login-card {
+  width: min(100%, 29em);
+  padding: clamp(1.15rem, 3vw, 2.2rem);
+}
+.login-card .login-google { font-family: inherit !important; }
+.login-google-entry, .login-identity {
+  display: flex;
+  align-items: center;
+}
+.login-google-entry { justify-content: center; }
+.login-identity {
+  gap: .65em;
+  padding: .45em .7em;
+  background: #edf2fb;
+  border-radius: .55em;
+}
+.login-identity span { flex: 1; overflow-wrap: anywhere; min-width: 0; }
+.login-identity svg { width: 1em; height: 1em; flex: none; }
+.login-identity button, .login-back { color: var(--blue); font-weight: 600; min-height: 44px; }
+.login-submit, .login-card .login-google, .login-field { min-height: 44px; }
+@media (max-width: 650px) {
+  .login-scene header { margin-bottom: clamp(3.5rem, 12vh, 8rem); }
+  .login-scene { background-position: center top; background-size: cover; }
+  .login-card { margin: 0 auto auto; }
+}

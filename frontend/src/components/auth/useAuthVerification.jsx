@@ -90,6 +90,7 @@ export function useAuthVerification() {
     ready: !siteKey || Boolean(token),
     fields: siteKey ? { turnstile_token: token } : {},
     onFailure,
+    reset,
     widget: siteKey ? <VerificationWidget key={attempt} siteKey={siteKey} onToken={setToken} reset={reset} /> : null,
   }
 }
