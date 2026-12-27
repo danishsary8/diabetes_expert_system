@@ -47,6 +47,9 @@
     "yearsShort": "yrs"
   },
   "auth": {
+    "finishRegistration": "Finish setting up your account",
+    "backToRegistration": "Back to email sign-up",
+    "passwordsMustMatch": "Passwords must match.",
     "emailStepSubtitle": "Enter your email to continue",
     "continueLogin": "Continue",
     "changeEmail": "Change",

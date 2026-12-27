@@ -4,7 +4,7 @@ import { Link, useNavigate } from 'react-router-dom'
 import api, { getApiData, getApiErrorMessage, setAuthTokens } from '../api/client'
 import { useAuth } from '@/contexts/AuthContext'
 import { useLanguage } from '@/contexts/LanguageContext'
-import { LanguageSwitcher } from '@/components/auth/LanguageSwitcher'
+import { AuthSceneHeader } from '@/components/auth/AuthSceneHeader'
 import './login.css'
 import { useAuthVerification } from '@/components/auth/useAuthVerification'
 import { GoogleAuthButton, GoogleIcon } from '@/components/auth/GoogleAuthButton'
@@ -119,16 +119,7 @@ export function LoginPage() {
 
   return (
     <main className="login-scene" lang={language}>
-      <header>
-        <div className="login-brand">
-          <svg viewBox="0 0 48 64" aria-hidden="true">
-            <path fill="#1054ed" d="M24 1C15 15 1 30 1 41a23 23 0 0 0 46 0C47 30 33 15 24 1Z"/>
-            <path stroke="white" strokeWidth="7" d="M24 29v23M13 40.5h22"/>
-          </svg>
-          <div><strong>Diabetes Expert System</strong>{t('auth.clinicalSubtitle', 'Clinical decision support')}</div>
-        </div>
-        <LanguageSwitcher className="login-language" />
-      </header>
+      <AuthSceneHeader />
       <form className="login-card" onSubmit={handleSubmit}>
         <div className="login-heading">
           <h1 ref={googleHeading} tabIndex={step === 'google' ? -1 : undefined}>

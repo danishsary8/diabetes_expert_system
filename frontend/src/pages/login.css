@@ -126,3 +126,6 @@
   .login-scene { background-position: center top; background-size: cover; }
   .login-card { margin: 0 auto auto; }
 }
+
+.signup-scene .signup-hint { margin-top: .35em; font-size: .875em; }
+.signup-scene .login-options { justify-content: flex-start; }

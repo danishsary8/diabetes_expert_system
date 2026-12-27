@@ -4,6 +4,7 @@ import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/re
 import { MemoryRouter } from 'react-router-dom'
 import api from '@/api/client'
 import { LoginPage } from '@/pages/LoginPage'
+import { SignUpPage } from '@/pages/SignUpPage'
 
 vi.mock('@/contexts/AuthContext', () => ({ useAuth: () => ({}) }))
 vi.mock('@/contexts/LanguageContext', () => ({
@@ -88,4 +89,33 @@ it('validates email locally and clears password and verification when changing i
   fireEvent.change(screen.getByLabelText('Password'), { target: { value: 'example' } })
   expect(screen.getByRole('button', { name: 'Sign in' }).disabled).toBe(true)
   expect(post).not.toHaveBeenCalled()
+})
+
+it('requires matching passwords, explicit consent, and verification for registration', async () => {
+  vi.stubEnv('VITE_TURNSTILE_SITE_KEY', 'test-key')
+  const post = vi.spyOn(api, 'post').mockRejectedValue(new Error('registration failed'))
+  render(<MemoryRouter future={{ v7_startTransition: true, v7_relativeSplatPath: true }}><SignUpPage /></MemoryRouter>)
+  fireEvent.change(screen.getByLabelText('Email address'), { target: { value: 'new@example.org' } })
+  fireEvent.click(screen.getByRole('button', { name: 'Continue' }))
+  fireEvent.change(screen.getByLabelText('Full name'), { target: { value: 'Test Patient' } })
+  fireEvent.change(screen.getByLabelText('Password', { exact: true }), { target: { value: 'test-password' } })
+  const confirm = screen.getByLabelText('Confirm password')
+  fireEvent.change(confirm, { target: { value: 'mismatch' } })
+  const submit = screen.getByRole('button', { name: 'Create account' })
+  expect(submit.disabled).toBe(true)
+  fireEvent.submit(submit.form)
+  fireEvent.click(screen.getByText('Verify'))
+  fireEvent.submit(submit.form)
+  expect(post).not.toHaveBeenCalled()
+  fireEvent.click(screen.getByRole('checkbox'))
+  fireEvent.click(submit)
+  expect(screen.getByRole('alert').textContent).toBe('Passwords must match.')
+  expect(post).not.toHaveBeenCalled()
+  fireEvent.change(confirm, { target: { value: 'test-password' } })
+  fireEvent.click(submit)
+  await waitFor(() => expect(post).toHaveBeenCalledWith('/auth/register', {
+    name: 'Test Patient', email: 'new@example.org', password: 'test-password', turnstile_token: 'example-token',
+  }))
+  await screen.findByText('Registration failed')
+  expect(submit.disabled).toBe(true)
 })

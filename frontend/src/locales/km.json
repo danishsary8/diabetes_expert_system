@@ -47,6 +47,9 @@
     "yearsShort": "ឆ្នាំ"
   },
   "auth": {
+    "finishRegistration": "បញ្ចប់ការរៀបចំគណនីរបស់អ្នក",
+    "backToRegistration": "ត្រឡប់ទៅការចុះឈ្មោះដោយអ៊ីមែល",
+    "passwordsMustMatch": "ពាក្យសម្ងាត់ត្រូវតែដូចគ្នា។",
     "emailStepSubtitle": "បញ្ចូលអ៊ីមែលរបស់អ្នកដើម្បីបន្ត",
     "continueLogin": "បន្ត",
     "changeEmail": "ប្តូរ",
