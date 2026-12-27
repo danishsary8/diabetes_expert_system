@@ -46,9 +46,9 @@ const RISK_PILLS = [
 
 // Each step gets its own accent so the journey feels like it is moving forward.
 const STEP_META = [
-  { icon: UserRound, gradient: 'from-cyan-500 to-teal-600', glow: 'shadow-cyan-500/30' },
-  { icon: Ruler, gradient: 'from-emerald-500 to-teal-600', glow: 'shadow-emerald-500/30' },
-  { icon: HeartPulse, gradient: 'from-amber-500 to-orange-600', glow: 'shadow-orange-500/30' },
+  { icon: UserRound, gradient: 'from-cyan-500 to-teal-600' },
+  { icon: Ruler, gradient: 'from-emerald-500 to-teal-600' },
+  { icon: HeartPulse, gradient: 'from-amber-500 to-orange-600' },
 ]
 
 // BMI scale shown under the measurements (WHO adult cut-offs).
@@ -116,8 +116,8 @@ function SideStepper({ step, titles, t }) {
               className={cn(
                 'relative z-10 flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl transition-all duration-300',
                 done && 'bg-[#fff] text-teal-700',
-                current && 'bg-[#fff] text-teal-700 shadow-lg shadow-teal-950/20 ring-4 ring-white/30',
-                !done && !current && 'bg-white/15 text-white/80'
+                current && 'bg-white text-teal-800 ring-2 ring-white/30',
+                !done && !current && 'bg-white/10 text-white/80'
               )}
             >
               {done ? <Check className="h-5 w-5" strokeWidth={3} aria-hidden /> : <Icon className="h-5 w-5" aria-hidden />}
@@ -350,24 +350,16 @@ export function ProfileSetupPage() {
   const bmiPosition = bmi !== null ? Math.min(100, Math.max(0, ((bmi - BMI_MIN) / (BMI_MAX - BMI_MIN)) * 100)) : null
 
   const primaryButtonClass = cn(
-    'group inline-flex min-h-12 cursor-pointer items-center justify-center gap-2 rounded-full bg-gradient-to-r from-primary-600 to-teal-600 px-7 text-[15px] font-semibold text-white shadow-lg shadow-primary-600/25 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-xl hover:shadow-primary-600/30 active:translate-y-0 disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:translate-y-0 motion-reduce:transition-none motion-reduce:hover:translate-y-0',
+    'group inline-flex min-h-12 cursor-pointer items-center justify-center gap-2 rounded-xl bg-[#08736c] px-7 text-[15px] font-semibold text-white transition-colors duration-200 enabled:hover:bg-[#065e59] disabled:cursor-not-allowed disabled:opacity-60 motion-reduce:transition-none',
     focusRing
   )
 
   return (
-    <div className="relative min-h-screen overflow-clip bg-gradient-to-br from-cyan-50 via-white to-emerald-50 dark:from-slate-950 dark:via-slate-950 dark:to-slate-900">
-      {/* Ambient colour */}
-      <div aria-hidden className="pointer-events-none absolute inset-0">
-        <div className="absolute -left-32 -top-32 h-96 w-96 rounded-full bg-cyan-300/30 blur-3xl dark:bg-cyan-500/10" />
-        <div className="absolute -right-24 top-1/3 h-80 w-80 rounded-full bg-emerald-300/30 blur-3xl dark:bg-emerald-500/10" />
-        <div className="absolute -bottom-32 left-1/3 h-96 w-96 rounded-full bg-amber-200/30 blur-3xl dark:bg-amber-500/5" />
-        <div className="absolute inset-0 bg-[radial-gradient(rgb(15_23_42/0.06)_1px,transparent_1px)] [background-size:22px_22px] [mask-image:radial-gradient(ellipse_at_center,black_30%,transparent_75%)] dark:bg-[radial-gradient(rgb(255_255_255/0.05)_1px,transparent_1px)]" />
-      </div>
-
+    <div className="relative min-h-screen overflow-clip bg-[#eff8f8] dark:bg-slate-950">
       {/* Top bar */}
       <header className="relative z-20 mx-auto flex w-full max-w-6xl items-center justify-between gap-4 px-4 pt-4 sm:px-6 lg:px-8">
         <div className="flex items-center gap-2.5">
-          <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-cyan-500 to-emerald-500 text-white shadow-md shadow-cyan-500/30">
+          <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-teal-100 text-teal-800 dark:bg-teal-950 dark:text-teal-200">
             <Sparkles className="h-4.5 w-4.5" aria-hidden />
           </span>
           <span className="text-sm font-semibold text-slate-700 dark:text-slate-200">
@@ -379,10 +371,7 @@ export function ProfileSetupPage() {
 
       <main className="relative z-10 mx-auto grid w-full max-w-6xl items-start gap-6 px-4 pb-20 pt-5 sm:px-6 lg:grid-cols-[minmax(0,360px)_minmax(0,1fr)] lg:gap-7 lg:px-8 lg:pt-6">
         {/* ---------- Colourful side panel (desktop) ---------- */}
-        <aside className="relative hidden overflow-hidden rounded-[28px] bg-gradient-to-br from-teal-600 via-cyan-600 to-emerald-600 p-6 text-white shadow-2xl shadow-teal-900/20 lg:flex lg:flex-col">
-          <div aria-hidden className="pointer-events-none absolute -right-20 -top-20 h-64 w-64 rounded-full bg-white/10" />
-          <div aria-hidden className="pointer-events-none absolute -bottom-24 -left-16 h-72 w-72 rounded-full bg-emerald-300/20 blur-2xl" />
-
+        <aside className="relative hidden overflow-hidden rounded-[28px] bg-gradient-to-b from-[#086b66] to-[#095f61] p-6 text-white lg:flex lg:flex-col">
           <div className="relative">
             <p className="text-xs font-semibold uppercase tracking-[0.16em] text-white/70">
               {t(`${NS}.stepProgress`, 'Step {{current}} of {{total}}', { current: step, total: TOTAL_STEPS })}
@@ -400,7 +389,7 @@ export function ProfileSetupPage() {
           </div>
 
           <div className="relative mt-auto pt-5">
-            <div className="rounded-2xl border border-white/20 bg-white/10 p-4 backdrop-blur-md">
+            <div className="rounded-2xl border border-white/20 bg-white/[0.07] p-4">
               <p className="text-xs font-semibold uppercase tracking-[0.14em] text-white/70">
                 {t(`${NS}.summaryTitle`, 'Your profile so far')}
               </p>
@@ -423,23 +412,19 @@ export function ProfileSetupPage() {
           <form
             onSubmit={handleSubmit}
             noValidate
-            className="relative flex flex-col rounded-[28px] border border-white/70 bg-white/85 p-5 shadow-2xl shadow-slate-900/[0.07] ring-1 ring-slate-900/[0.03] backdrop-blur-xl sm:p-7 dark:border-slate-800 dark:bg-slate-900/85 dark:ring-white/5"
+            className="relative flex flex-col rounded-[28px] border border-slate-200 bg-white p-5 shadow-sm sm:p-7 dark:border-slate-800 dark:bg-slate-900"
           >
             <MobileStepper step={step} titles={stepTitles} />
 
             {/* Step header */}
             <div className="mt-5 flex items-start gap-3 lg:mt-0">
               <span
-                className={cn(
-                  'flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br text-white shadow-lg transition-all duration-300',
-                  meta.gradient,
-                  meta.glow
-                )}
+                className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-teal-100 text-teal-800 dark:bg-teal-950 dark:text-teal-200"
               >
                 <StepIcon className="h-6 w-6" aria-hidden />
               </span>
               <div className="min-w-0 flex-1">
-                <p className="text-xs font-semibold uppercase tracking-[0.14em] text-primary-600 dark:text-primary-400">
+                <p className="text-xs font-semibold uppercase tracking-[0.14em] text-teal-700 dark:text-teal-300">
                   {t(`${NS}.stepLabel`, 'Step {{current}}/{{total}}', { current: step, total: TOTAL_STEPS })}
                 </p>
                 <h1
@@ -455,8 +440,8 @@ export function ProfileSetupPage() {
               </div>
             </div>
 
-            <p className="mt-5 flex items-start gap-2.5 rounded-2xl border border-primary-100 bg-gradient-to-r from-primary-50 to-cyan-50/60 px-4 py-2.5 text-sm leading-6 text-primary-900 dark:border-primary-900/50 dark:from-primary-950/40 dark:to-cyan-950/20 dark:text-primary-100">
-              <Sparkles className="mt-1 h-4 w-4 shrink-0 text-primary-600 dark:text-primary-400" aria-hidden />
+            <p className="mt-5 flex items-start gap-2.5 rounded-2xl border border-teal-100 bg-teal-50 px-4 py-2.5 text-sm leading-6 text-teal-950 dark:border-teal-900/60 dark:bg-teal-950/40 dark:text-teal-100">
+              <Sparkles className="mt-1 h-4 w-4 shrink-0 text-teal-700 dark:text-teal-300" aria-hidden />
               {stepDescriptions[step - 1]}
             </p>
 
