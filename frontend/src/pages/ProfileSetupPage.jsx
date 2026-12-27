@@ -102,12 +102,12 @@ function SideStepper({ step, titles, t }) {
         const current = s === step
         const Icon = STEP_META[index].icon
         return (
-          <li key={title} className="relative flex items-center gap-4 rounded-2xl px-3 py-3" aria-current={current ? 'step' : undefined}>
+          <li key={title} className="relative flex items-center gap-4 rounded-2xl px-3 py-2" aria-current={current ? 'step' : undefined}>
             {s < TOTAL_STEPS ? (
               <span
                 aria-hidden
                 className={cn(
-                  'absolute left-[2.15rem] top-[3.4rem] h-[calc(100%-2.6rem)] w-0.5 rounded-full transition-colors duration-500',
+                  'absolute left-[2.15rem] top-[3.1rem] h-[calc(100%-2.4rem)] w-0.5 rounded-full transition-colors duration-500',
                   done ? 'bg-[#fff]' : 'bg-white/25'
                 )}
               />
@@ -175,7 +175,7 @@ function MobileStepper({ step, titles }) {
 function SummaryRow({ label, value }) {
   const empty = value === null || value === undefined || value === ''
   return (
-    <div className="flex items-center justify-between gap-3 py-2.5">
+    <div className="flex items-center justify-between gap-3 py-2">
       <dt className="text-sm text-white/75">{label}</dt>
       <dd className={cn('truncate text-sm font-semibold', empty ? 'text-white/45' : 'text-white')}>{empty ? '—' : value}</dd>
     </div>
@@ -365,7 +365,7 @@ export function ProfileSetupPage() {
       </div>
 
       {/* Top bar */}
-      <header className="relative z-20 mx-auto flex w-full max-w-6xl items-center justify-between gap-4 px-4 pt-5 sm:px-6 lg:px-8">
+      <header className="relative z-20 mx-auto flex w-full max-w-6xl items-center justify-between gap-4 px-4 pt-4 sm:px-6 lg:px-8">
         <div className="flex items-center gap-2.5">
           <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-cyan-500 to-emerald-500 text-white shadow-md shadow-cyan-500/30">
             <Sparkles className="h-4.5 w-4.5" aria-hidden />
@@ -377,9 +377,9 @@ export function ProfileSetupPage() {
         <LanguageSwitcher />
       </header>
 
-      <main className="relative z-10 mx-auto grid w-full max-w-6xl gap-6 px-4 pb-28 pt-6 sm:px-6 lg:grid-cols-[minmax(0,360px)_minmax(0,1fr)] lg:gap-8 lg:px-8 lg:pt-10">
+      <main className="relative z-10 mx-auto grid w-full max-w-6xl items-start gap-6 px-4 pb-20 pt-5 sm:px-6 lg:grid-cols-[minmax(0,360px)_minmax(0,1fr)] lg:gap-7 lg:px-8 lg:pt-6">
         {/* ---------- Colourful side panel (desktop) ---------- */}
-        <aside className="relative hidden overflow-hidden rounded-[28px] bg-gradient-to-br from-teal-600 via-cyan-600 to-emerald-600 p-7 text-white shadow-2xl shadow-teal-900/20 lg:flex lg:flex-col">
+        <aside className="relative hidden overflow-hidden rounded-[28px] bg-gradient-to-br from-teal-600 via-cyan-600 to-emerald-600 p-6 text-white shadow-2xl shadow-teal-900/20 lg:flex lg:flex-col">
           <div aria-hidden className="pointer-events-none absolute -right-20 -top-20 h-64 w-64 rounded-full bg-white/10" />
           <div aria-hidden className="pointer-events-none absolute -bottom-24 -left-16 h-72 w-72 rounded-full bg-emerald-300/20 blur-2xl" />
 
@@ -395,11 +395,11 @@ export function ProfileSetupPage() {
             </p>
           </div>
 
-          <div className="relative mt-7">
+          <div className="relative mt-5">
             <SideStepper step={step} titles={stepTitles} t={t} />
           </div>
 
-          <div className="relative mt-auto pt-7">
+          <div className="relative mt-auto pt-5">
             <div className="rounded-2xl border border-white/20 bg-white/10 p-4 backdrop-blur-md">
               <p className="text-xs font-semibold uppercase tracking-[0.14em] text-white/70">
                 {t(`${NS}.summaryTitle`, 'Your profile so far')}
@@ -423,15 +423,15 @@ export function ProfileSetupPage() {
           <form
             onSubmit={handleSubmit}
             noValidate
-            className="relative flex h-full flex-col rounded-[28px] border border-white/70 bg-white/85 p-6 shadow-2xl shadow-slate-900/[0.07] ring-1 ring-slate-900/[0.03] backdrop-blur-xl sm:p-9 dark:border-slate-800 dark:bg-slate-900/85 dark:ring-white/5"
+            className="relative flex flex-col rounded-[28px] border border-white/70 bg-white/85 p-5 shadow-2xl shadow-slate-900/[0.07] ring-1 ring-slate-900/[0.03] backdrop-blur-xl sm:p-7 dark:border-slate-800 dark:bg-slate-900/85 dark:ring-white/5"
           >
             <MobileStepper step={step} titles={stepTitles} />
 
             {/* Step header */}
-            <div className="mt-6 flex items-start gap-4 lg:mt-0">
+            <div className="mt-5 flex items-start gap-3 lg:mt-0">
               <span
                 className={cn(
-                  'flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br text-white shadow-lg transition-all duration-300',
+                  'flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br text-white shadow-lg transition-all duration-300',
                   meta.gradient,
                   meta.glow
                 )}
@@ -455,19 +455,19 @@ export function ProfileSetupPage() {
               </div>
             </div>
 
-            <p className="mt-6 flex items-start gap-2.5 rounded-2xl border border-primary-100 bg-gradient-to-r from-primary-50 to-cyan-50/60 px-4 py-3 text-sm leading-6 text-primary-900 dark:border-primary-900/50 dark:from-primary-950/40 dark:to-cyan-950/20 dark:text-primary-100">
+            <p className="mt-5 flex items-start gap-2.5 rounded-2xl border border-primary-100 bg-gradient-to-r from-primary-50 to-cyan-50/60 px-4 py-2.5 text-sm leading-6 text-primary-900 dark:border-primary-900/50 dark:from-primary-950/40 dark:to-cyan-950/20 dark:text-primary-100">
               <Sparkles className="mt-1 h-4 w-4 shrink-0 text-primary-600 dark:text-primary-400" aria-hidden />
               {stepDescriptions[step - 1]}
             </p>
 
             {/* Step body — keyed so each step animates in */}
-            <div key={step} className="mt-7 flex-1 animate-in fade-in slide-in-from-right-4 duration-300 motion-reduce:animate-none">
+            <div key={step} className="mt-5 flex-1 animate-in fade-in slide-in-from-right-4 duration-300 motion-reduce:animate-none">
               {/* Step 1: About you */}
               {step === 1 ? (
-                <div className="space-y-7">
+                <div className="space-y-5">
                   <fieldset>
                     <legend className={fieldLabel}>{t(`${NS}.genderLabel`, 'Gender')}</legend>
-                    <div className="mt-3 grid grid-cols-3 gap-3" role="radiogroup">
+                    <div className="mt-2 grid grid-cols-3 gap-2 sm:gap-3" role="radiogroup">
                       {GENDER_OPTIONS.map((option) => {
                         const selected = profile.gender === option.value
                         const Icon = option.icon
@@ -479,14 +479,14 @@ export function ProfileSetupPage() {
                             aria-checked={selected}
                             onClick={() => update({ gender: option.value })}
                             className={cn(
-                              'relative flex min-h-[104px] cursor-pointer flex-col items-center justify-center gap-2.5 rounded-2xl border-2 px-2 py-4 text-sm font-semibold transition-all duration-200 motion-reduce:transition-none',
+                              'relative flex min-h-[84px] cursor-pointer flex-col items-center justify-center gap-2 rounded-2xl border-2 px-2 py-2.5 text-sm font-semibold transition-all duration-200 motion-reduce:transition-none',
                               focusRing,
                               selected
                                 ? 'border-primary-500 bg-primary-50/80 text-primary-800 shadow-md shadow-primary-500/10 dark:border-primary-400 dark:bg-primary-950/40 dark:text-primary-100'
                                 : 'border-slate-200 bg-white text-slate-700 hover:-translate-y-0.5 hover:border-slate-300 hover:shadow-md dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:border-slate-600'
                             )}
                           >
-                            <span className={cn('flex h-11 w-11 items-center justify-center rounded-full transition-transform duration-200', option.tone, selected && 'scale-110')}>
+                            <span className={cn('flex h-9 w-9 items-center justify-center rounded-full transition-transform duration-200', option.tone, selected && 'scale-110')}>
                               <Icon className="h-5 w-5" aria-hidden />
                             </span>
                             {t(option.labelKey, option.fallback)}
@@ -690,7 +690,7 @@ export function ProfileSetupPage() {
             ) : null}
 
             {/* Actions */}
-            <div className="mt-8 flex items-center justify-between gap-3 border-t border-slate-100 pt-6 dark:border-slate-800">
+            <div className="mt-6 flex items-center justify-between gap-3 border-t border-slate-100 pt-4 dark:border-slate-800">
               {step > 1 ? (
                 <button
                   type="button"
