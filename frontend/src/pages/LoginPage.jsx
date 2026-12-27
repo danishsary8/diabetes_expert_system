@@ -190,7 +190,7 @@ export function LoginPage() {
         </>}
 
         {step !== 'email' && verification.widget && (
-          <div><strong>{t('auth.challengeTitle', 'Security check')}</strong>{verification.widget}</div>
+          <div className="login-security"><strong>{t('auth.challengeTitle', 'Security check')}</strong>{verification.widget}</div>
         )}
         {error && <p role="alert" className="text-red-700">{error}</p>}
 
