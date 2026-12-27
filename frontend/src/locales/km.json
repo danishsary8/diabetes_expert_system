@@ -47,6 +47,10 @@
     "yearsShort": "ឆ្នាំ"
   },
   "auth": {
+    "emailStepSubtitle": "បញ្ចូលអ៊ីមែលរបស់អ្នកដើម្បីបន្ត",
+    "continueLogin": "បន្ត",
+    "changeEmail": "ប្តូរ",
+    "backToEmail": "ត្រឡប់ទៅការចូលដោយអ៊ីមែល",
     "clinicalSubtitle": "ជំនួយការសម្រេចចិត្តគ្លីនិក",
     "welcomeHeading": "សូមស្វាគមន៍មកវិញ",
     "signInSubtitle": "ចូលទៅកាន់គណនីរបស់អ្នក",
