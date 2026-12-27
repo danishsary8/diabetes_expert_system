@@ -119,3 +119,20 @@ it('requires matching passwords, explicit consent, and verification for registra
   await screen.findByText('Registration failed')
   expect(submit.disabled).toBe(true)
 })
+
+it('shows verification on the email screen and carries it to password submission', async () => {
+  vi.stubEnv('VITE_TURNSTILE_SITE_KEY', 'test-key')
+  const post = vi.spyOn(api, 'post').mockRejectedValue(new Error('login failed'))
+  render(<MemoryRouter future={{ v7_startTransition: true, v7_relativeSplatPath: true }}><LoginPage /></MemoryRouter>)
+  const verify = screen.getByRole('button', { name: 'Verify' })
+  fireEvent.click(verify)
+  fireEvent.change(screen.getByLabelText('Email address'), { target: { value: 'user@example.org' } })
+  fireEvent.click(screen.getByRole('button', { name: 'Continue' }))
+  expect(screen.getByRole('button', { name: 'Verify' })).toBe(verify)
+  fireEvent.change(screen.getByLabelText('Password', { exact: true }), { target: { value: 'example' } })
+  fireEvent.click(screen.getByRole('button', { name: 'Sign in' }))
+  await waitFor(() => expect(post).toHaveBeenCalledWith('/auth/login', expect.objectContaining({
+    turnstile_token: 'example-token',
+  })))
+  await screen.findByText('Login failed')
+})

@@ -48,7 +48,7 @@ export function SignUpPage() {
 
   function goTo(nextStep) {
     flowVersion.current += 1
-    verification.reset()
+    if (nextStep === 'email') verification.reset()
     setError('')
     setShowPassword(false)
     setStep(nextStep)
@@ -136,23 +136,6 @@ export function SignUpPage() {
                 placeholder={t('auth.enterEmail', 'Enter your email address')} value={formData.email} onChange={changeField} />
             </div>
           </div>
-          <button className="login-submit" type="submit" disabled={!formData.email.trim() || loading}>
-            {t('auth.continueLogin', 'Continue')}
-          </button>
-          {googleClientId && <>
-            <div className="login-divider">{t('auth.orDivider', 'or')}</div>
-            {verification.widget ? (
-              <button className="login-google login-google-entry" type="button" onClick={() => goTo('google')} disabled={loading}>
-                <GoogleIcon /> {t('auth.signupWithGoogle', 'Sign up with Google')}
-              </button>
-            ) : (
-              <GoogleAuthButton className="login-google" mode="signup" onSuccess={handleGoogleSuccess}
-                onError={handleGoogleError} disabled={loading} />
-            )}
-          </>}
-          <p className="text-center">{t('auth.alreadyHaveAccount', 'Already have an account?')}{' '}
-            <Link to="/login">{t('auth.signInAction', 'Sign in')}</Link>
-          </p>
         </>}
 
         {step === 'details' && <>
@@ -202,10 +185,30 @@ export function SignUpPage() {
           </div>
         </>}
 
-        {step !== 'email' && verification.widget && (
+        {verification.widget && (
           <div className="login-security"><strong>{t('auth.challengeTitle', 'Security check')}</strong>{verification.widget}</div>
         )}
         {error && <p role="alert" className="text-red-700">{error}</p>}
+
+        {step === 'email' && <>
+          <button className="login-submit" type="submit" disabled={!formData.email.trim() || loading}>
+            {t('auth.continueLogin', 'Continue')}
+          </button>
+          {googleClientId && <>
+            <div className="login-divider">{t('auth.orDivider', 'or')}</div>
+            {verification.widget ? (
+              <button className="login-google login-google-entry" type="button" onClick={() => goTo('google')} disabled={loading}>
+                <GoogleIcon /> {t('auth.signupWithGoogle', 'Sign up with Google')}
+              </button>
+            ) : (
+              <GoogleAuthButton className="login-google" mode="signup" onSuccess={handleGoogleSuccess}
+                onError={handleGoogleError} disabled={loading} />
+            )}
+          </>}
+          <p className="text-center">{t('auth.alreadyHaveAccount', 'Already have an account?')}{' '}
+            <Link to="/login">{t('auth.signInAction', 'Sign in')}</Link>
+          </p>
+        </>}
         {step === 'details' && (
           <button className="login-submit" type="submit" disabled={loading || !verification.ready}>
             {loading ? t('auth.creatingAccount', 'Creating account...') : t('auth.createAction', 'Create account')}
