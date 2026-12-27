@@ -198,3 +198,9 @@
 @media (max-width: 650px) {
   .login-card { row-gap: 16px; }
 }
+
+.login-page {
+  gap: clamp(12px, 2vh, 24px);
+  padding-block-start: clamp(12px, 2vh, 24px);
+}
+.login-page .login-card { align-self: start; }

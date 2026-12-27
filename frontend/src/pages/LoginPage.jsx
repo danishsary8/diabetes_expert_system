@@ -118,7 +118,7 @@ export function LoginPage() {
   }
 
   return (
-    <main className="login-scene" lang={language}>
+    <main className="login-scene login-page" lang={language}>
       <AuthSceneHeader />
       <form className="login-card" onSubmit={handleSubmit}>
         <div className="login-heading">
