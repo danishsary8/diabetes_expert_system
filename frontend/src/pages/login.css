@@ -25,7 +25,6 @@
 .login-options label,
 .login-field,
 .login-divider,
-.login-google-entry,
 .login-identity {
   display: flex;
   align-items: center;
@@ -120,9 +119,9 @@
 .signup-scene .login-options { justify-content: flex-start; column-gap: 6px; row-gap: 0; }
 .signup-hint { margin-top: 5px; color: var(--muted); font-size: 13px; }
 
-.login-card a, .login-options button, .login-identity button, .login-back { color: var(--blue); font-weight: 650; }
-.login-card a, .login-options button, .login-identity button, .login-back { text-underline-offset: 3px; }
-.login-card a:hover, .login-options button:hover, .login-identity button:hover, .login-back:hover { text-decoration: underline; }
+.login-card a, .login-options button, .login-identity button { color: var(--blue); font-weight: 650; }
+.login-card a, .login-options button, .login-identity button { text-underline-offset: 3px; }
+.login-card a:hover, .login-options button:hover, .login-identity button:hover { text-decoration: underline; }
 .login-card button:enabled { cursor: pointer; }
 .login-card button:disabled { cursor: not-allowed; }
 
@@ -166,7 +165,7 @@
 }
 .login-identity span { flex: 1; min-width: 0; overflow-wrap: anywhere; }
 .login-identity svg { width: 16px; height: 16px; flex: none; }
-.login-identity button, .login-back, .login-options button { min-height: 44px; }
+.login-identity button, .login-options button { min-height: 44px; }
 
 .login-scene :is(button, a, input[type='checkbox']):focus-visible {
   outline: 2px solid var(--blue);

@@ -7,7 +7,7 @@ import { useLanguage } from '@/contexts/LanguageContext'
 import { AuthSceneHeader } from '@/components/auth/AuthSceneHeader'
 import './login.css'
 import { useAuthVerification } from '@/components/auth/useAuthVerification'
-import { GoogleAuthButton, GoogleIcon } from '@/components/auth/GoogleAuthButton'
+import { GoogleAuthButton } from '@/components/auth/GoogleAuthButton'
 
 const googleClientId = import.meta.env.VITE_GOOGLE_CLIENT_ID
 const demoMode = ['1', 'true', 'yes', 'on'].includes(
@@ -36,7 +36,6 @@ export function LoginPage() {
   const [step, setStep] = useState('email')
   const emailInput = useRef(null)
   const passwordInput = useRef(null)
-  const googleHeading = useRef(null)
   const movingFocus = useRef(false)
   const flowVersion = useRef(0)
   const currentVersion = flowVersion.current
@@ -44,7 +43,7 @@ export function LoginPage() {
   useEffect(() => {
     if (!movingFocus.current) return
     movingFocus.current = false
-    const target = { email: emailInput, password: passwordInput, google: googleHeading }[step]
+    const target = step === 'email' ? emailInput : passwordInput
     target.current?.focus()
   }, [step])
 
@@ -122,9 +121,8 @@ export function LoginPage() {
       <AuthSceneHeader />
       <form className="login-card" onSubmit={handleSubmit}>
         <div className="login-heading">
-          <h1 ref={googleHeading} tabIndex={step === 'google' ? -1 : undefined}>
+          <h1>
             {step === 'password' ? t('auth.enterPassword', 'Enter your password')
-              : step === 'google' ? t('auth.signinWithGoogle', 'Sign in with Google')
               : t('auth.welcomeHeading', 'Welcome back')}
           </h1>
           {step === 'email' && t('auth.emailStepSubtitle', 'Enter your email to continue')}
@@ -183,14 +181,8 @@ export function LoginPage() {
           </button>
           {googleClientId && <>
             <div className="login-divider">{t('auth.orDivider', 'or')}</div>
-            {verification.widget ? (
-              <button type="button" className="login-google login-google-entry" disabled={loading} onClick={() => goTo('google')}>
-                <GoogleIcon /> {t('auth.signinWithGoogle', 'Sign in with Google')}
-              </button>
-            ) : (
-              <GoogleAuthButton className="login-google" mode="signin" onSuccess={handleGoogleSuccess}
-                onError={handleGoogleError} disabled={loading} />
-            )}
+            <GoogleAuthButton className="login-google" mode="signin" onSuccess={handleGoogleSuccess}
+              onError={handleGoogleError} disabled={loading || !verification.ready} />
           </>}
           <p className="text-center">{t('auth.noAccount', "Don't have an account?")}{' '}
             <Link to="/sign-up" state={{ authTransition: 'to-register' }}>{t('auth.createAction', 'Create account')}</Link>
@@ -202,13 +194,6 @@ export function LoginPage() {
             {loading ? t('auth.signingIn', 'Signing in...') : t('auth.signInAction', 'Sign in')}
           </button>
         )}
-        {step === 'google' && <>
-          <GoogleAuthButton className="login-google" mode="signin" onSuccess={handleGoogleSuccess}
-            onError={handleGoogleError} disabled={loading || !verification.ready} />
-          <button className="login-back" type="button" disabled={loading} onClick={() => goTo('email')}>
-            {t('auth.backToEmail', 'Back to email sign-in')}
-          </button>
-        </>}
       </form>
     </main>
   )

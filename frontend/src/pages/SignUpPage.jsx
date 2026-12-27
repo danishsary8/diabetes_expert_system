@@ -7,7 +7,7 @@ import { useLanguage } from '@/contexts/LanguageContext'
 import { AuthSceneHeader } from '@/components/auth/AuthSceneHeader'
 import './login.css'
 import { useAuthVerification } from '@/components/auth/useAuthVerification'
-import { GoogleAuthButton, GoogleIcon } from '@/components/auth/GoogleAuthButton'
+import { GoogleAuthButton } from '@/components/auth/GoogleAuthButton'
 
 const googleClientId = import.meta.env.VITE_GOOGLE_CLIENT_ID
 
@@ -121,7 +121,6 @@ export function SignUpPage() {
         <div className="login-heading">
           <h1 ref={stepHeading} tabIndex={-1}>
             {step === 'details' ? t('auth.finishRegistration', 'Finish setting up your account')
-              : step === 'google' ? t('auth.signupWithGoogle', 'Sign up with Google')
               : t('auth.createAction', 'Create account')}
           </h1>
           {step === 'email' && t('auth.emailStepSubtitle', 'Enter your email to continue')}
@@ -196,14 +195,8 @@ export function SignUpPage() {
           </button>
           {googleClientId && <>
             <div className="login-divider">{t('auth.orDivider', 'or')}</div>
-            {verification.widget ? (
-              <button className="login-google login-google-entry" type="button" onClick={() => goTo('google')} disabled={loading}>
-                <GoogleIcon /> {t('auth.signupWithGoogle', 'Sign up with Google')}
-              </button>
-            ) : (
-              <GoogleAuthButton className="login-google" mode="signup" onSuccess={handleGoogleSuccess}
-                onError={handleGoogleError} disabled={loading} />
-            )}
+            <GoogleAuthButton className="login-google" mode="signup" onSuccess={handleGoogleSuccess}
+              onError={handleGoogleError} disabled={loading || !verification.ready} />
           </>}
           <p className="text-center">{t('auth.alreadyHaveAccount', 'Already have an account?')}{' '}
             <Link to="/login">{t('auth.signInAction', 'Sign in')}</Link>
@@ -214,13 +207,6 @@ export function SignUpPage() {
             {loading ? t('auth.creatingAccount', 'Creating account...') : t('auth.createAction', 'Create account')}
           </button>
         )}
-        {step === 'google' && <>
-          <GoogleAuthButton className="login-google" mode="signup" onSuccess={handleGoogleSuccess}
-            onError={handleGoogleError} disabled={loading || !verification.ready} />
-          <button className="login-back" type="button" onClick={() => goTo('email')} disabled={loading}>
-            {t('auth.backToRegistration', 'Back to email sign-up')}
-          </button>
-        </>}
       </form>
     </main>
   )
