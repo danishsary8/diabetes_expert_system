@@ -1,4 +1,4 @@
-from sqlalchemy import func
+from sqlalchemy import String, cast, func
 from sqlalchemy.orm import joinedload, selectinload
 
 from app.extensions import db
@@ -40,10 +40,11 @@ class UserRepository:
 
         if search:
             term = f"%{search.lower()}%"
-            query = query.filter(
-                func.lower(User.name).like(term)
-                | func.lower(User.email).like(term)
-            )
+            match = func.lower(User.name).like(term) | func.lower(User.email).like(term)
+            account_id = search.removeprefix("#")
+            if account_id.isdecimal():
+                match = match | (cast(User.id, String) == account_id)
+            query = query.filter(match)
 
         if role:
             query = query.join(User.roles).filter(func.lower(Role.name) == role.lower())

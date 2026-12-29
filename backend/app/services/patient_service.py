@@ -1,4 +1,4 @@
-from datetime import datetime, timezone
+from datetime import date, datetime, timedelta, timezone
 
 from app.errors import NotFoundError, ValidationError
 
@@ -138,9 +138,10 @@ class PatientService:
             raw_dob = normalized["date_of_birth"]
             if raw_dob:
                 try:
-                    normalized["date_of_birth"] = datetime.fromisoformat(str(raw_dob)).date()
+                    birth_date = datetime.fromisoformat(str(raw_dob)).date()
                 except ValueError as exc:
                     raise ValidationError("date_of_birth must be an ISO date (YYYY-MM-DD).") from exc
+                normalized["date_of_birth"] = self._validate_birth_date(birth_date)
             else:
                 normalized["date_of_birth"] = None
 
@@ -246,7 +247,7 @@ class PatientService:
         if not isinstance(payload, dict):
             raise ValidationError("A JSON object is required.")
 
-        normalized = {}
+        normalized: dict[str, object] = {}
 
         if require_full_name or "full_name" in payload:
             full_name = str(payload.get("full_name", "")).strip()
@@ -267,7 +268,7 @@ class PatientService:
 
         if "date_of_birth" in payload:
             date_raw = str(payload.get("date_of_birth") or "").strip()
-            normalized["date_of_birth"] = self._parse_date(date_raw) if date_raw else None
+            normalized["date_of_birth"] = self._validate_birth_date(self._parse_date(date_raw)) if date_raw else None
 
         if "phone" in payload:
             normalized["phone"] = str(payload.get("phone") or "").strip() or None
@@ -340,6 +341,13 @@ class PatientService:
             return int(value)
         except (TypeError, ValueError) as exc:
             raise ValidationError(f"{field_name} must be an integer.") from exc
+
+    @staticmethod
+    def _validate_birth_date(value: date) -> date:
+        # Compare calendar days in Cambodia, including the hours before UTC midnight.
+        if value > datetime.now(timezone(timedelta(hours=7))).date():
+            raise ValidationError("date_of_birth cannot be in the future.")
+        return value
 
     @staticmethod
     def _parse_date(value: str):

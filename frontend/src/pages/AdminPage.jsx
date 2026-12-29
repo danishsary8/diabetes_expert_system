@@ -108,19 +108,21 @@ export function AdminPage() {
   const [creatingUser, setCreatingUser] = useState(false)
   const [createForm, setCreateForm] = useState({ name: '', email: '', password: '', role: 'patient' })
 
-  async function loadUsers() {
+  const [usersRevision, setUsersRevision] = useState(0)
+
+  async function loadUsers(signal) {
     setUsersLoading(true)
     try {
       const params = new URLSearchParams({ limit: '20' })
       if (search.trim()) params.set('search', search.trim())
       if (roleFilter !== 'all') params.set('role', roleFilter)
       if (statusFilter !== 'all') params.set('status', statusFilter)
-      const response = await api.get(`/admin/users?${params.toString()}`)
-      setUsers(getApiData(response) || [])
+      const response = await api.get(`/admin/users?${params.toString()}`, { signal })
+      if (!signal.aborted) setUsers(getApiData(response) || [])
     } catch (err) {
-      setError(getApiErrorMessage(err, 'Unable to load users.'))
+      if (!signal.aborted) setError(getApiErrorMessage(err, 'Unable to load users.'))
     } finally {
-      setUsersLoading(false)
+      if (!signal.aborted) setUsersLoading(false)
     }
   }
 
@@ -144,9 +146,13 @@ export function AdminPage() {
 
   useEffect(() => { loadDashboard() }, [])
   useEffect(() => {
-    const timer = window.setTimeout(loadUsers, 220)
-    return () => window.clearTimeout(timer)
-  }, [search, roleFilter, statusFilter])
+    const controller = new AbortController()
+    const timer = window.setTimeout(() => loadUsers(controller.signal), 220)
+    return () => {
+      window.clearTimeout(timer)
+      controller.abort()
+    }
+  }, [search, roleFilter, statusFilter, usersRevision])
 
   const userCounts = stats?.users || {}
   const activeUsers = Number(userCounts.active || 0)
@@ -171,7 +177,9 @@ export function AdminPage() {
     try {
       await api.patch(`/admin/users/${target.id}/status`, { is_active: !target.is_active })
       notify.success(target.is_active ? 'Account deactivated.' : 'Account activated.')
-      await Promise.all([loadDashboard(), loadUsers()])
+      setUsersLoading(true)
+      setUsersRevision(previous => previous + 1)
+      await loadDashboard()
     } catch (err) {
       notify.error(getApiErrorMessage(err, 'Unable to update account status.'))
     } finally {
@@ -187,7 +195,9 @@ export function AdminPage() {
       notify.success('User account created.')
       setShowCreateUser(false)
       setCreateForm({ name: '', email: '', password: '', role: 'patient' })
-      await Promise.all([loadDashboard(), loadUsers()])
+      setUsersLoading(true)
+      setUsersRevision(previous => previous + 1)
+      await loadDashboard()
     } catch (err) {
       notify.error(getApiErrorMessage(err, 'Unable to create user account.'))
     } finally {
