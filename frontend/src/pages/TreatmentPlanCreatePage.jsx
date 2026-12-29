@@ -481,8 +481,8 @@ export function TreatmentPlanCreatePage() {
             Cancel
           </button>
           <button
-            type="button"
-            onClick={handleSubmit}
+            type="submit"
+            form="treatment-plan-form"
             disabled={saving}
             className="inline-flex items-center gap-2 rounded-xl bg-primary-600 px-4 py-2 text-xs font-semibold text-white shadow-sm hover:bg-primary-700 active:scale-[0.98] transition disabled:opacity-60 dark:bg-primary-500 dark:hover:bg-primary-600"
           >
@@ -492,7 +492,7 @@ export function TreatmentPlanCreatePage() {
         </div>
       </div>
 
-      <form onSubmit={handleSubmit} className="space-y-6">
+      <form id="treatment-plan-form" onSubmit={handleSubmit} className="space-y-6">
         {/* ============================================================== */}
         {/* KNOWLEDGE BASE CLINICAL PROTOCOL PRESETS BANNER                */}
         {/* ============================================================== */}
