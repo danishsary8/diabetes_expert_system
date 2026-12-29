@@ -14,7 +14,7 @@ vi.mock('recharts', async importOriginal => ({ ...await importOriginal(), Respon
 
 it('shows a recoverable error instead of empty history and retries the summary', async () => {
   const get = vi.spyOn(api, 'get').mockImplementation(async url => {
-    if (url === '/patients/mine') return { data: { success: true, data: {} } }
+    if (url !== '/diagnosis/mine') return { data: { success: true, data: url === '/patients/mine' ? {} : null } }
     throw new Error('Service unavailable')
   })
   const view = render(<MemoryRouter future={{ v7_startTransition: true, v7_relativeSplatPath: true }}><PatientDashboardPage /></MemoryRouter>)
@@ -24,8 +24,8 @@ it('shows a recoverable error instead of empty history and retries the summary',
     get.mockResolvedValueOnce({ data: { success: true, data: [{ id: 42, diagnosis: 'Test assessment', facts: {} }] } })
     fireEvent.click(retry)
     expect(await screen.findByText('Test assessment')).toBeTruthy()
-    expect(get).toHaveBeenLastCalledWith('/diagnosis/mine', expect.objectContaining({
-      params: { view: 'dashboard', limit: 1 }, timeout: 65000,
+    expect(get).toHaveBeenCalledWith('/diagnosis/mine', expect.objectContaining({
+      params: { limit: 20 }, timeout: 65000,
     }))
   } finally {
     view.unmount()
@@ -39,7 +39,7 @@ it('bounds the entire load, including delayed retries, and ignores an obsolete r
   let firstSignal
   let summaries = 0
   const get = vi.spyOn(api, 'get').mockImplementation((url, options) => {
-    if (url === '/patients/mine') return new Promise(() => {})
+    if (url !== '/diagnosis/mine') return Promise.resolve({ data: { success: true, data: url === '/patients/mine' ? {} : null } })
     if (++summaries === 1) {
       firstSignal = options.signal
       return new Promise(resolve => { finishFirst = resolve })
@@ -48,8 +48,8 @@ it('bounds the entire load, including delayed retries, and ignores an obsolete r
   })
   const view = render(<MemoryRouter future={{ v7_startTransition: true, v7_relativeSplatPath: true }}><PatientDashboardPage /></MemoryRouter>)
   try {
-    expect(screen.getByRole("link", { name: "Health check" }).getAttribute("href")).toBe("/diagnosis")
-    expect(screen.getByRole("link", { name: "Diabetes Guide" }).getAttribute("href")).toBe("/guide")
+    expect(screen.getByRole("link", { name: "Start assessment" }).getAttribute("href")).toBe("/diagnosis")
+    expect(screen.getByRole("link", { name: "Open guide" }).getAttribute("href")).toBe("/guide")
     await act(() => vi.advanceTimersByTimeAsync(4000))
     expect(screen.getByRole('status').textContent).toMatch(/taking longer/)
     expect(firstSignal.aborted).toBe(false)
@@ -71,7 +71,7 @@ it('lets a slow summary finish without making a second request', async () => {
   vi.useFakeTimers()
   let resolveSummary
   const get = vi.spyOn(api, 'get').mockImplementation(url => {
-    if (url === '/patients/mine') return Promise.resolve({ data: {} })
+    if (url !== '/diagnosis/mine') return Promise.resolve({ data: { success: true, data: url === '/patients/mine' ? {} : null } })
     return new Promise(resolve => { resolveSummary = resolve })
   })
   const view = render(<MemoryRouter future={{ v7_startTransition: true, v7_relativeSplatPath: true }}><PatientDashboardPage /></MemoryRouter>)
@@ -86,5 +86,30 @@ it('lets a slow summary finish without making a second request', async () => {
     view.unmount()
     get.mockRestore()
     vi.useRealTimers()
+  }
+})
+
+it('renders only saved readings and keeps them visible when the care plan request fails', async () => {
+  const get = vi.spyOn(api, 'get').mockImplementation(async url => {
+    if (url === '/treatment-plans/mine') throw new Error('Service unavailable')
+    return { data: { success: true, data: url === '/patients/mine'
+      ? { profile_completed: false, smoking: false }
+      : [
+          { id: 2, created_at: '2026-12-28T08:00:00Z', diagnosis: 'Saved assessment', facts: { hba1c: 5.2 } },
+          { id: 1, created_at: '2026-12-22T08:00:00Z', facts: { fasting_glucose: 97 } },
+        ] } }
+  })
+  const view = render(<MemoryRouter><PatientDashboardPage /></MemoryRouter>)
+  try {
+    expect(await screen.findByText('Saved assessment')).toBeTruthy()
+    expect(screen.getByText('97')).toBeTruthy()
+    expect(screen.getByText('5.2')).toBeTruthy()
+    expect(screen.queryByText('118')).toBeNull()
+    expect(screen.getAllByText('Not recorded')).toHaveLength(5)
+    expect(screen.getByRole('alert').textContent).toMatch(/could not load/)
+    expect(screen.queryByText('No care plan yet')).toBeNull()
+  } finally {
+    view.unmount()
+    get.mockRestore()
   }
 })
