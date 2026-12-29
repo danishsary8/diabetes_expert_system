@@ -1,11 +1,11 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { Activity, ArrowRight, Armchair, Cigarette, ClipboardList, Droplets, FileText, GraduationCap, HeartPulse, Scale, UserRound, Users } from 'lucide-react'
+import { Activity, ArrowRight, Armchair, CalendarDays, Cigarette, ClipboardList, Droplets, FileText, GraduationCap, HeartPulse, Scale, UserRound, Users } from 'lucide-react'
 import { CartesianGrid, Line, LineChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts'
 import api, { getApiData, STARTUP_READ_MS } from '@/api/client'
 import { useAuth } from '@/contexts/AuthContext'
 import { useLanguage } from '@/contexts/LanguageContext'
-import { formatDateTime, getDateTimeTimestamp } from '@/lib/datetime'
+import { CAMBODIA_TIME_ZONE, formatDateTime, getDateTimeTimestamp } from '@/lib/datetime'
 import './patient-home.css'
 
 const READ_DEADLINE = 75000
@@ -100,10 +100,10 @@ function ReadStatus({ read, t }) {
     : t('patientHome.overview.loading', 'Loading…')}</p>
 }
 
-function Panel({ title, icon: Icon, children }) {
+function Panel({ title, icon: Icon, children, className = '', heading: Heading = 'h2' }) {
   return (
-    <section className="ph-panel">
-      <h2><span className="ph-icon"><Icon size={19} aria-hidden="true" /></span>{title}</h2>
+    <section className={`ph-panel ${className}`}>
+      <Heading><span className="ph-icon"><Icon size={19} aria-hidden="true" /></span>{title}</Heading>
       {children}
     </section>
   )
@@ -129,10 +129,11 @@ export function PatientDashboardPage() {
   const bmi = measurement(results, ['bmi']) ?? (height && weight
     ? { value: weight / ((height / 100) ** 2), date: null, profile: true }
     : null)
+  const fasting = measurement(results, glucoseKeys)
   const metrics = [
-    [tr('a1c', 'HbA1c'), Activity, measurement(results, ['hba1c']), '%'],
-    [tr('fasting', 'Fasting glucose'), Droplets, measurement(results, glucoseKeys), 'mg/dL'],
-    [tr('bmi', 'Body mass index'), Scale, bmi, 'kg/m²'],
+    [tr('a1c', 'HbA1c'), Activity, measurement(results, ['hba1c']), '%', 'violet'],
+    [tr('fasting', 'Fasting glucose'), Droplets, fasting, 'mg/dL', 'teal'],
+    [tr('bmi', 'Body mass index'), Scale, bmi, 'kg/m²', 'amber'],
   ]
   const trend = results.flatMap(result => {
     const reading = measurement([result], glucoseKeys)
@@ -142,27 +143,60 @@ export function PatientDashboardPage() {
   const ready = assessments.status === 'ready'
   const format = new Intl.NumberFormat(language === 'km' ? 'km-KH' : 'en-US', { maximumFractionDigits: 1 })
 
+  const locale = language === 'km' ? 'km-KH' : 'en-US'
+  const now = new Date()
+  const day = new Intl.DateTimeFormat(locale, {
+    weekday: 'long', month: 'short', day: 'numeric', timeZone: CAMBODIA_TIME_ZONE,
+  }).format(now)
+  const firstName = user?.name?.trim().split(/\s+/)[0]
+  const today = new Intl.DateTimeFormat('en-CA', { timeZone: CAMBODIA_TIME_ZONE }).format(now)
+  const procedures = carePlan.data?.procedures
+  const appointments = Array.isArray(procedures) ? procedures.filter(item =>
+    item?.status === 'Scheduled' && typeof item.scheduledDate === 'string' &&
+    /^\d{4}-\d{2}-\d{2}$/.test(item.scheduledDate) && item.scheduledDate >= today &&
+    Number.isFinite(getDateTimeTimestamp(item.scheduledDate)) && item.title
+  ).sort((a, b) => a.scheduledDate.localeCompare(b.scheduledDate)).slice(0, 3) : []
+  const appointmentDate = new Intl.DateTimeFormat(locale, { month: 'short', day: 'numeric', timeZone: CAMBODIA_TIME_ZONE })
+
   return (
     <div className="ph-home">
-      <section className="ph-hero">
-        <div>
-          <h1>{tr('welcome', 'Welcome back')}</h1>
+      <section className="patient-hero ph-hero">
+        <div className="ph-welcome">
+          <p className="ph-hero-date"><CalendarDays size={16} aria-hidden="true" />{day}</p>
+          <h1>{firstName
+            ? t('patientHome.overview.welcomeName', 'Welcome back, {{name}}', { name: firstName })
+            : tr('welcome', 'Welcome back')}</h1>
           <p>{latest ? tr('returning', 'Review your latest assessment and saved measurements.')
             : ready ? tr('first', 'Start your first assessment to build your personal baseline.')
               : tr('next', 'Start a health assessment or check your saved results.')}</p>
-          <Link className="ph-primary" to={latest ? report : '/diagnosis'}>
-            {latest ? tr('viewAssessment', 'View latest assessment') : tr('start', 'Start assessment')}
-            <ArrowRight size={18} aria-hidden="true" />
-          </Link>
+          <div className="ph-hero-actions">
+            <Link className="ph-primary" to="/diagnosis">
+              {latest ? t('patientHome.cta.newAssessment', 'Start a new assessment') : tr('start', 'Start assessment')}
+              <ArrowRight size={18} aria-hidden="true" />
+            </Link>
+            <Link className="ph-secondary" to={report}>
+              <FileText size={16} aria-hidden="true" />
+              {latest ? tr('viewAssessment', 'View latest assessment') : t('patientHome.cta.myResults', 'My results')}
+            </Link>
+          </div>
         </div>
-        <ClipboardList className="ph-hero-art" strokeWidth={1.2} aria-hidden="true" />
+        <div className="ph-hero-reading">
+          <div className="ph-reading-label"><h2>{tr('fasting', 'Fasting glucose')}</h2><Droplets size={20} aria-hidden="true" /></div>
+          {fasting ? <>
+            <div className="ph-hero-value">{format.format(fasting.value)} <small>mg/dL</small></div>
+            <p>{dateLabel(fasting.date) || tr('recorded', 'Recorded measurement')}</p>
+          </> : <div className="ph-hero-empty">
+            <strong>{ready ? tr('noFasting', 'No fasting reading yet') : tr('notAvailable', 'Reading unavailable')}</strong>
+            <p>{tr('glucoseHelp', 'Readings from your assessments will appear here.')}</p>
+          </div>}
+        </div>
       </section>
 
       <section aria-labelledby="ph-measurements">
         <h2 id="ph-measurements">{tr('measurements', 'Health measurements')}</h2>
         <div className="ph-metrics">
-          {metrics.map(([label, icon, reading, unit]) => (
-            <Panel key={label} title={label} icon={icon}>
+          {metrics.map(([label, icon, reading, unit, tone]) => (
+            <Panel key={label} title={label} icon={icon} heading="h3" className={`ph-metric ph-metric--${tone}`}>
               <div className="ph-value">{reading ? <>{format.format(reading.value)} <small>{unit}</small></> : '—'}</div>
               <p>{reading
                 ? reading.profile ? tr('fromProfile', 'From your health profile') : dateLabel(reading.date) || tr('recorded', 'Recorded measurement')
@@ -173,8 +207,8 @@ export function PatientDashboardPage() {
         </div>
       </section>
 
-      <div className="ph-columns">
-        <Panel title={tr('trend', 'Glucose trend')} icon={Activity}>
+      <div className="ph-overview-grid">
+        <Panel className="ph-trend" title={tr('trend', 'Glucose trend')} icon={Activity}>
           {ready ? trend.length ? (
             <>
               <p className="ph-chart-description">{tr('chartDescription', 'Fasting glucose recorded in your assessments (mg/dL).')}</p>
@@ -194,22 +228,33 @@ export function PatientDashboardPage() {
                 <ul>{trend.map(({ time, glucose }, index) => <li key={`${time}-${index}`}><time dateTime={new Date(time).toISOString()}>{dateLabel(new Date(time))}</time><strong>{format.format(glucose)} mg/dL</strong></li>)}</ul>
               </details>
             </>
-          ) : <div className="ph-empty"><strong>{tr('noGlucose', 'No glucose readings yet')}</strong><p>{tr('glucoseHelp', 'Readings from your assessments will appear here.')}</p></div>
+          ) : <div className="ph-empty"><strong>{fasting ? tr('noDatedGlucose', 'No dated glucose readings yet') : tr('noGlucose', 'No glucose readings yet')}</strong><p>{tr('glucoseHelp', 'Readings from your assessments will appear here.')}</p></div>
             : <ReadStatus read={assessments} t={t} />}
         </Panel>
 
-        <Panel title={tr('carePlan', 'Care plan')} icon={ClipboardList}>
+        <Panel className="ph-care" title={tr('carePlan', 'Care plan')} icon={ClipboardList}>
           {carePlan.status === 'ready'
             ? <div className="ph-empty"><strong>{carePlan.data ? tr('planAvailable', 'Your care plan is available') : tr('noPlan', 'No care plan yet')}</strong>
                 {carePlan.data?.updatedAt && <p>{tr('updated', 'Updated')} {dateLabel(carePlan.data.updatedAt)}</p>}
               </div>
             : <ReadStatus read={carePlan} t={t} />}
+          {appointments.length > 0 && (
+            <div className="ph-appointments">
+              <h3>{t('carePlanCards.apptsTitle', 'Upcoming Appointments')}</h3>
+              <ul>
+                {appointments.map((item, index) => (
+                  <li key={item.id ?? index}>
+                    <time dateTime={item.scheduledDate}>{appointmentDate.format(new Date(item.scheduledDate))}</time>
+                    <strong>{item.title}</strong>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
           <Action to="/care-plan">{tr('viewPlan', 'View care plan')}</Action>
         </Panel>
-      </div>
 
-      <div className="ph-columns">
-        <Panel title={t('patientHome.risk.title', 'What shapes your risk')} icon={HeartPulse}>
+        <Panel className="ph-risk" title={t('patientHome.risk.title', 'What shapes your risk')} icon={HeartPulse}>
           <p>{tr('riskHelp', 'Review these details in your health profile.')}</p>
           {profile.status === 'ready' ? (
             <dl className="ph-factors">
@@ -220,7 +265,7 @@ export function PatientDashboardPage() {
             </dl>
           ) : <ReadStatus read={profile} t={t} />}
         </Panel>
-        <Panel title={tr('latest', 'Latest assessment')} icon={FileText}>
+        <Panel className="ph-latest" title={tr('latest', 'Latest assessment')} icon={FileText}>
           {ready ? <div className="ph-empty">
             <strong>{latest?.diagnosis ? (tExact ? tExact(latest.diagnosis) : latest.diagnosis) : latest ? tr('pending', 'Result pending') : tr('noAssessment', 'No assessment yet')}</strong>
             {latest?.created_at && <p>{dateLabel(latest.created_at)}</p>}

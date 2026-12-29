@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import { expect, it, vi } from 'vitest'
-import { act, fireEvent, render, screen } from '@testing-library/react'
+import { act, fireEvent, render, screen, within } from '@testing-library/react'
 import { MemoryRouter } from 'react-router-dom'
 import api from '@/api/client'
 import { PatientDashboardPage } from '@/pages/dashboard/PatientDashboardPage'
@@ -102,7 +102,7 @@ it('renders only saved readings and keeps them visible when the care plan reques
   const view = render(<MemoryRouter><PatientDashboardPage /></MemoryRouter>)
   try {
     expect(await screen.findByText('Saved assessment')).toBeTruthy()
-    expect(screen.getByText('97')).toBeTruthy()
+    expect(within(screen.getByRole('heading', { name: 'Fasting glucose', level: 3 }).parentElement).getByText('97')).toBeTruthy()
     expect(screen.getByText('5.2')).toBeTruthy()
     expect(screen.queryByText('118')).toBeNull()
     expect(screen.getAllByText('Not recorded')).toHaveLength(5)

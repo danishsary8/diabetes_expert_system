@@ -227,6 +227,9 @@
     },
     "patientHome": {
     "overview": {
+      "noFasting": "No fasting reading yet",
+      "welcomeName": "Welcome back, {{name}}",
+      "noDatedGlucose": "No dated glucose readings yet",
       "timeout": "The server did not respond in time.",
       "unavailable": "This information could not load.",
       "retry": "Try again",
