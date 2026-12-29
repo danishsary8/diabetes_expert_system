@@ -2,6 +2,15 @@ import { getLocaleForLanguage } from '@/lib/i18n'
 
 export const CAMBODIA_TIME_ZONE = 'Asia/Phnom_Penh'
 
+const cambodiaDate = new Intl.DateTimeFormat('sv-SE', {
+  timeZone: CAMBODIA_TIME_ZONE, year: 'numeric', month: '2-digit', day: '2-digit',
+})
+
+// Date-only plan fields use YYYY-MM-DD in the same zone as the clinic clock.
+export function todayInCambodia() {
+  return cambodiaDate.format(new Date())
+}
+
 function hasExplicitTimeZone(value) {
   return /(?:[zZ]|[+\-]\d{2}:\d{2})$/.test(value)
 }

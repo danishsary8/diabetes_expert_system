@@ -10,6 +10,7 @@ import {
   Pill,
   Sparkles,
 } from 'lucide-react'
+import { todayInCambodia } from '@/lib/datetime'
 import { cn } from '@/lib/utils'
 import { useLanguage } from '@/contexts/LanguageContext'
 import { getLocaleForLanguage } from '@/lib/i18n'
@@ -282,7 +283,7 @@ export function CarePlanMedications({ plan, t }) {
 export function CarePlanAppointments({ plan, t }) {
   const { language } = useLanguage()
   const locale = getLocaleForLanguage(language)
-  const today = new Date().toISOString().slice(0, 10)
+  const today = todayInCambodia()
   const scheduled = (plan?.procedures || [])
     .filter((item) => item.status === 'Scheduled' && item.scheduledDate >= today)
     .sort((a, b) => a.scheduledDate.localeCompare(b.scheduledDate))

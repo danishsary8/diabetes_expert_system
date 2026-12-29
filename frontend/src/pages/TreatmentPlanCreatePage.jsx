@@ -19,6 +19,7 @@ import {
 } from 'lucide-react'
 import { useAuth } from '@/contexts/AuthContext'
 import { useLanguage } from '@/contexts/LanguageContext'
+import { todayInCambodia } from '@/lib/datetime'
 import { cn } from '@/lib/utils'
 import { notify } from '@/lib/toast'
 import { createTreatmentPlan } from '@/lib/treatmentPlanStore'
@@ -265,7 +266,7 @@ export function TreatmentPlanCreatePage() {
     targetA1c: initialData.targetA1c || '< 6.5%',
     durationWeeks: initialData.durationWeeks || '12 Weeks',
     phase: initialData.phase || 'Phase 2: Active Intervention',
-    startDate: initialData.startDate || new Date().toISOString().split('T')[0],
+    startDate: initialData.startDate || todayInCambodia(),
     procedures: initialData.procedures || [
       {
         id: 'proc-1',
@@ -273,7 +274,7 @@ export function TreatmentPlanCreatePage() {
         description: 'Take 500mg Metformin with breakfast and dinner. Monitor fasting glucose and renal markers.',
         category: 'Medication Management',
         priority: 'High Priority',
-        scheduledDate: new Date().toISOString().split('T')[0],
+        scheduledDate: todayInCambodia(),
       },
       {
         id: 'proc-2',
@@ -281,7 +282,7 @@ export function TreatmentPlanCreatePage() {
         description: 'Brisk walk 20 minutes after lunch to stimulate GLUT4 glucose uptake independent of insulin.',
         category: 'Lifestyle Medicine',
         priority: 'Medium Priority',
-        scheduledDate: new Date().toISOString().split('T')[0],
+        scheduledDate: todayInCambodia(),
       },
       {
         id: 'proc-3',
@@ -289,7 +290,7 @@ export function TreatmentPlanCreatePage() {
         description: 'Nightly inspection of feet and interdigital spaces. Apply urea moisturizer and avoid barefoot walking.',
         category: 'Preventive Diagnostics',
         priority: 'Medium Priority',
-        scheduledDate: new Date().toISOString().split('T')[0],
+        scheduledDate: todayInCambodia(),
       },
     ],
     medications: initialData.medications || [
@@ -332,7 +333,7 @@ export function TreatmentPlanCreatePage() {
           description: newProcDesc.trim() || 'Follow attending specialist instructions.',
           category: newProcCategory,
           priority: newProcPriority,
-          scheduledDate: new Date().toISOString().split('T')[0],
+          scheduledDate: todayInCambodia(),
         },
       ],
     }))
@@ -408,7 +409,7 @@ export function TreatmentPlanCreatePage() {
       phase: kbProto.phase,
       procedures: kbProto.procedures.map((p) => ({
         ...p,
-        scheduledDate: new Date().toISOString().split('T')[0],
+        scheduledDate: todayInCambodia(),
       })),
       medications: [...kbProto.medications],
       milestones: [...kbProto.milestones],
