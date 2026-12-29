@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { Activity, ArrowRight, Armchair, CalendarDays, Cigarette, ClipboardList, Droplets, FileText, GraduationCap, HeartPulse, Scale, UserRound, Users } from 'lucide-react'
+import { Activity, AlertCircle, ArrowRight, Armchair, CalendarDays, CheckCircle2, Cigarette, ClipboardList, Droplets, FileText, GraduationCap, HeartPulse, RefreshCw, Scale, UserRound, Users } from 'lucide-react'
 import { CartesianGrid, Line, LineChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts'
 import api, { getApiData, STARTUP_READ_MS } from '@/api/client'
 import { useAuth } from '@/contexts/AuthContext'
@@ -92,24 +92,28 @@ function measurement(results, keys) {
   return null
 }
 
-function ReadStatus({ read, t }) {
+function ReadStatus({ read, t, collapseDiagnostic = false }) {
   if (read.status === 'ready') return null
   if (read.status === 'failed' || read.status === 'timeout') {
+    const diagnostic = typeof read.diagnostic === 'number' ? `HTTP ${read.diagnostic}`
+      : read.diagnostic === 'invalid' ? t('patientHome.overview.invalidResponse', 'The API returned an unexpected response.')
+        : t('patientHome.overview.noResponse', 'No usable response from the API.')
     return (
       <div className="ph-read-error">
-        <p role="alert">{read.status === 'timeout'
+        <p role="alert"><AlertCircle size={18} aria-hidden="true" />{read.status === 'timeout'
           ? t('patientHome.overview.timeout', 'The server did not respond in time.')
           : t('patientHome.overview.unavailable', 'This information could not load.')}</p>
-        {read.diagnostic && <p className="ph-diagnostic">
-          {typeof read.diagnostic === 'number' ? `HTTP ${read.diagnostic}`
-            : read.diagnostic === 'invalid' ? t('patientHome.overview.invalidResponse', 'The API returned an unexpected response.')
-              : t('patientHome.overview.noResponse', 'No usable response from the API.')}
-        </p>}
-        <button type="button" className="ph-link" onClick={read.retry}>{t('patientHome.overview.retry', 'Try again')}</button>
+        {read.diagnostic && (collapseDiagnostic
+          ? <details className="ph-error-details">
+              <summary>{t('patientHome.overview.errorDetails', 'Technical details')}</summary>
+              <p className="ph-diagnostic">{diagnostic}</p>
+            </details>
+          : <p className="ph-diagnostic">{diagnostic}</p>)}
+        <button type="button" className="ph-retry" onClick={read.retry}><RefreshCw size={16} aria-hidden="true" />{t('patientHome.overview.retry', 'Try again')}</button>
       </div>
     )
   }
-  return <p role="status">{read.status === 'slow'
+  return <p className="ph-read-status" role="status">{read.status === 'slow'
     ? t('patientHome.overview.slow', 'This is taking longer than usual.')
     : t('patientHome.overview.loading', 'Loading…')}</p>
 }
@@ -123,8 +127,8 @@ function Panel({ title, icon: Icon, children, className = '', heading: Heading =
   )
 }
 
-function Action({ to, children }) {
-  return <Link className="ph-link" to={to}>{children}<ArrowRight size={16} aria-hidden="true" /></Link>
+function Action({ to, children, className = 'ph-link' }) {
+  return <Link className={className} to={to}>{children}<ArrowRight size={16} aria-hidden="true" /></Link>
 }
 
 export function PatientDashboardPage() {
@@ -222,6 +226,34 @@ export function PatientDashboardPage() {
       </section>
 
       <div className="ph-overview-grid">
+        <Panel className="ph-care" title={tr('carePlan', 'Care plan')} icon={ClipboardList}>
+          {carePlan.status === 'ready'
+            ? <div className="ph-care-state">
+                <strong>
+                  {carePlan.data && <CheckCircle2 size={18} aria-hidden="true" />}
+                  {carePlan.data ? tr('planAvailable', 'Your care plan is available') : tr('noPlan', 'No care plan yet')}
+                </strong>
+                {carePlan.data
+                  ? carePlan.data.updatedAt && <p>{tr('updated', 'Updated')} {dateLabel(carePlan.data.updatedAt)}</p>
+                  : <p>{tr('noPlanHelp', 'When your care team shares a plan, it will appear here.')}</p>}
+              </div>
+            : <ReadStatus read={carePlan} t={t} collapseDiagnostic />}
+          {appointments.length > 0 && (
+            <div className="ph-appointments">
+              <h3>{t('carePlanCards.apptsTitle', 'Upcoming Appointments')}</h3>
+              <ul>
+                {appointments.map((item, index) => (
+                  <li key={item.id ?? index}>
+                    <time dateTime={item.scheduledDate}>{appointmentDate.format(new Date(item.scheduledDate))}</time>
+                    <strong>{item.title}</strong>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+          <Action to="/care-plan" className="ph-care-action">{tr('viewPlan', 'View care plan')}</Action>
+        </Panel>
+
         <Panel className="ph-trend" title={tr('trend', 'Glucose trend')} icon={Activity}>
           {ready ? trend.length ? (
             <>
@@ -244,28 +276,6 @@ export function PatientDashboardPage() {
             </>
           ) : <div className="ph-empty"><strong>{fasting ? tr('noDatedGlucose', 'No dated glucose readings yet') : tr('noGlucose', 'No glucose readings yet')}</strong><p>{tr('glucoseHelp', 'Readings from your assessments will appear here.')}</p></div>
             : <ReadStatus read={assessments} t={t} />}
-        </Panel>
-
-        <Panel className="ph-care" title={tr('carePlan', 'Care plan')} icon={ClipboardList}>
-          {carePlan.status === 'ready'
-            ? <div className="ph-empty"><strong>{carePlan.data ? tr('planAvailable', 'Your care plan is available') : tr('noPlan', 'No care plan yet')}</strong>
-                {carePlan.data?.updatedAt && <p>{tr('updated', 'Updated')} {dateLabel(carePlan.data.updatedAt)}</p>}
-              </div>
-            : <ReadStatus read={carePlan} t={t} />}
-          {appointments.length > 0 && (
-            <div className="ph-appointments">
-              <h3>{t('carePlanCards.apptsTitle', 'Upcoming Appointments')}</h3>
-              <ul>
-                {appointments.map((item, index) => (
-                  <li key={item.id ?? index}>
-                    <time dateTime={item.scheduledDate}>{appointmentDate.format(new Date(item.scheduledDate))}</time>
-                    <strong>{item.title}</strong>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          )}
-          <Action to="/care-plan">{tr('viewPlan', 'View care plan')}</Action>
         </Panel>
 
         <Panel className="ph-risk" title={t('patientHome.risk.title', 'What shapes your risk')} icon={HeartPulse}>

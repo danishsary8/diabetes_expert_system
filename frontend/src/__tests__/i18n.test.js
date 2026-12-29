@@ -12,6 +12,8 @@ describe('translations load per language', () => {
   it('loads Khmer with its exact-text map', async () => {
     await loadLanguage('km')
     expect(translate('km', 'nav.dashboard')).not.toBe('Dashboard')
+    expect(translate('km', 'patientHome.overview.carePlan')).toBe('ផែនការថែទាំ')
+    expect(translate('km', 'patientHome.overview.noPlan')).toBe('មិនទាន់មានផែនការថែទាំ')
     expect(Object.keys(exactTextMap).length).toBeGreaterThan(100)
   })
 
