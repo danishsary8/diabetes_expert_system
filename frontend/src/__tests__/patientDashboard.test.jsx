@@ -114,3 +114,21 @@ it('renders only saved readings and keeps them visible when the care plan reques
     get.mockRestore()
   }
 })
+
+it.each([
+  [{}, 'No care plan yet'],
+  [null, 'No care plan yet'],
+  [{ id: 7 }, 'Your care plan is available'],
+  [{ unexpected: true }, 'The API returned an unexpected response.'],
+])('handles care plan responses with data %j', async (plan, expected) => {
+  const get = vi.spyOn(api, 'get').mockImplementation(async url => ({
+    data: { success: true, data: url === '/treatment-plans/mine' ? plan : url === '/diagnosis/mine' ? [] : {} },
+  }))
+  const view = render(<MemoryRouter><PatientDashboardPage /></MemoryRouter>)
+  try {
+    expect(await screen.findByText(expected)).toBeTruthy()
+  } finally {
+    view.unmount()
+    get.mockRestore()
+  }
+})

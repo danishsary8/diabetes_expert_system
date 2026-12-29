@@ -12,7 +12,14 @@ const READ_DEADLINE = 75000
 const sources = {
   assessments: { url: '/diagnosis/mine', params: { limit: 20 }, valid: Array.isArray },
   profile: { url: '/patients/mine', valid: value => Boolean(value && typeof value === 'object' && !Array.isArray(value)) },
-  carePlan: { url: '/treatment-plans/mine', valid: value => value === null || Boolean(value?.id) },
+  carePlan: {
+    url: '/treatment-plans/mine',
+    // The API's success envelope uses an empty object when no plan exists.
+    normalize: value => value && typeof value === 'object' && !Array.isArray(value) && Object.keys(value).length === 0
+      ? null
+      : value,
+    valid: value => value === null || Boolean(value?.id),
+  },
 }
 
 function usePatientRead(source, userId) {
@@ -42,7 +49,8 @@ function usePatientRead(source, userId) {
       signal,
     }).then(response => {
       if (signal.aborted) return
-      const data = getApiData(response)
+      const payload = getApiData(response)
+      const data = source.normalize ? source.normalize(payload) : payload
       if (response.data?.success === false || !source.valid(data)) update('failed', undefined, 'invalid')
       else update('ready', data)
     }).catch(error => {
