@@ -1,4 +1,4 @@
-import { createContext, useContext, useEffect, useMemo, useState } from 'react'
+import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react'
 import api, { STARTUP_READ_MS, AUTH_EXPIRED_EVENT, clearAuthStorage, getAccessToken, getApiData, getRefreshToken, setAuthTokens } from '../api/client'
 
 const AuthContext = createContext(null)
@@ -16,7 +16,13 @@ function readStoredUser() {
 }
 
 export function AuthProvider({ children }) {
-  const [user, setUser] = useState(() => readStoredUser())
+  const [user, commitUser] = useState(() => readStoredUser())
+  // A local edit, account change or newer read supersedes pending profile reads.
+  const profileVersion = useRef(0)
+  const setUser = useCallback((value) => {
+    profileVersion.current += 1
+    commitUser(value)
+  }, [])
 
   useEffect(() => {
     if (user) localStorage.setItem('user', JSON.stringify(user))
@@ -38,15 +44,15 @@ export function AuthProvider({ children }) {
   // or the cached copy predates that field existing).
   useEffect(() => {
     if (!getAccessToken()) return
-    let cancelled = false
+    const version = ++profileVersion.current
     api.get('/auth/me', { timeout: STARTUP_READ_MS })
       .then((response) => {
         const data = getApiData(response)
         const nextUser = data?.user || data
-        if (!cancelled && nextUser?.email) setUser((current) => ({ ...current, ...nextUser }))
+        if (version === profileVersion.current && nextUser?.email) setUser((current) => ({ ...current, ...nextUser }))
       })
       .catch(() => { /* offline or token refresh in flight — cached user stays */ })
-    return () => { cancelled = true }
+    return () => { profileVersion.current += 1 }
   }, [])
 
   const loginWithGoogle = async (credential, verification = {}) => {
@@ -70,10 +76,11 @@ export function AuthProvider({ children }) {
   }
 
   const refreshUser = async () => {
+    const version = ++profileVersion.current
     const response = await api.get('/auth/me', { timeout: STARTUP_READ_MS })
     const data = getApiData(response)
     const nextUser = data?.user || data
-    if (nextUser?.email) setUser((current) => ({ ...current, ...nextUser }))
+    if (version === profileVersion.current && nextUser?.email) setUser((current) => ({ ...current, ...nextUser }))
     return nextUser
   }
 
