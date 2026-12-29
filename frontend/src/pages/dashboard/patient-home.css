@@ -121,3 +121,5 @@
   .ph-hero, .ph-overview-grid { grid-template-columns: minmax(0, 1fr); }
   .ph-hero { border-radius: 18px; }
 }
+
+.ph-read-error .ph-diagnostic { color: var(--ph-muted); font-size: .8rem; }

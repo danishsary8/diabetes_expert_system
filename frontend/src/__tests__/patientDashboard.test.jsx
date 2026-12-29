@@ -91,7 +91,7 @@ it('lets a slow summary finish without making a second request', async () => {
 
 it('renders only saved readings and keeps them visible when the care plan request fails', async () => {
   const get = vi.spyOn(api, 'get').mockImplementation(async url => {
-    if (url === '/treatment-plans/mine') throw new Error('Service unavailable')
+    if (url === '/treatment-plans/mine') throw Object.assign(new Error('Service unavailable'), { response: { status: 503 } })
     return { data: { success: true, data: url === '/patients/mine'
       ? { profile_completed: false, smoking: false }
       : [
@@ -108,6 +108,7 @@ it('renders only saved readings and keeps them visible when the care plan reques
     expect(screen.getAllByText('Not recorded')).toHaveLength(5)
     expect(screen.getByRole('alert').textContent).toMatch(/could not load/)
     expect(screen.queryByText('No care plan yet')).toBeNull()
+    expect(screen.getByText('HTTP 503')).toBeTruthy()
   } finally {
     view.unmount()
     get.mockRestore()

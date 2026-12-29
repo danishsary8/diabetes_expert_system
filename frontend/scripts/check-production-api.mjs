@@ -22,7 +22,7 @@ export async function checkApi(base, request = fetch) {
       body.data.database_fallback_active !== false) {
     throw new Error('API did not confirm PostgreSQL readiness')
   }
-  for (const path of ['/diagnosis/mine?view=dashboard&limit=1', '/patients/mine']) {
+  for (const path of ['/diagnosis/mine?limit=20', '/patients/mine', '/treatment-plans/mine']) {
     const response = await request(api + path, {
       ...options,
       method: 'OPTIONS',

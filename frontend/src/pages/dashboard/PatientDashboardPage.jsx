@@ -23,7 +23,7 @@ function usePatientRead(source, userId) {
   useEffect(() => {
     const controller = new AbortController()
     const { signal } = controller
-    const update = (status, data) => setResult({ status, data, userId, attempt })
+    const update = (status, data, diagnostic) => setResult({ status, data, diagnostic, userId, attempt })
     const slow = setTimeout(() => update('slow'), 4000)
     const deadline = setTimeout(() => {
       controller.abort()
@@ -43,10 +43,11 @@ function usePatientRead(source, userId) {
     }).then(response => {
       if (signal.aborted) return
       const data = getApiData(response)
-      if (response.data?.success === false || !source.valid(data)) update('failed')
+      if (response.data?.success === false || !source.valid(data)) update('failed', undefined, 'invalid')
       else update('ready', data)
-    }).catch(() => {
-      if (!signal.aborted) update('failed')
+    }).catch(error => {
+      const status = error?.response?.status
+      if (!signal.aborted) update('failed', undefined, Number.isInteger(status) ? status : 'network')
     }).finally(clearTimers)
 
     return () => {
@@ -91,6 +92,11 @@ function ReadStatus({ read, t }) {
         <p role="alert">{read.status === 'timeout'
           ? t('patientHome.overview.timeout', 'The server did not respond in time.')
           : t('patientHome.overview.unavailable', 'This information could not load.')}</p>
+        {read.diagnostic && <p className="ph-diagnostic">
+          {typeof read.diagnostic === 'number' ? `HTTP ${read.diagnostic}`
+            : read.diagnostic === 'invalid' ? t('patientHome.overview.invalidResponse', 'The API returned an unexpected response.')
+              : t('patientHome.overview.noResponse', 'No usable response from the API.')}
+        </p>}
         <button type="button" className="ph-link" onClick={read.retry}>{t('patientHome.overview.retry', 'Try again')}</button>
       </div>
     )

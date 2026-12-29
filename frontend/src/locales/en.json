@@ -227,6 +227,8 @@
     },
     "patientHome": {
     "overview": {
+      "invalidResponse": "The API returned an unexpected response.",
+      "noResponse": "No usable response from the API.",
       "noFasting": "No fasting reading yet",
       "welcomeName": "Welcome back, {{name}}",
       "noDatedGlucose": "No dated glucose readings yet",
