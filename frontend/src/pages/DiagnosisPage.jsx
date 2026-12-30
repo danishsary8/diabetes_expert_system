@@ -1154,7 +1154,7 @@ export function DiagnosisPage() {
         className={cn(
           "min-w-0 flex-1 flex flex-col rounded-3xl shadow-2xl transition-colors duration-700 ease-in-out relative overflow-hidden",
           isColoredInterview
-            ? "assessment-fit text-white border-0 min-h-[calc(100dvh-7.5rem)] p-0 lg:h-[calc(100dvh-7.5rem)] lg:max-h-[calc(100dvh-7.5rem)] lg:min-h-[32rem]"
+            ? "assessment-fit experience-interview text-white border-0 min-h-[calc(100dvh-7.5rem)] p-0 lg:h-[calc(100dvh-7.5rem)] lg:max-h-[calc(100dvh-7.5rem)] lg:min-h-[32rem]"
             : "surface p-4 sm:p-6 md:p-8 border border-slate-200/80 bg-white dark:border-night-border dark:bg-night-surface text-slate-900 dark:text-slate-100 min-h-[calc(100dvh-7.5rem)]"
         )}
       >

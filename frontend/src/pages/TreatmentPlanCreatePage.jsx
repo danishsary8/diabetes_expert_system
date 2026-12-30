@@ -449,7 +449,7 @@ export function TreatmentPlanCreatePage() {
   return (
     <div className="space-y-6 pb-16 animate-in fade-in duration-150">
       {/* 1. TOP BREADCRUMB & HEADER ACTIONS */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div className="experience-intro flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <button
             type="button"

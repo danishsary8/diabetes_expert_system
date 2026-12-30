@@ -131,7 +131,7 @@ export function DiabetesGuidePage() {
   return (
     <div className="space-y-8 pb-16">
       {/* ── Top Hero Banner ── */}
-      <section className="relative overflow-hidden rounded-3xl bg-slate-950 p-6 sm:p-10 text-white shadow-xl border border-slate-800/80">
+      <section className="experience-guide-hero relative overflow-hidden rounded-3xl bg-slate-950 p-6 sm:p-10 text-white shadow-xl border border-slate-800/80">
         {/* Background 3D Clinical Graphic & Gradient Overlays */}
         <div className="absolute inset-0 pointer-events-none select-none overflow-hidden">
           <img

@@ -106,7 +106,7 @@ export function TreatmentPlanningPage() {
       {/* ================================================================== */}
       {/* 1. HEADER: Title, Subtitle, Search & Create Button                 */}
       {/* ================================================================== */}
-      <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+      <div className="experience-intro flex flex-col md:flex-row md:items-center md:justify-between gap-4">
         <div>
           <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900 dark:text-slate-50">
             Treatment Planning

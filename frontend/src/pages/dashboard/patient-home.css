@@ -186,3 +186,42 @@
   color: var(--ph-muted);
   font-size: .875rem;
 }
+
+/* Keep the scan order consistent with the navigation and DOM order. */
+.ph-hero {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  grid-template-columns: minmax(0, 1fr) minmax(0, .85fr);
+  min-height: 300px;
+  background: linear-gradient(110deg, #063a30, #075749);
+}
+.ph-hero .ph-welcome { z-index: 1; }
+.ph-hero .ph-greeting { margin-top: 12px; font-weight: 650; }
+.ph-hero h1 {
+  max-width: 16ch;
+  font-family: Georgia, serif;
+  font-size: clamp(2.05rem, 4vw, 3.8rem);
+}
+html[lang="km"] .ph-hero h1 { font-family: inherit; line-height: 1.3; }
+.ph-hero-art {
+  position: absolute;
+  inset: 0 0 0 auto;
+  width: 53%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  mask-image: linear-gradient(90deg, transparent, #000 32%);
+}
+.ph-steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.ph-step--mint, .ph-guide { background: var(--ph-soft); }
+.ph-step--amber { background: #fcf0dd; }
+.ph-step--violet { background: #f0eafb; }
+.dark .ph-step--amber { background: #352d23; }
+.dark .ph-step--violet { background: #2b2640; }
+.ph-overview-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (max-width: 760px) {
+  .ph-hero { grid-template-columns: minmax(0, 1fr); min-height: 0; }
+  .ph-hero-art { position: static; width: 100%; height: 145px; border-radius: 12px; mask-image: none; }
+  .ph-steps, .ph-overview-grid { grid-template-columns: minmax(0, 1fr); }
+}

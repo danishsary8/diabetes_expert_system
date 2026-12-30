@@ -1909,6 +1909,7 @@
     "urgentCasesDesc": "Cases flagged for review"
   },
   "myResults": {
+    "savedSubtitle": "Revisit your health checks and see what to do next.",
     "title": "My Results",
     "description": "Review diagnosis outcomes, certainty scores, and doctor annotations.",
     "subtitle": "Track your diagnosis history, certainty progression, and doctor feedback.",
@@ -3417,6 +3418,16 @@
   },
   "patientHome": {
     "overview": {
+      "checkYourRisk": "Check your diabetes risk",
+      "reviewYourScreening": "Review your screening",
+      "startWithoutLabs": "Answer questions about your health and symptoms. No lab results needed to start.",
+      "howItWorks": "How the health check works",
+      "answerQuestions": "Answer a few questions",
+      "answerQuestionsHelp": "Tell us about your health and symptoms.",
+      "understandResult": "Understand your result",
+      "understandResultHelp": "See which answers shaped your screening.",
+      "nextStep": "Know your next step",
+      "nextStepHelp": "Find out whether to seek follow-up.",
       "invalidResponse": "The API returned an unexpected response.",
       "errorDetails": "Technical details",
       "noResponse": "No usable response from the API.",
@@ -3603,6 +3614,7 @@
     }
   },
   "carePlanHero": {
+    "sharedBy": "Shared by {{name}}",
     "attention": "Needs your attention",
     "routine": "Routine monitoring",
     "title": "Your care plan, {{name}}",

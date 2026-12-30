@@ -1,0 +1,82 @@
+/* The existing application shell sits outside this page styling. */
+.experience-content {
+  --experience-accent: #0e6555;
+  --experience-focus: #087c69;
+  --experience-amber: #ffcf76;
+  background-color: #f2f7f3;
+  background-image: radial-gradient(ellipse 900px 420px at 95% 0%, #eaf2eb, transparent 90%);
+  scrollbar-gutter: stable;
+}
+
+.dark .experience-content {
+  --experience-accent: #88dfc6;
+  --experience-focus: #a0e9d4;
+  background-color: #101d1b;
+  background-image: radial-gradient(ellipse 900px 420px at 95% 0%, #1a2927, transparent 90%);
+}
+
+.experience-content h1 {
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+
+.experience-content :is(button, a, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline: 2px solid var(--experience-focus);
+  outline-offset: 3px;
+}
+
+.experience-content :is(.experience-interview, .patient-hero) :focus-visible {
+  outline-color: #fff1b8;
+}
+
+.experience-content .experience-continue {
+  background: var(--experience-amber);
+  color: #192d24;
+}
+
+.experience-content .experience-continue:not(:disabled):hover {
+  background: #ffe0a0;
+}
+
+.experience-content .experience-screening {
+  box-shadow: 0 18px 48px -31px #164d3c80;
+}
+
+.experience-content .experience-history-hero,
+.experience-content .experience-plan-hero,
+.experience-content .experience-guide-hero {
+  box-shadow: 0 18px 40px -24px #133c3280;
+}
+
+.experience-retry {
+  display: grid;
+  gap: .75rem;
+}
+
+.experience-retry button {
+  justify-self: start;
+  min-height: 44px;
+  padding-inline: 1rem;
+  border: 1px solid var(--experience-accent);
+  border-radius: .75rem;
+  color: var(--experience-accent);
+  font-weight: 650;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .experience-content { animation: none; }
+  .experience-content :is(a, button) { transition: none; }
+}
+
+.experience-intro {
+  min-width: 0;
+  padding: clamp(1rem, 2.5vw, 1.75rem);
+  border: 1px solid #d5e5dc;
+  border-radius: 1.2rem;
+  background: linear-gradient(112deg, #fff 44%, #e8f4ed 100%);
+}
+
+.dark .experience-intro {
+  border-color: #304742;
+  background: linear-gradient(112deg, #192b28 44%, #203733 100%);
+}

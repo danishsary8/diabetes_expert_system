@@ -7,7 +7,7 @@ export function AdminHeroCard({
   className,
 }) {
   return (
-    <section className={cn(className)}>
+    <section className={cn('experience-intro', className)}>
       <div className="flex flex-col gap-4 xl:flex-row xl:items-start xl:justify-between">
         <div className="min-w-0">
           <h2 className="break-words text-2xl font-bold tracking-tight text-slate-950 dark:text-slate-50">{title}</h2>

@@ -367,8 +367,7 @@ export function InterviewFlow(props) {
       {node.kind !== 'patient' && node.kind !== 'subject' && node.kind !== 'body' && node.kind !== 'waist' ? (
         <button
           type="button"
-          className="rounded-full bg-white px-10 py-3 text-base sm:text-lg font-semibold transition hover:-translate-y-0.5 hover:bg-white disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:translate-y-0 cursor-pointer shadow-[0_16px_32px_-14px_rgba(0,0,0,0.55)] active:scale-[0.98] motion-reduce:hover:translate-y-0"
-          style={{ color: theme?.buttonText || '#12488F' }}
+          className="experience-continue rounded-full bg-white px-10 py-3 text-base sm:text-lg font-semibold transition hover:-translate-y-0.5 hover:bg-white disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:translate-y-0 cursor-pointer shadow-[0_16px_32px_-14px_rgba(0,0,0,0.55)] active:scale-[0.98] motion-reduce:hover:translate-y-0"
           disabled={!continueEnabled || analyzing}
           onClick={onContinue}
         >

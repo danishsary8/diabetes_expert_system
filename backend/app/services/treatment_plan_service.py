@@ -12,6 +12,7 @@ from app.models import Patient, TreatmentPlan
 from app.repositories import AuditLogRepository
 
 PLAN_STATUSES = ("Approved", "Pending Review", "Draft", "Completed")
+PATIENT_VISIBLE_STATUSES = ("Approved", "Completed")
 
 # Plan content the client may set. Ownership, author, status and timestamps
 # are columns and are never taken from this blob.
@@ -62,7 +63,10 @@ class TreatmentPlanService:
             own = self._own_patient(current_user)
             if not own:
                 return []
-            query = query.filter(TreatmentPlan.patient_id == own.id)
+            query = query.filter(
+                TreatmentPlan.patient_id == own.id,
+                TreatmentPlan.status.in_(PATIENT_VISIBLE_STATUSES),
+            )
         return [self.to_dict(plan) for plan in query.all()]
 
     def get_mine(self, current_user: dict) -> dict | None:
@@ -71,7 +75,10 @@ class TreatmentPlanService:
             return None
         plan = (
             TreatmentPlan.query.options(joinedload(TreatmentPlan.created_by))
-            .filter(TreatmentPlan.patient_id == own.id)
+            .filter(
+                TreatmentPlan.patient_id == own.id,
+                TreatmentPlan.status.in_(PATIENT_VISIBLE_STATUSES),
+            )
             .order_by(TreatmentPlan.created_at.desc(), TreatmentPlan.id.desc())
             .first()
         )
@@ -159,9 +166,9 @@ class TreatmentPlanService:
         if "patient.view" in _permissions(current_user):
             return plan
         own = self._own_patient(current_user)
-        if own and plan.patient_id == own.id:
+        if own and plan.patient_id == own.id and plan.status in PATIENT_VISIBLE_STATUSES:
             return plan
-        raise ForbiddenError("You can only view your own treatment plan.")
+        raise ForbiddenError("You can only view treatment plans shared with you.")
 
     @staticmethod
     def _own_patient(current_user: dict) -> Patient | None:
