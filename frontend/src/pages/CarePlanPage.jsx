@@ -207,13 +207,13 @@ export function CarePlanPage() {
       <div className="space-y-6 pb-12 animate-in fade-in duration-150">
         <div className="patient-card space-y-4 p-6">
           <div className="flex flex-wrap items-center justify-between gap-4">
-            <div className="space-y-2">
-              <Skeleton className="h-8 w-64" />
-              <Skeleton className="h-4 w-96" />
+            <div className="min-w-0 w-full max-w-sm space-y-2">
+              <Skeleton className="h-8 w-full max-w-64" />
+              <Skeleton className="h-4 w-full" />
             </div>
             <Skeleton className="h-10 w-32 rounded-xl" />
           </div>
-          <div className="flex gap-2 pt-2">
+          <div className="flex flex-wrap gap-2 pt-2">
             <Skeleton className="h-8 w-24 rounded-lg" />
             <Skeleton className="h-8 w-28 rounded-lg" />
             <Skeleton className="h-8 w-24 rounded-lg" />
@@ -292,16 +292,17 @@ export function CarePlanPage() {
       {/* ==================================================================== */}
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 px-0.5">
         {/* Navigation Tab Pills styled like Dashboard */}
-        <div className="no-scrollbar -mx-4 flex items-center gap-1.5 overflow-x-auto px-4 pb-1 sm:mx-0 sm:px-0">
+        <div className="flex min-w-0 flex-wrap items-center gap-2">
           {TABS.map((tab) => {
             const isActive = activeTab === tab
             return (
               <button
                 key={tab}
                 type="button"
+                aria-pressed={isActive}
                 onClick={() => setActiveTab(tab)}
                 className={cn(
-                  'min-h-9 shrink-0 rounded-xl px-3.5 py-2 text-[13px] font-semibold whitespace-nowrap transition-all sm:min-h-0 sm:py-1.5 sm:text-xs',
+                  'min-h-11 max-w-full rounded-xl px-3.5 py-2 text-[13px] font-semibold transition-colors',
                   isActive
                     ? 'bg-primary-800 text-white shadow-sm dark:bg-primary-400 dark:text-navy-deep'
                     : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900 dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-slate-200'
