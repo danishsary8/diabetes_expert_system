@@ -1,3 +1,7 @@
+import pytest
+from sqlalchemy.exc import OperationalError
+
+from app.extensions import db
 from app.models import AssessmentAnswer, AssessmentSession, DiagnosisResult, Patient, RevokedToken, Role, Rule, User
 
 
@@ -13,6 +17,24 @@ def test_health_reports_independent_demo_mode(client):
     assert body["success"] is True
     assert body["data"]["status"] == "ok"
     assert body["data"]["demo_mode"] is True
+
+
+@pytest.mark.parametrize("path", ["/health", "/api/health"])
+def test_health_returns_uncached_readiness_and_database_failure(client, app, monkeypatch, path):
+    ready = client.get(path, headers={"User-Agent": "UptimeRobot"})
+    assert ready.status_code == 200
+    assert ready.headers["Cache-Control"] == "no-store"
+
+    def unavailable(*args, **kwargs):
+        raise OperationalError("SELECT id FROM users LIMIT 1", {}, RuntimeError("private connection detail"))
+
+    with app.app_context(), monkeypatch.context() as patch:
+        patch.setattr(db.session, "execute", unavailable)
+        failed = client.get(path, headers={"User-Agent": "UptimeRobot"})
+
+    assert failed.status_code == 503
+    assert failed.headers["Cache-Control"] == "no-store"
+    assert failed.get_json() == {"success": False, "data": {"status": "unavailable"}}
 
 
 def test_login_success(client):

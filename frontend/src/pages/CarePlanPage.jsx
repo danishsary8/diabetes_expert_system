@@ -21,9 +21,9 @@ import { useAuth } from '@/contexts/AuthContext'
 import { useLanguage } from '@/contexts/LanguageContext'
 import { ErrorAlert, LoadingState, StatusBadge, Skeleton, StatCardsSkeleton, CardListSkeleton } from '@/components/ui'
 import { cn } from '@/lib/utils'
+import carePlanIllustration from '@/assets/jade-care-plan.webp'
 import {
   CarePlanAppointments,
-  CarePlanGoals,
   CarePlanMedications,
   CarePlanProgressTracker,
   CarePlanVitalsSnapshot,
@@ -247,15 +247,18 @@ export function CarePlanPage() {
           <path d="M0 120 C 120 120, 160 60, 260 70 S 400 140, 520 110 S 680 30, 800 60 S 980 130, 1080 100 S 1160 80, 1200 84" fill="none" stroke="currentColor" strokeWidth="2" />
         </svg>
 
-        <div className="relative">
+        <img src={carePlanIllustration} alt="" width="960" height="640" className="experience-plan-illustration" />
+        <div className="relative experience-plan-copy">
           <h1 className="font-display text-[2.1rem] font-bold leading-[1.05] text-white sm:text-5xl">
-            {t('patientHome.overview.carePlan', 'Care plan')}
+            {patientPlan ? t('carePlanHero.followUpPlan', 'Your follow-up plan') : t('patientHome.overview.carePlan', 'Care plan')}
           </h1>
 
           <p className="mt-4 max-w-2xl text-base leading-relaxed text-primary-50/85">
             {patientPlan
               ? t('carePlanHero.sharedBy', 'Shared by {{name}}', { name: patientPlan.doctorName })
-              : t('patientHome.overview.noPlanHelp', 'When your care team shares a plan, it will appear here.')}
+              : ownPlan && !ownPlan.failed
+                ? t('patientHome.overview.noPlanHelp', 'When your care team shares a plan, it will appear here.')
+                : t('carePlanHero.planDescription', 'Review instructions shared by your care team.')}
           </p>
           <div className="mt-8 flex flex-wrap items-center justify-between gap-4">
             <div className="flex flex-wrap items-center gap-3">
@@ -324,8 +327,31 @@ export function CarePlanPage() {
           {/* LEFT COLUMN (8 cols / ~67%): Main Protocol & Regimen Actions     */}
           {/* ================================================================ */}
           <div className="xl:col-span-8 space-y-6 min-w-0">
-            {/* 1. Today's Care Goals (Daily Checklist) */}
-            <CarePlanGoals t={t} />
+            <section className="patient-card p-5">
+              <h2 className="text-lg font-semibold text-slate-900 dark:text-slate-100">
+                {t('patientHome.overview.nextStep', 'Know your next step')}
+              </h2>
+              <div className="mt-3 flex flex-wrap gap-2">
+                {latestResult?.id && (
+                  <Link className="btn-secondary gap-2" to={`/diagnosis/result?diagnosis_result_id=${latestResult.id}`}>
+                    <FileText size={16} aria-hidden="true" />
+                    {t('carePlanHero.report', 'Open my report')}
+                  </Link>
+                )}
+                {patientPlan && (
+                  <button type="button" className="btn-secondary gap-2" onClick={() => setActiveTab('Treatment Plan')}>
+                    <Stethoscope size={16} aria-hidden="true" />
+                    {t('carePlanHero.treatmentPlan', 'See my doctor’s plan')}
+                  </button>
+                )}
+                {!latestResult && !patientPlan && (
+                  <Link className="btn-secondary gap-2" to="/diagnosis">
+                    <PlusCircle size={16} aria-hidden="true" />
+                    {t('carePlanHero.newCheck', 'New health check')}
+                  </Link>
+                )}
+              </div>
+            </section>
 
             {/* 2. Prescribed Medications Table */}
             <CarePlanMedications plan={patientPlan} t={t} />

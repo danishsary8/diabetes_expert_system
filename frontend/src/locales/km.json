@@ -1306,6 +1306,9 @@
     }
   },
   "assessment": {
+    "stageQuestions": "សំណួរសុខភាព",
+    "stageReadings": "លទ្ធផលវាស់ស្រេចចិត្ត",
+    "stageReview": "ពិនិត្យឡើងវិញ",
     "healthAssessment": "ការវាយតម្លៃសុខភាព (Health Assessment)",
     "draftAutosaved": "សេចក្តីព្រាងត្រូវបានរក្សាទុកដោយស្វ័យប្រវត្តិ",
     "complete": "បានបញ្ចប់",
@@ -3614,6 +3617,8 @@
     }
   },
   "carePlanHero": {
+    "followUpPlan": "ផែនការតាមដានរបស់អ្នក",
+    "planDescription": "ពិនិត្យការណែនាំដែលក្រុមថែទាំរបស់អ្នកបានចែករំលែក។",
     "sharedBy": "ចែករំលែកដោយ {{name}}",
     "attention": "ត្រូវការការយកចិត្តទុកដាក់",
     "routine": "តាមដានជាប្រចាំ",

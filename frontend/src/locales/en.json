@@ -1306,6 +1306,9 @@
     }
   },
   "assessment": {
+    "stageQuestions": "Health questions",
+    "stageReadings": "Optional readings",
+    "stageReview": "Review",
     "healthAssessment": "Health Assessment",
     "draftAutosaved": "Draft autosaved",
     "complete": "Complete",
@@ -3614,6 +3617,8 @@
     }
   },
   "carePlanHero": {
+    "followUpPlan": "Your follow-up plan",
+    "planDescription": "Review instructions shared by your care team.",
     "sharedBy": "Shared by {{name}}",
     "attention": "Needs your attention",
     "routine": "Routine monitoring",

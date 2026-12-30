@@ -80,3 +80,52 @@
   border-color: #304742;
   background: linear-gradient(112deg, #192b28 44%, #203733 100%);
 }
+
+.experience-assessment-stages {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .35rem .7rem;
+  margin: 0 0 1rem;
+  font-size: .82rem;
+}
+
+.experience-assessment-stages--dark {
+  padding: .9rem clamp(1.5rem, 4.5vw, 4rem) 0;
+  margin-bottom: 0;
+}
+
+.experience-assessment-stages li {
+  display: inline-flex;
+  align-items: center;
+  gap: .45rem;
+  padding: .3rem .6rem;
+  border: 1px solid currentColor;
+  border-radius: 2rem;
+}
+
+.experience-assessment-stages [aria-current="step"] {
+  background: #d8f4e8;
+  border-color: #a5dccb;
+  color: #123d31;
+  font-weight: 700;
+}
+
+.experience-assessment-stages li span {
+  font-variant-numeric: tabular-nums;
+}
+
+.experience-plan-illustration {
+  display: none;
+  position: absolute;
+  inset: 0 0 0 auto;
+  width: 49%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  mask-image: linear-gradient(90deg, transparent, #000 40%);
+}
+
+@media (min-width: 900px) {
+  .experience-plan-illustration { display: block; }
+  .experience-plan-copy { max-width: 56%; }
+}
