@@ -9,13 +9,21 @@ const km = JSON.parse(readFileSync(resolve(__dirname, '../src/locales/km.json'),
 const missingInKm = []
 const missingInEn = []
 const typeMismatches = []
+const placeholderMismatches = []
+
+function placeholders(value) {
+  return [...new Set(Array.from(value.matchAll(/\{\{(.*?)\}\}/g), ([, name]) => name.trim()))].sort()
+}
 
 function walk(a, b, path) {
   const aIsObj = a && typeof a === 'object'
   const bIsObj = b && typeof b === 'object'
-  if (aIsObj !== bIsObj) {
+  if (typeof a !== typeof b || aIsObj !== bIsObj || Array.isArray(a) !== Array.isArray(b)) {
     typeMismatches.push(path || '(root)')
     return
+  }
+  if (typeof a === 'string' && placeholders(a).join(',') !== placeholders(b).join(',')) {
+    placeholderMismatches.push(path)
   }
   if (aIsObj) {
     for (const k of Object.keys(a)) {
@@ -34,3 +42,7 @@ walk(en, km, '')
 console.log('EN keys missing from KM:', missingInKm.length ? missingInKm : 'none ✓')
 console.log('KM keys missing from EN:', missingInEn.length ? missingInEn : 'none ✓')
 console.log('type mismatches:', typeMismatches.length ? typeMismatches : 'none ✓')
+console.log('placeholder mismatches:', placeholderMismatches.length ? placeholderMismatches : 'none ✓')
+if ([missingInKm, missingInEn, typeMismatches, placeholderMismatches].some((issues) => issues.length)) {
+  process.exitCode = 1
+}

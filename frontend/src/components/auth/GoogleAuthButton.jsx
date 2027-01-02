@@ -70,10 +70,10 @@ function GoogleButtonContent({
     mode === 'signup'
       ? isKhmer
         ? 'ចុះឈ្មោះជាមួយ Google'
-        : t('auth.signupWithGoogle', 'Sign up with Google')
+        : t('auth.signUpWithGoogle', 'Sign up with Google')
       : isKhmer
       ? 'ចូលគណនីជាមួយ Google'
-      : t('auth.signinWithGoogle', 'Sign in with Google')
+      : t('auth.signInWithGoogle', 'Sign in with Google')
 
   return (
     <button

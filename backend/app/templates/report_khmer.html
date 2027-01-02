@@ -184,7 +184,7 @@
   <img src="{{ logo_path }}" class="header-logo" alt="Logo" />
   {% endif %}
   <div class="header-left">
-    <div class="header-badge">ប្រព័ន្ធជំនាញ និងគាំទ្រការសម្រេចចិត្តគ្លីនិក</div>
+    <div class="header-badge">ប្រព័ន្ធជំនួយការសម្រេចចិត្តគ្លីនិក</div>
     <div class="header-title">របាយការណ៍វិនិច្ឆ័យ និងវាយតម្លៃជំងឺទឹកនោមផ្អែម</div>
     <div class="header-clinic">
       <strong>{{ clinic_name }}</strong> · {{ clinic_address }} · Tel: {{ clinic_phone }}
@@ -225,8 +225,8 @@
       <td class="value"><strong class="text-navy" style="font-size:11pt;">{{ display_diagnosis }}</strong></td></tr>
   <tr><td class="label">ស្ថានភាពគ្លីនិក</td>
       <td class="value">
-        {% if is_urgent %}<span class="status-urgent">ត្រូវការពិនិត្យបន្ទាន់</span>{% if urgent_reason %} · {{ urgent_reason }}{% endif %}
-        {% else %}<span class="status-routine">ការថែទាំគ្លីនិកស្តង់ដារ</span>{% endif %}
+        {% if is_urgent %}<span class="status-urgent">ត្រូវពិនិត្យជាបន្ទាន់</span>{% if urgent_reason %} · {{ urgent_reason }}{% endif %}
+        {% else %}<span class="status-routine">ការថែទាំគ្លីនិកតាមធម្មតា</span>{% endif %}
       </td></tr>
   <tr><td class="label">កម្រិតទំនុកចិត្ត (Certainty)</td>
       <td class="value"><strong>{{ certainty_pct }}% Confidence</strong> · <span class="text-muted">ការផ្គូផ្គងក្បួនវិនិច្ឆ័យស្វ័យប្រវត្តិ</span></td></tr>

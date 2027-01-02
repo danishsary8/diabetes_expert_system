@@ -1,4 +1,5 @@
 import axios from 'axios'
+import { translate, translateExact } from '@/lib/i18n'
 
 export const ACCESS_TOKEN_KEY = 'access_token'
 export const REFRESH_TOKEN_KEY = 'refresh_token'
@@ -194,10 +195,26 @@ export function getApiPaginated(response) {
 }
 
 export function getApiErrorMessage(error, fallbackMessage = 'Request failed') {
-  const serverMessage = error?.response?.data?.error?.message
-  const legacyMessage = error?.response?.data?.error
+  const serverError = error?.response?.data?.error
+  const responseMessage = serverError?.message ?? serverError
+  const serverMessage = typeof responseMessage === 'string' ? responseMessage : null
+
+  if (typeof document !== 'undefined' && document.documentElement.lang === 'km') {
+    const khmerText = /[ក-៿]/
+    if (serverMessage) {
+      const localized = translateExact('km', serverMessage)
+      if (khmerText.test(localized)) return localized
+    } else if (error?.code === 'ECONNABORTED') {
+      return translate('km', 'errors.request.timeout', 'ការឆ្លើយតបចំណាយពេលយូរពេក។ សូមព្យាយាមម្ដងទៀត។')
+    } else if (error?.request && !error?.response) {
+      return translate('km', 'errors.request.offline', 'មិនអាចភ្ជាប់បានទេ។ សូមពិនិត្យការតភ្ជាប់អ៊ីនធឺណិត ហើយព្យាយាមម្ដងទៀត។')
+    }
+    return khmerText.test(fallbackMessage)
+      ? fallbackMessage
+      : translate('km', 'errors.request.failed', 'មិនអាចបំពេញសំណើបានទេ។ សូមព្យាយាមម្ដងទៀត។')
+  }
+
   if (serverMessage) return serverMessage
-  if (legacyMessage) return legacyMessage
   if (error?.code === 'ECONNABORTED') {
     return 'Request timed out. Check that the backend server is running.'
   }

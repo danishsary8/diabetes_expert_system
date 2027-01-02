@@ -1,15 +1,15 @@
 {
   "chat.greeting": {
     "en": "Hello! I'm here to help assess your diabetes risk through a few questions. Let's start with some basic information.",
-    "km": "សូមស្វាគមន៍! ខ្ញុំនៅទីនេះដើម្បីជួយវាយតម្លៃហានិភ័យទឹកនោមផ្អែមរបស់អ្នកតាមរយៈសំណួរមួយចំនួន។ តោះចាប់ផ្តើមជាមួយព័ត៌មានមូលដ្ឋាន។"
+    "km": "សួស្ដី! ខ្ញុំនឹងសួរសំណួរខ្លីៗ ដើម្បីជួយវាយតម្លៃហានិភ័យនៃជំងឺទឹកនោមផ្អែម។ យើងចាប់ផ្ដើមពីព័ត៌មានមូលដ្ឋានសិន។"
   },
   "chat.complete": {
     "en": "Thank you for answering these questions. Here's my assessment:",
-    "km": "អរគុណសម្រាប់ការឆ្លើយសំណួរទាំងនេះ។ នេះជាការវាយតម្លៃរបស់ខ្ញុំ៖"
+    "km": "អរគុណដែលបានឆ្លើយសំណួរ។ នេះជាលទ្ធផលវាយតម្លៃរបស់អ្នក៖"
   },
   "chat.critical": {
     "en": "This is an important question to ensure you get appropriate care.",
-    "km": "នេះជាសំណួរសំខាន់ដើម្បីធានាថាអ្នកទទួលបានការថែទាំត្រឹមត្រូវ។"
+    "km": "ចម្លើយចំពោះសំណួរនេះមានសារៈសំខាន់ ដើម្បីណែនាំការថែទាំដែលសមស្រប។"
   },
   "chat.important_symptoms": {
     "en": "Based on what you've told me, this next question is important.",
@@ -17,15 +17,15 @@
   },
   "chat.important_generic": {
     "en": "Let me ask you about another key symptom.",
-    "km": "សូមឱ្យខ្ញុំសួរអំពីអាការៈសំខាន់មួយទៀត។"
+    "km": "ខ្ញុំសូមសួរអំពីរោគសញ្ញាសំខាន់មួយទៀត។"
   },
   "chat.emergency": {
     "en": "I need to check for any urgent symptoms.",
-    "km": "ខ្ញុំត្រូវពិនិត្យរកអាការៈបន្ទាន់ណាមួយ។"
+    "km": "ខ្ញុំនឹងសួរបន្ថែម ដើម្បីដឹងថាតើអ្នកមានរោគសញ្ញាបន្ទាន់ឬទេ។"
   },
   "chat.risk_factors": {
     "en": "Now let's talk about your risk factors.",
-    "km": "ឥឡូវនេះ តោះពិភាក្សាអំពីកត្តាប្រឈមរបស់អ្នក។"
+    "km": "ឥឡូវនេះ យើងមកមើលកត្តាហានិភ័យរបស់អ្នក។"
   },
   "chat.generic": {
     "en": "Let me ask you one more question.",
@@ -33,62 +33,62 @@
   },
   "chat.preliminary_note": {
     "en": "This is a preliminary assessment based on symptoms. A medical professional should confirm any diabetes diagnosis with appropriate testing.",
-    "km": "នេះជាការវាយតម្លៃបឋមផ្អែកលើអាការៈ។ បុគ្គលិកវេជ្ជសាស្ត្រគួរបញ្ជាក់ការវិនិច្ឆ័យទឹកនោមផ្អែមដោយការត្រួតពិសោធន៍ត្រឹមត្រូវ។"
+    "km": "នេះជាការវាយតម្លៃបឋមផ្អែកលើរោគសញ្ញា។ គ្រូពេទ្យត្រូវពិនិត្យលទ្ធផលតេស្ត ដើម្បីបញ្ជាក់រោគវិនិច្ឆ័យ។"
   },
   "label.emergency": {
     "en": "EMERGENCY - Possible Diabetic Crisis",
-    "km": "អាសន្ន - អាចជាវិបត្តិទឹកនោមផ្អែម"
+    "km": "បន្ទាន់៖ អាចមានវិបត្តិដែលទាក់ទងនឹងជំងឺទឹកនោមផ្អែម"
   },
   "label.high": {
     "en": "Highly Likely Diabetes - Immediate Evaluation Needed",
-    "km": "ទំនងជាទឹកនោមផ្អែមខ្ពស់ - ត្រូវការវាយតម្លៃភ្លាមៗ"
+    "km": "ទំនងជាមានជំងឺទឹកនោមផ្អែមខ្លាំង៖ ត្រូវពិនិត្យភ្លាម"
   },
   "label.moderate_high": {
     "en": "Likely Diabetes - Medical Evaluation Recommended",
-    "km": "ទំនងជាទឹកនោមផ្អែម - គួរទៅពិនិត្យវេជ្ជសាស្ត្រ"
+    "km": "ទំនងជាមានជំងឺទឹកនោមផ្អែម៖ គួរទៅជួបគ្រូពេទ្យ"
   },
   "label.moderate": {
     "en": "Possible Diabetes - Screening Recommended",
-    "km": "អាចជាទឹកនោមផ្អែម - គួរពិនិត្យជាដំបូង"
+    "km": "អាចមានជំងឺទឹកនោមផ្អែម៖ គួរពិនិត្យបឋម"
   },
   "label.low_moderate": {
     "en": "Some Diabetes Risk - Consider Screening",
-    "km": "មានហានិភ័យទឹកនោមផ្អែមខ្លះ - គួរពិចារណាពិនិត្យជាដំបូង"
+    "km": "មានកត្តាហានិភ័យខ្លះ៖ គួរពិចារណាពិនិត្យបឋម"
   },
   "label.low": {
     "en": "Low Diabetes Indication - Routine Monitoring",
-    "km": "សញ្ញាទឹកនោមផ្អែមទាប - តាមដានជាប្រចាំ"
+    "km": "មានសញ្ញាតិចតួចនៃជំងឺទឹកនោមផ្អែម៖ គួរតាមដានជាប្រចាំ"
   },
   "urgency.emergency": {
     "en": "Emergency symptoms detected requiring immediate medical attention",
-    "km": "រកឃើញអាការៈមានគ្រោះថ្នាក់ដែលត្រូវការការព្យាបាលពេទ្យភ្លាមៗ"
+    "km": "មានរោគសញ្ញាគ្រោះថ្នាក់ ដែលត្រូវទទួលការព្យាបាលភ្លាម។"
   },
   "urgency.high": {
     "en": "Strong symptom pattern requires prompt medical evaluation",
-    "km": "ទម្រង់អាការៈខ្លាំងត្រូវការវាយតម្លៃវេជ្ជសាស្ត្រឱ្យបានរហ័ស"
+    "km": "រោគសញ្ញាទាំងនេះគួរត្រូវបានពិនិត្យដោយគ្រូពេទ្យឱ្យបានឆាប់។"
   },
   "urgency.moderate_high": {
     "en": "Multiple symptoms suggest medical evaluation within 1-2 weeks",
-    "km": "អាការៈជាច្រើនស្នើឱ្យទៅពិនិត្យវេជ្ជសាស្ត្រក្នុងរយៈពេល ១-២ សប្តាហ៍"
+    "km": "ដោយសារមានរោគសញ្ញាច្រើន គួរទៅជួបគ្រូពេទ្យក្នុងរយៈពេល ១ ដល់ ២ សប្ដាហ៍។"
   },
   "urgency.moderate": {
     "en": "Consider scheduling medical evaluation",
-    "km": "គួរពិចារណាកំណត់ពេលទៅពិនិត្យវេជ្ជសាស្ត្រ"
+    "km": "គួរពិចារណាណាត់ជួបគ្រូពេទ្យ ដើម្បីពិនិត្យសុខភាព។"
   },
   "urgency.routine": {
     "en": "Routine screening based on symptoms and risk factors",
-    "km": "ការពិនិត្យជាប្រចាំផ្អែកលើអាការៈ និងកត្តាប្រឈម"
+    "km": "គួរពិនិត្យសុខភាពជាប្រចាំ ដោយផ្អែកលើរោគសញ្ញា និងកត្តាហានិភ័យ។"
   },
   "step.monitor_worsen": {
     "en": "Monitor symptoms and seek care immediately if they worsen",
-    "km": "តាមដានអាការៈ ហើយទៅពេទ្យភ្លាមៗប្រសិនបើធ្ងន់ធ្ងរជាងមុន"
+    "km": "តាមដានរោគសញ្ញា។ បើរោគសញ្ញាកាន់តែធ្ងន់ សូមទៅជួបគ្រូពេទ្យភ្លាម។"
   },
   "step.lifestyle": {
     "en": "Maintain healthy diet and regular physical activity",
-    "km": "រក្សាអាហារសុខភាព និងសកម្មភាពរាងកាយជាប្រចាំ"
+    "km": "ទទួលទានអាហារដែលល្អសម្រាប់សុខភាព និងធ្វើសកម្មភាពរាងកាយជាប្រចាំ។"
   },
   "step.track_new": {
     "en": "Keep track of any new symptoms that develop",
-    "km": "កត់ត្រាអាការៈថ្មីណាមួយដែលកើតឡើង"
+    "km": "កត់ត្រារោគសញ្ញាថ្មីៗដែលលេចឡើង។"
   }
 }

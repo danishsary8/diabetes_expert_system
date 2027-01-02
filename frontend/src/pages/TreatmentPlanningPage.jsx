@@ -109,10 +109,10 @@ export function TreatmentPlanningPage() {
       <div className="experience-intro experience-intro--clinical flex flex-col md:flex-row md:items-center md:justify-between gap-4">
         <div>
           <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900 dark:text-slate-50">
-            Treatment Planning
+            {t('treatmentWorkspace.treatment_planning', "Treatment Planning")}
           </h1>
           <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1">
-            Create and manage comprehensive treatment plans with clinical protocol breakdowns
+            {t('treatmentWorkspace.create_and_manage_comprehensive_treatment_plans_with_clinical_protocol_breakdowns', "Create and manage comprehensive treatment plans with clinical protocol breakdowns")}
           </p>
         </div>
 
@@ -122,8 +122,8 @@ export function TreatmentPlanningPage() {
             <Search className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-slate-400" />
             <input
               type="text"
-              aria-label="Search treatment plans"
-              placeholder="Search patient, ID, protocol..."
+              aria-label={t('treatmentWorkspace.search_treatment_plans', "Search treatment plans")}
+              placeholder={t('treatmentWorkspace.search_patient_id_protocol', "Search patient, ID, protocol...")}
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               className="w-full min-h-10 sm:w-64 sm:min-h-0 rounded-xl border border-slate-200/80 bg-white pl-9 pr-3 py-2 text-xs font-medium text-slate-800 placeholder-slate-400 shadow-2xs focus:outline-none dark:border-slate-800 dark:bg-slate-900 dark:text-slate-100"
@@ -137,7 +137,7 @@ export function TreatmentPlanningPage() {
               className="inline-flex min-h-10 items-center gap-1.5 rounded-xl bg-primary-600 px-3.5 py-2 text-xs font-semibold text-white sm:min-h-0 shadow-sm transition hover:bg-primary-700 active:scale-[0.98] dark:bg-primary-500 dark:hover:bg-primary-600 shrink-0"
             >
               <Plus className="h-4 w-4" />
-              <span>Create Plan</span>
+              <span>{t('treatmentWorkspace.create_plan', "Create Plan")}</span>
             </Link>
           )}
         </div>
@@ -151,12 +151,12 @@ export function TreatmentPlanningPage() {
         <div className="rounded-2xl border border-slate-200/80 bg-white p-4 sm:p-5 shadow-[0_2px_10px_rgba(0,0,0,0.02)] dark:border-slate-800 dark:bg-slate-900 flex flex-col-reverse items-start gap-3 sm:flex-row sm:items-center sm:justify-between">
           <div>
             <span className="text-[11px] font-semibold text-slate-400 uppercase tracking-wider">
-              Total Plans
+              {t('treatmentWorkspace.total_plans', "Total Plans")}
             </span>
             <p className="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-slate-100 mt-1">
               {stats.total}
             </p>
-            <span className="text-[11px] text-slate-400">All treatment plans</span>
+            <span className="text-[11px] text-slate-400">{t('treatmentWorkspace.all_treatment_plans', "All treatment plans")}</span>
           </div>
           <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl sm:h-11 sm:w-11 bg-primary-50 text-primary-600 dark:bg-primary-950/60 dark:text-primary-300">
             <FileText className="h-5 w-5" />
@@ -167,12 +167,12 @@ export function TreatmentPlanningPage() {
         <div className="rounded-2xl border border-slate-200/80 bg-white p-4 sm:p-5 shadow-[0_2px_10px_rgba(0,0,0,0.02)] dark:border-slate-800 dark:bg-slate-900 flex flex-col-reverse items-start gap-3 sm:flex-row sm:items-center sm:justify-between">
           <div>
             <span className="text-[11px] font-semibold text-slate-400 uppercase tracking-wider">
-              Pending Review
+              {t('treatmentWorkspace.pending_review', "Pending Review")}
             </span>
             <p className="text-2xl sm:text-3xl font-extrabold text-amber-600 dark:text-amber-400 mt-1">
               {String(stats.pending).padStart(2, '0')}
             </p>
-            <span className="text-[11px] text-slate-400">Awaiting clinical approval</span>
+            <span className="text-[11px] text-slate-400">{t('treatmentWorkspace.awaiting_clinical_approval', "Awaiting clinical approval")}</span>
           </div>
           <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl sm:h-11 sm:w-11 bg-amber-50 text-amber-600 dark:bg-amber-950/60 dark:text-amber-300">
             <Clock className="h-5 w-5" />
@@ -183,12 +183,12 @@ export function TreatmentPlanningPage() {
         <div className="rounded-2xl border border-slate-200/80 bg-white p-4 sm:p-5 shadow-[0_2px_10px_rgba(0,0,0,0.02)] dark:border-slate-800 dark:bg-slate-900 flex flex-col-reverse items-start gap-3 sm:flex-row sm:items-center sm:justify-between">
           <div>
             <span className="text-[11px] font-semibold text-slate-400 uppercase tracking-wider">
-              Approved
+              {t('treatmentWorkspace.approved', "Approved")}
             </span>
             <p className="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-slate-100 mt-1">
               {stats.approved}
             </p>
-            <span className="text-[11px] text-slate-400">Currently active</span>
+            <span className="text-[11px] text-slate-400">{t('treatmentWorkspace.currently_active', "Currently active")}</span>
           </div>
           <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl sm:h-11 sm:w-11 bg-sky-50 text-sky-600 dark:bg-sky-950/60 dark:text-sky-300">
             <Activity className="h-5 w-5" />
@@ -199,12 +199,12 @@ export function TreatmentPlanningPage() {
         <div className="rounded-2xl border border-slate-200/80 bg-white p-4 sm:p-5 shadow-[0_2px_10px_rgba(0,0,0,0.02)] dark:border-slate-800 dark:bg-slate-900 flex flex-col-reverse items-start gap-3 sm:flex-row sm:items-center sm:justify-between">
           <div>
             <span className="text-[11px] font-semibold text-slate-400 uppercase tracking-wider">
-              Completed
+              {t('treatmentWorkspace.completed', "Completed")}
             </span>
             <p className="text-2xl sm:text-3xl font-extrabold text-emerald-600 dark:text-emerald-400 mt-1">
               {stats.completed}
             </p>
-            <span className="text-[11px] text-slate-400">Finished plans</span>
+            <span className="text-[11px] text-slate-400">{t('treatmentWorkspace.finished_plans', "Finished plans")}</span>
           </div>
           <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl sm:h-11 sm:w-11 bg-emerald-50 text-emerald-600 dark:bg-emerald-950/60 dark:text-emerald-300">
             <CheckCircle2 className="h-5 w-5" />
@@ -218,13 +218,13 @@ export function TreatmentPlanningPage() {
       <div className="space-y-4">
         <div className="flex items-center justify-between">
           <h2 className="text-base font-bold text-slate-900 dark:text-slate-100">
-            All Treatment Plans ({filteredPlans.length})
+            {t('treatmentWorkspace.all_plans_count', { count: filteredPlans.length })}
           </h2>
 
           <div className="flex items-center gap-1.5">
             {['all', 'Approved', 'Pending'].map((st) => (
               <button
-                key={st}
+                key={st === 'all' ? t('common.all') : st === 'Approved' ? t('treatmentWorkspace.approved', "Approved") : t('reviewWorkspace.pending')}
                 type="button"
                 onClick={() => setStatusFilter(st)}
                 className={cn(
@@ -234,7 +234,7 @@ export function TreatmentPlanningPage() {
                     : 'text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800'
                 )}
               >
-                {st}
+                {st === 'all' ? t('common.all') : st === 'Approved' ? t('treatmentWorkspace.approved', "Approved") : t('reviewWorkspace.pending')}
               </button>
             ))}
           </div>
@@ -244,7 +244,7 @@ export function TreatmentPlanningPage() {
         <div className="space-y-4">
           {loading ? (
             <p className="rounded-2xl border border-slate-200/80 bg-white p-6 text-center text-sm text-slate-500 dark:border-slate-800 dark:bg-slate-900">
-              Loading treatment plans…
+              {t('treatmentWorkspace.loading_treatment_plans', "Loading treatment plans…")}
             </p>
           ) : loadError ? (
             <p role="alert" className="rounded-2xl border border-rose-200 bg-rose-50 p-6 text-center text-sm text-rose-700 dark:border-rose-900 dark:bg-rose-950/40 dark:text-rose-300">
@@ -296,7 +296,7 @@ export function TreatmentPlanningPage() {
 
                 <button
                   type="button"
-                  aria-label="Options"
+                  aria-label={t('treatmentWorkspace.options', "Options")}
                   className="rounded-lg p-1 text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 self-end sm:self-center"
                 >
                   <MoreVertical className="h-4 w-4" />
@@ -307,7 +307,7 @@ export function TreatmentPlanningPage() {
               <div className="mt-4 grid grid-cols-2 sm:grid-cols-4 gap-3">
                 <div className="rounded-xl bg-slate-50/70 p-3 dark:bg-slate-800/40">
                   <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400">
-                    Target Glucose
+                    {t('treatmentWorkspace.target_glucose', "Target Glucose")}
                   </span>
                   <p className="text-base font-extrabold text-slate-900 dark:text-slate-100 mt-0.5">
                     {plan.targetGlucose}
@@ -316,7 +316,7 @@ export function TreatmentPlanningPage() {
 
                 <div className="rounded-xl bg-slate-50/70 p-3 dark:bg-slate-800/40">
                   <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400">
-                    Target HbA1c
+                    {t('treatmentWorkspace.target_hba1c', "Target HbA1c")}
                   </span>
                   <p className="text-base font-extrabold text-primary-600 dark:text-primary-400 mt-0.5">
                     {plan.targetA1c}
@@ -325,7 +325,7 @@ export function TreatmentPlanningPage() {
 
                 <div className="rounded-xl bg-slate-50/70 p-3 dark:bg-slate-800/40">
                   <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400">
-                    Pharmacotherapy
+                    {t('treatmentWorkspace.pharmacotherapy', "Pharmacotherapy")}
                   </span>
                   <p className="text-xs font-bold text-slate-800 dark:text-slate-200 mt-0.5 truncate">
                     {plan.pharmacotherapy}
@@ -334,7 +334,7 @@ export function TreatmentPlanningPage() {
 
                 <div className="rounded-xl bg-slate-50/70 p-3 dark:bg-slate-800/40">
                   <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400">
-                    Protocol Duration
+                    {t('treatmentWorkspace.protocol_duration', "Protocol Duration")}
                   </span>
                   <p className="text-xs font-bold text-slate-800 dark:text-slate-200 mt-0.5">
                     {plan.durationWeeks} • {plan.phase.split(':')[0]}
@@ -366,7 +366,7 @@ export function TreatmentPlanningPage() {
                   className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3.5 py-1.5 text-xs font-semibold text-slate-800 shadow-2xs hover:bg-slate-50 hover:border-slate-300 active:scale-[0.98] transition dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200"
                 >
                   <Eye className="h-3.5 w-3.5 text-slate-400" />
-                  <span>View Details</span>
+                  <span>{t('treatmentWorkspace.view_details', "View Details")}</span>
                 </button>
               </div>
             </div>
