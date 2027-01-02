@@ -132,3 +132,19 @@ it.each([
     get.mockRestore()
   }
 })
+
+it('helps a first-time patient start without showing an empty measurement dashboard', async () => {
+  const get = vi.spyOn(api, 'get').mockImplementation(async url => ({
+    data: { success: true, data: url === '/diagnosis/mine' ? [] : {} },
+  }))
+  const view = render(<MemoryRouter><PatientDashboardPage /></MemoryRouter>)
+  try {
+    expect(await screen.findByRole('heading', { name: 'How the health check works' })).toBeTruthy()
+    expect(screen.getByRole('link', { name: 'Start assessment' }).getAttribute('href')).toBe('/diagnosis')
+    expect(screen.queryByRole('heading', { name: 'Health measurements' })).toBeNull()
+    expect(screen.queryByRole('heading', { name: 'Glucose trend' })).toBeNull()
+  } finally {
+    view.unmount()
+    get.mockRestore()
+  }
+})

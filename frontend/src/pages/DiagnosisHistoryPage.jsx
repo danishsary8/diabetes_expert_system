@@ -1,7 +1,6 @@
 import { useEffect, useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import {
-  Activity,
   AlertTriangle,
   ArrowRight,
   CheckCircle2,
@@ -13,14 +12,12 @@ import {
   Search,
   Sparkles,
   Stethoscope,
-  TrendingDown,
-  TrendingUp,
   UserRound,
   X,
 } from 'lucide-react'
 import api, { getApiData, getApiErrorMessage } from '../api/client'
 import { formatDateTime } from '@/lib/datetime'
-import { AppSelect, EmptyState, ErrorAlert, LoadingState, SearchInput, StatCard, StatusBadge, UserAvatar, StatCardsSkeleton, TableSkeleton } from '@/components/ui'
+import { AppSelect, EmptyState, ErrorAlert, LoadingState, SearchInput, StatusBadge, UserAvatar, TableSkeleton } from '@/components/ui'
 import { useLanguage } from '@/contexts/LanguageContext'
 import { useAuth } from '@/contexts/AuthContext'
 import { userHasStaffRole } from '@/lib/nav-config'
@@ -96,30 +93,6 @@ function getHeroExplanation(result, percent, t, tExact) {
     'myResults.heroExplanation',
     'Based on all available clinical data, the inference engine calculated a {{level}} probability for this assessment.',
     { level: String(levelName).toLowerCase() }
-  )
-}
-
-function CertaintyRing({ percent, size = 130, stroke = 11 }) {
-  const safePercent = Math.max(0, Math.min(100, Number(percent) || 0))
-  const radius = (size - stroke * 2) / 2
-  const center = size / 2
-  const circumference = 2 * Math.PI * radius
-  const offset = circumference * (1 - safePercent / 100)
-
-  return (
-    <svg width={size} height={size} viewBox={`0 0 ${size} ${size}`} className="-rotate-90">
-      <circle cx={center} cy={center} r={radius} strokeWidth={stroke} className="fill-none stroke-white/20" />
-      <circle
-        cx={center}
-        cy={center}
-        r={radius}
-        strokeWidth={stroke}
-        strokeDasharray={circumference}
-        strokeDashoffset={offset}
-        strokeLinecap="round"
-        className="fill-none stroke-white transition-all duration-700 ease-out"
-      />
-    </svg>
   )
 }
 
@@ -199,7 +172,12 @@ export function DiagnosisHistoryPage() {
     try {
       const endpoint = isStaff ? '/diagnosis/recent?limit=100' : '/diagnosis/mine'
       const response = await api.get(endpoint)
-      setResults(getApiData(response) || [])
+      const payload = getApiData(response)
+      if (!Array.isArray(payload)) {
+        setError(t('patientHome.overview.invalidResponse', 'The API returned an unexpected response.'))
+        return
+      }
+      setResults(payload)
     } catch (err) {
       setError(getApiErrorMessage(err, t('myResults.loadError', 'Failed to load your diagnosis history')))
     } finally {
@@ -212,29 +190,17 @@ export function DiagnosisHistoryPage() {
   }, [])
 
   const latest = results[0]
-  const previous = results[1]
   const latestPercent = latest ? toCertaintyPercent(latest.certainty) : 0
-  const previousPercent = previous ? toCertaintyPercent(previous.certainty) : null
   const latestUrgency = getUrgencyMeta(latest, t)
 
   const reviewedCount = useMemo(() => results.filter((r) => Boolean(r.review_note)).length, [results])
   const urgentCount = useMemo(() => results.filter((r) => Boolean(r.is_urgent)).length, [results])
   const stableCount = useMemo(() => results.filter((r) => !r.is_urgent).length, [results])
 
-  // Score progression
-  const scoreDiff = previousPercent !== null ? latestPercent - previousPercent : null
-  const trendLabel = scoreDiff !== null
-    ? scoreDiff > 0
-      ? `+${scoreDiff}%`
-      : scoreDiff < 0
-        ? `${scoreDiff}%`
-        : '0%'
-    : `${latestPercent}%`
-
   const pageTitle = isStaff ? t('page.patientResults.title', 'Patient Results') : t('myResults.title', 'My Results')
   const pageSubtitle = isStaff
     ? t('page.patientResults.subtitle', 'All patient assessment results across the clinic')
-    : t('myResults.subtitle', 'Track your diagnosis history, certainty progression, and doctor feedback.')
+    : t('myResults.savedSubtitle', 'Revisit your health checks and see what to do next.')
 
   // Filtered & sorted historical items
   const filteredResults = useMemo(() => {
@@ -273,7 +239,7 @@ export function DiagnosisHistoryPage() {
   return (
     <div className="space-y-6 pb-12">
       {/* ── Page Header ── */}
-      <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+      <div className="experience-intro flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div className="min-w-0">
           <h1 className="text-2xl font-black tracking-tight text-slate-950 dark:text-slate-50 sm:text-3xl">
             {pageTitle}
@@ -309,56 +275,15 @@ export function DiagnosisHistoryPage() {
 
       {loading && !results.length ? (
         <div className="space-y-6 animate-in fade-in duration-150">
-          <StatCardsSkeleton count={4} />
           <TableSkeleton rows={6} columns={5} />
         </div>
       ) : !results.length ? (
-        <OnboardingEmptyState t={t} />
+        error ? null : <OnboardingEmptyState t={t} />
       ) : (
         <div className="flex flex-col gap-6">
-          {/* ── Stat Summary Cards ── */}
-          <div className="grid min-w-0 grid-cols-2 gap-3.5 lg:grid-cols-4">
-            <StatCard
-              label={t('myResults.stats.latestScore', 'Latest Score')}
-              value={`${latestPercent}%`}
-              tone={latestUrgency.tone}
-              icon={Activity}
-              vivid
-              accent="primary"
-              hint={latest ? `${latestUrgency.label} · ${getRelativeCheckAge(latest.created_at, t) || ''}` : null}
-            />
-            <StatCard
-              label={t('myResults.stats.totalEvaluations', 'Total Evaluations')}
-              value={results.length}
-              tone="default"
-              icon={ClipboardList}
-              vivid
-              accent="default"
-              hint={t('myResults.stats.trackedOverTime', 'Tracked in history')}
-            />
-            <StatCard
-              label={t('myResults.stats.clinicalReviews', 'Clinical Reviews')}
-              value={`${reviewedCount}`}
-              tone={reviewedCount > 0 ? 'primary' : 'default'}
-              icon={Stethoscope}
-              vivid
-              accent="indigo"
-              hint={reviewedCount > 0 ? t('myResults.stats.reviewedNotes', 'Doctor notes attached') : t('myResults.stats.awaitingReview', 'Awaiting doctor review')}
-            />
-            <StatCard
-              label={t('myResults.stats.trend', 'Score Progression')}
-              value={trendLabel}
-              tone={scoreDiff !== null ? (scoreDiff > 0 ? 'warning' : 'success') : 'default'}
-              icon={scoreDiff !== null && scoreDiff < 0 ? TrendingDown : TrendingUp}
-              vivid
-              accent={scoreDiff !== null && scoreDiff > 0 ? 'warning' : 'success'}
-              hint={previous ? t('myResults.stats.vsPrevious', 'vs previous') : t('myResults.stats.firstAssessment', 'Baseline established')}
-            />
-          </div>
-
           {/* ── Featured Latest Assessment Hero ── */}
           {latest && (
-            <div className={cn('relative order-first overflow-hidden rounded-3xl p-5 text-white shadow-xl sm:p-8 lg:order-none', getHeroGradient(latestPercent, latest.is_urgent))}>
+            <div className={cn('experience-history-hero relative order-first overflow-hidden rounded-3xl p-5 text-white shadow-xl sm:p-8 lg:order-none', getHeroGradient(latestPercent, latest.is_urgent))}>
               <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(255,255,255,0.22),transparent_32%),radial-gradient(circle_at_bottom_left,rgba(255,255,255,0.12),transparent_35%)]" />
               
               <div className="relative grid min-w-0 gap-6 lg:grid-cols-[minmax(0,1.8fr)_minmax(0,1.2fr)] lg:items-center">
@@ -405,28 +330,7 @@ export function DiagnosisHistoryPage() {
                   </div>
                 </div>
 
-                {/* Right: Score Gauge + Doctor Feedback + CTA */}
                 <div className="flex flex-col gap-4 rounded-2xl bg-white/10 p-5 backdrop-blur-md border border-white/20 sm:p-6">
-                  <div className="flex items-center justify-between gap-4">
-                    <div>
-                      <p className="text-xs font-bold uppercase tracking-widest text-white/80">
-                        {t('myResults.hero.confidenceScore', 'Screening Confidence')}
-                      </p>
-                      <div className="mt-1 flex items-baseline gap-1.5">
-                        <span className="text-4xl font-black tracking-tight sm:text-5xl">{latestPercent}</span>
-                        <span className="text-sm font-bold text-white/75">/ 100</span>
-                      </div>
-                      <p className="mt-0.5 text-xs font-semibold text-white/85">
-                        {latestUrgency.label}
-                      </p>
-                    </div>
-
-                    <div className="relative flex shrink-0 items-center justify-center">
-                      <CertaintyRing percent={latestPercent} size={100} stroke={9} />
-                      <span className="absolute text-xl font-black">{latestPercent}%</span>
-                    </div>
-                  </div>
-
                   {/* Doctor's Addendum status */}
                   <div className="rounded-xl bg-black/20 p-3.5 border border-white/10 text-xs">
                     <div className="flex items-center gap-2 text-white/90">
@@ -452,7 +356,7 @@ export function DiagnosisHistoryPage() {
                   {/* Full Report CTA */}
                   <Link
                     to={`/diagnosis/result?diagnosis_result_id=${latest.id}`}
-                    className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-white px-5 py-3 text-xs font-bold uppercase tracking-wider text-slate-900 shadow-md transition hover:bg-white/90 active:scale-[0.99]"
+                    className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-amber-300 px-5 py-3 text-sm font-bold text-slate-900 shadow-md transition hover:bg-amber-200 active:scale-[0.99]"
                   >
                     <FileText className="h-4 w-4" />
                     <span>{t('myResults.hero.viewReport', 'View Full Medical Report')}</span>

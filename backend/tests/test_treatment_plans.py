@@ -72,3 +72,25 @@ def test_update_plan(client, app, doctor_auth):
     assert response.status_code == 200
     body = response.get_json()["data"]
     assert body["status"] == "Completed" and body["phase"] == "Done"
+
+
+def test_patient_sees_latest_shared_plan_when_newer_drafts_exist(client, app, doctor_auth, patient_auth):
+    patient_headers = _h(patient_auth)
+    doctor_headers = _h(doctor_auth)
+    shared = client.get("/api/treatment-plans/mine", headers=patient_headers).get_json()["data"]
+
+    for status in ("Draft", "Pending Review"):
+        response = client.post(
+            "/api/treatment-plans",
+            headers=doctor_headers,
+            json={"patientRecordId": _patient_id(app), "protocolName": "Unpublished", "status": status},
+        )
+        assert response.status_code == 201
+        plan_id = response.get_json()["data"]["id"]
+        assert client.get(f"/api/treatment-plans/{plan_id}", headers=doctor_headers).status_code == 200
+        assert client.get(f"/api/treatment-plans/{plan_id}", headers=patient_headers).status_code == 403
+
+    latest = client.get("/api/treatment-plans/mine", headers=patient_headers).get_json()["data"]
+    assert latest["id"] == shared["id"]
+    visible = client.get("/api/treatment-plans", headers=patient_headers).get_json()["data"]
+    assert all(plan["status"] in ("Approved", "Completed") for plan in visible)

@@ -672,7 +672,7 @@ export function DiagnosisResultPage() {
         onConfirm={handleRestartConfirm}
       />
 
-      <section className={`relative overflow-hidden rounded-3xl border shadow-[0_24px_60px_-32px_rgba(15,23,42,0.45)] ${resultTone.panel}`}>
+      <section className={`experience-screening relative overflow-hidden rounded-3xl border shadow-[0_24px_60px_-32px_rgba(15,23,42,0.45)] ${resultTone.panel}`}>
         <div aria-hidden="true" className={`h-1.5 w-full bg-gradient-to-r ${resultTone.stripe}`} />
         <div aria-hidden="true" className="pointer-events-none absolute -left-16 -top-20 h-56 w-56 rounded-full bg-white/60 blur-3xl dark:bg-white/5" />
         <div className="relative grid lg:grid-cols-[minmax(0,1.55fr)_minmax(260px,0.75fr)]">

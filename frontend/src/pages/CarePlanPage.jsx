@@ -4,7 +4,6 @@ import {
   Activity,
   AlertCircle,
   AlertTriangle,
-  CalendarClock,
   CheckCircle2,
   ClipboardList,
   Clock,
@@ -20,12 +19,11 @@ import {
 import api, { getApiData, getApiErrorMessage } from '@/api/client'
 import { useAuth } from '@/contexts/AuthContext'
 import { useLanguage } from '@/contexts/LanguageContext'
-import { getLocaleForLanguage } from '@/lib/i18n'
 import { ErrorAlert, LoadingState, StatusBadge, Skeleton, StatCardsSkeleton, CardListSkeleton } from '@/components/ui'
 import { cn } from '@/lib/utils'
+import carePlanIllustration from '@/assets/jade-care-plan.webp'
 import {
   CarePlanAppointments,
-  CarePlanGoals,
   CarePlanMedications,
   CarePlanProgressTracker,
   CarePlanVitalsSnapshot,
@@ -36,7 +34,6 @@ import { TreatmentPlanDetailView } from '@/components/dashboard/treatment/Treatm
 import {
   getDaysSinceCheck,
   getLatestFacts,
-  getRelativeCheckAge,
   getReportedSymptomLabels,
   getUrgencyLabel,
 } from '@/components/dashboard/patient/patient-dashboard-utils'
@@ -158,23 +155,24 @@ function SafetyCard({ t }) {
 
 export function CarePlanPage() {
   const { user } = useAuth()
-  const { t, tExact, language } = useLanguage()
+  const { t } = useLanguage()
   const [results, setResults] = useState([])
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
   const [activeTab, setActiveTab] = useState('Overview')
 
-  const [patientPlan, setPatientPlan] = useState(null)
+  const [planRead, setPlanRead] = useState(null)
+  const [planAttempt, setPlanAttempt] = useState(0)
+  const ownPlan = planRead?.userId === user?.id && planRead?.attempt === planAttempt ? planRead : null
+  const patientPlan = ownPlan?.plan ?? null
 
   useEffect(() => {
     let cancelled = false
     fetchMyTreatmentPlan()
-      .then((plan) => { if (!cancelled) setPatientPlan(plan) })
-      // No plan yet (or offline): the page falls back to the plan built
-      // from the latest result, so this is not an error for the patient.
-      .catch(() => { if (!cancelled) setPatientPlan(null) })
+      .then((plan) => { if (!cancelled) setPlanRead({ userId: user?.id, attempt: planAttempt, plan }) })
+      .catch(() => { if (!cancelled) setPlanRead({ userId: user?.id, attempt: planAttempt, failed: true }) })
     return () => { cancelled = true }
-  }, [user?.id])
+  }, [user?.id, planAttempt])
 
   useEffect(() => {
     let cancelled = false
@@ -209,13 +207,13 @@ export function CarePlanPage() {
       <div className="space-y-6 pb-12 animate-in fade-in duration-150">
         <div className="patient-card space-y-4 p-6">
           <div className="flex flex-wrap items-center justify-between gap-4">
-            <div className="space-y-2">
-              <Skeleton className="h-8 w-64" />
-              <Skeleton className="h-4 w-96" />
+            <div className="min-w-0 w-full max-w-sm space-y-2">
+              <Skeleton className="h-8 w-full max-w-64" />
+              <Skeleton className="h-4 w-full" />
             </div>
             <Skeleton className="h-10 w-32 rounded-xl" />
           </div>
-          <div className="flex gap-2 pt-2">
+          <div className="flex flex-wrap gap-2 pt-2">
             <Skeleton className="h-8 w-24 rounded-lg" />
             <Skeleton className="h-8 w-28 rounded-lg" />
             <Skeleton className="h-8 w-24 rounded-lg" />
@@ -228,58 +226,40 @@ export function CarePlanPage() {
   }
 
   const latestResult = results[0]
-  const firstName = (user?.name || '').trim().split(/\s+/)[0] || 'Patient'
-  const isUrgent = Boolean(latestResult?.is_urgent)
-
-  const formattedToday = new Intl.DateTimeFormat(getLocaleForLanguage(language), {
-    weekday: 'long',
-    month: 'short',
-    day: 'numeric',
-  }).format(new Date())
-
-  const lastCheckDate = latestResult?.created_at
-    ? getRelativeCheckAge(latestResult.created_at, t) ?? 'Today'
-    : 'Recent'
 
   return (
     <div className="space-y-6 pb-12">
       <ErrorAlert message={error} />
+      {ownPlan?.failed && (
+        <div className="experience-retry">
+          <ErrorAlert message={t('patientHome.overview.unavailable', 'This information could not load.')} />
+          <button type="button" onClick={() => setPlanAttempt(attempt => attempt + 1)}>
+            {t('patientHome.overview.retry', 'Try again')}
+          </button>
+        </div>
+      )}
 
       {/* ==================================================================== */}
       {/* 1. HERO — matches the pine "today" panel on the patient home page    */}
       {/* ==================================================================== */}
-      <section className="patient-hero rounded-[28px] p-5 sm:p-8 lg:p-10">
+      <section className="patient-hero experience-plan-hero rounded-[28px] p-5 sm:p-8 lg:p-10">
         <svg viewBox="0 0 1200 160" preserveAspectRatio="none" aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 h-32 w-full text-white/15">
           <path d="M0 120 C 120 120, 160 60, 260 70 S 400 140, 520 110 S 680 30, 800 60 S 980 130, 1080 100 S 1160 80, 1200 84" fill="none" stroke="currentColor" strokeWidth="2" />
         </svg>
 
-        <div className="relative">
-          <div className="flex flex-wrap items-center gap-2.5 text-sm text-primary-100/80">
-            <span>{formattedToday}</span>
-            <span aria-hidden="true" className="h-1 w-1 rounded-full bg-primary-300/60" />
-            {isUrgent ? (
-              <span className="inline-flex items-center gap-1.5 font-semibold text-rose-200">
-                <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-rose-300" />
-                {t('carePlanHero.attention', 'Needs your attention')}
-              </span>
-            ) : (
-              <span className="inline-flex items-center gap-1.5 font-semibold text-emerald-200">
-                <span className="h-1.5 w-1.5 rounded-full bg-emerald-300" />
-                {t('carePlanHero.routine', 'Routine monitoring')}
-              </span>
-            )}
-          </div>
-
-          <h1 className="mt-4 font-display text-[2.1rem] font-bold leading-[1.05] text-white sm:text-5xl">
-            {t('carePlanHero.title', 'Your care plan, {{name}}', { name: firstName })}
+        <img src={carePlanIllustration} alt="" width="960" height="640" className="experience-plan-illustration" />
+        <div className="relative experience-plan-copy">
+          <h1 className="font-display text-[2.1rem] font-bold leading-[1.05] text-white sm:text-5xl">
+            {patientPlan ? t('carePlanHero.followUpPlan', 'Your follow-up plan') : t('patientHome.overview.carePlan', 'Care plan')}
           </h1>
 
           <p className="mt-4 max-w-2xl text-base leading-relaxed text-primary-50/85">
-            {latestResult?.diagnosis
-              ? t('carePlanHero.withResult', 'Built around your latest result: {{diagnosis}}. Work through today’s goals, take your medication on time, and keep your appointments.', { diagnosis: tExact(latestResult.diagnosis) })
-              : t('carePlanHero.noResult', 'Daily goals, medication times and appointments in one place. Take a health check to tailor it to you.')}
+            {patientPlan
+              ? t('carePlanHero.sharedBy', 'Shared by {{name}}', { name: patientPlan.doctorName })
+              : ownPlan && !ownPlan.failed
+                ? t('patientHome.overview.noPlanHelp', 'When your care team shares a plan, it will appear here.')
+                : t('carePlanHero.planDescription', 'Review instructions shared by your care team.')}
           </p>
-
           <div className="mt-8 flex flex-wrap items-center justify-between gap-4">
             <div className="flex flex-wrap items-center gap-3">
               <button
@@ -306,10 +286,6 @@ export function CarePlanPage() {
               </Link>
             </div>
 
-            <div className="flex items-center gap-2 text-sm text-primary-100/75">
-              <CalendarClock className="h-4 w-4" />
-              <span>{t('carePlanHero.lastCheck', 'Last check: {{date}}', { date: lastCheckDate })}</span>
-            </div>
           </div>
         </div>
       </section>
@@ -319,16 +295,17 @@ export function CarePlanPage() {
       {/* ==================================================================== */}
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 px-0.5">
         {/* Navigation Tab Pills styled like Dashboard */}
-        <div className="no-scrollbar -mx-4 flex items-center gap-1.5 overflow-x-auto px-4 pb-1 sm:mx-0 sm:px-0">
+        <div className="flex min-w-0 flex-wrap items-center gap-2">
           {TABS.map((tab) => {
             const isActive = activeTab === tab
             return (
               <button
                 key={tab}
                 type="button"
+                aria-pressed={isActive}
                 onClick={() => setActiveTab(tab)}
                 className={cn(
-                  'min-h-9 shrink-0 rounded-xl px-3.5 py-2 text-[13px] font-semibold whitespace-nowrap transition-all sm:min-h-0 sm:py-1.5 sm:text-xs',
+                  'min-h-11 max-w-full rounded-xl px-3.5 py-2 text-[13px] font-semibold transition-colors',
                   isActive
                     ? 'bg-primary-800 text-white shadow-sm dark:bg-primary-400 dark:text-navy-deep'
                     : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900 dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-slate-200'
@@ -350,8 +327,31 @@ export function CarePlanPage() {
           {/* LEFT COLUMN (8 cols / ~67%): Main Protocol & Regimen Actions     */}
           {/* ================================================================ */}
           <div className="xl:col-span-8 space-y-6 min-w-0">
-            {/* 1. Today's Care Goals (Daily Checklist) */}
-            <CarePlanGoals t={t} />
+            <section className="patient-card p-5">
+              <h2 className="text-lg font-semibold text-slate-900 dark:text-slate-100">
+                {t('patientHome.overview.nextStep', 'Know your next step')}
+              </h2>
+              <div className="mt-3 flex flex-wrap gap-2">
+                {latestResult?.id && (
+                  <Link className="btn-secondary gap-2" to={`/diagnosis/result?diagnosis_result_id=${latestResult.id}`}>
+                    <FileText size={16} aria-hidden="true" />
+                    {t('carePlanHero.report', 'Open my report')}
+                  </Link>
+                )}
+                {patientPlan && (
+                  <button type="button" className="btn-secondary gap-2" onClick={() => setActiveTab('Treatment Plan')}>
+                    <Stethoscope size={16} aria-hidden="true" />
+                    {t('carePlanHero.treatmentPlan', 'See my doctor’s plan')}
+                  </button>
+                )}
+                {!latestResult && !patientPlan && (
+                  <Link className="btn-secondary gap-2" to="/diagnosis">
+                    <PlusCircle size={16} aria-hidden="true" />
+                    {t('carePlanHero.newCheck', 'New health check')}
+                  </Link>
+                )}
+              </div>
+            </section>
 
             {/* 2. Prescribed Medications Table */}
             <CarePlanMedications plan={patientPlan} t={t} />
@@ -385,7 +385,9 @@ export function CarePlanPage() {
       {/* Tab: Treatment Plan (Official Doctor Plan matching Screenshot 2) */}
       {activeTab === 'Treatment Plan' && (
         <div className="space-y-6">
-          {patientPlan ? (
+          {!ownPlan ? (
+            <p role="status">{t('patientHome.overview.loading', 'Loading…')}</p>
+          ) : ownPlan.failed ? null : patientPlan ? (
             <TreatmentPlanDetailView
               plan={patientPlan}
               onBack={() => setActiveTab('Overview')}

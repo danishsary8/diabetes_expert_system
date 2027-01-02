@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { useLocation, useNavigate } from 'react-router-dom'
 import {
-  ArrowLeft, Check, FlaskConical, HeartPulse, RotateCcw, Send, Sparkles, UserRound, AlertTriangle, ClipboardList, CheckCircle2, Edit3,
+  ArrowLeft, Check, FlaskConical, RotateCcw, Send, Sparkles, UserRound, AlertTriangle, ClipboardList, CheckCircle2, Edit3,
 } from 'lucide-react'
 import api, { getApiData, getApiErrorMessage } from '../api/client'
 import { ConfirmDialog, ErrorAlert } from '@/components/ui'
@@ -11,11 +11,11 @@ import { cn } from '@/lib/utils'
 import { saveDiagnosisResultSnapshot, clearAssessmentSession } from '@/lib/diagnosis-result-storage'
 import { InterviewFlow } from '@/components/assessment/InterviewFlow'
 import {
-  INTERVIEW_NODES, INSIGHT_BANNERS, getFactLabel, nodeFields, firstOpenNode, interviewProgress, interviewPosition, applicableNodes, buildFactsFromAnswers, buildFieldGroupsFromFacts,
+  INTERVIEW_NODES, INSIGHT_BANNERS, getFactLabel, nodeFields, firstOpenNode, interviewPosition, applicableNodes, buildFactsFromAnswers, buildFieldGroupsFromFacts,
 } from '@/components/assessment/interview-flow'
 import { getNodeTheme } from '@/components/assessment/assessment-themes'
 import {
-  DIAGNOSIS_DRAFT_VERSION, TOTAL_STEPS, REVIEW_STEP, DEFAULT_FORM, NON_BOOLEAN_FACT_KEYS, DEFAULT_QCM, SUBJECT_OPTIONS, yearsFromDob, getDraftKey, QSection, StepDot,
+  DIAGNOSIS_DRAFT_VERSION, TOTAL_STEPS, REVIEW_STEP, DEFAULT_FORM, NON_BOOLEAN_FACT_KEYS, DEFAULT_QCM, SUBJECT_OPTIONS, yearsFromDob, getDraftKey, QSection,
 } from '@/components/assessment/diagnosis/diagnosis-parts'
 
 /* ── Module-level facts cache ─────────────────────────
@@ -31,11 +31,6 @@ export function DiagnosisPage() {
   const { t, language } = useLanguage()
   const location = useLocation()
   const navigate = useNavigate()
-
-  const STEP_ITEMS_CONFIG = [
-    { id: 1, title: t('assessment.steps.interview.title', 'Evidence Interview'), description: t('assessment.steps.interview.description', 'Adaptive questions'), icon: HeartPulse },
-    { id: 2, title: t('assessment.steps.review.title', 'Lab & Review'), description: t('assessment.steps.review.description', 'Lab results (optional) & submit'), icon: FlaskConical },
-  ]
 
   const AGE_OPTIONS = [
     { id: 'under_18', label: t('assessment.options.age.under18', '< 18'), value: 16 },
@@ -210,10 +205,6 @@ export function DiagnosisPage() {
     () => firstOpenNode(INTERVIEW_NODES, interviewCtx, interviewDone, interviewSkipped),
     [interviewCtx, interviewDone, interviewSkipped],
   )
-  const interviewPct = useMemo(
-    () => interviewProgress(INTERVIEW_NODES, interviewCtx, interviewDone, interviewSkipped),
-    [interviewCtx, interviewDone, interviewSkipped],
-  )
   const applicableOrder = useMemo(() => applicableNodes(INTERVIEW_NODES, interviewCtx), [interviewCtx])
   const applicableCount = applicableOrder.length
   const currentNodeId = cursorOverride ?? autoCursor
@@ -256,7 +247,6 @@ export function DiagnosisPage() {
     return (!Number.isNaN(f) && f >= 250) || (!Number.isNaN(r) && r >= 200) || (!Number.isNaN(h) && h >= 10)
   }, [form.fasting_glucose, form.random_plasma_glucose, form.hba1c])
   const hasUrgentTrigger = Boolean(form.vomiting || form.abdominal_pain || highGlucose)
-  const flowPercent = result ? 100 : step === REVIEW_STEP ? 100 : interviewPct
 
   const restartRequested = Boolean(location.state?.requestRestart)
   const restartRequestId = location.state?.restartRequestId || null
@@ -579,7 +569,6 @@ export function DiagnosisPage() {
     setStep(next); setMaxReached(p => Math.max(p, next))
   }
   function goBack() { setError(''); setStep(p => Math.max(1, p - 1)) }
-  function jumpTo(s) { if (s <= maxReached) { setError(''); setStep(s) } }
 
   /* ── Double-click guard ──
      Advancing actions (answer / continue / skip) are ignored for a short
@@ -952,8 +941,14 @@ export function DiagnosisPage() {
   const isColoredInterview = step === 1 && Boolean(currentNode)
   const totalQNum = applicableCount || 8
   const currentQNum = currentNode ? interviewPosition(INTERVIEW_NODES, interviewCtx, interviewDone, interviewSkipped, currentNodeId) : totalQNum
-  const stepFill = result ? 100 : step === REVIEW_STEP ? 100 : interviewPct
-  const inset = 50 / TOTAL_STEPS
+  const reviewStage = step === REVIEW_STEP || !currentNode
+  const readingStage = ['has_labs', 'labs', 'extra'].includes(currentNode?.id)
+  const visibleStage = reviewStage ? 2 : readingStage ? 1 : 0
+  const stageLabels = [
+    t('assessment.stageQuestions', 'Health questions'),
+    t('assessment.stageReadings', 'Optional readings'),
+    t('assessment.stageReview', 'Review'),
+  ]
 
   const reviewCalculations = useMemo(() => {
     // 1. Age Points (ADA criteria)
@@ -1154,7 +1149,7 @@ export function DiagnosisPage() {
         className={cn(
           "min-w-0 flex-1 flex flex-col rounded-3xl shadow-2xl transition-colors duration-700 ease-in-out relative overflow-hidden",
           isColoredInterview
-            ? "assessment-fit text-white border-0 min-h-[calc(100dvh-7.5rem)] p-0 lg:h-[calc(100dvh-7.5rem)] lg:max-h-[calc(100dvh-7.5rem)] lg:min-h-[32rem]"
+            ? "assessment-fit experience-interview text-white border-0 min-h-[calc(100dvh-7.5rem)] p-0 lg:h-[calc(100dvh-7.5rem)] lg:max-h-[calc(100dvh-7.5rem)] lg:min-h-[32rem]"
             : "surface p-4 sm:p-6 md:p-8 border border-slate-200/80 bg-white dark:border-night-border dark:bg-night-surface text-slate-900 dark:text-slate-100 min-h-[calc(100dvh-7.5rem)]"
         )}
       >
@@ -1175,6 +1170,14 @@ export function DiagnosisPage() {
         ) : null}
 
         <div className={cn("w-full flex-1 flex flex-col relative z-10 min-h-0 h-full", isColoredInterview && "assessment-fit__body")}>
+
+          <ol className={cn('experience-assessment-stages', isColoredInterview && 'experience-assessment-stages--dark')} aria-label={t('assessment.healthAssessment', 'Health assessment')}>
+            {stageLabels.map((label, index) => (
+              <li key={label} aria-current={index === visibleStage ? 'step' : undefined}>
+                <span aria-hidden="true">{index + 1}</span>{label}
+              </li>
+            ))}
+          </ol>
 
           {/* ── Step 1: Progress Header ── */}
           {step === 1 ? (
@@ -1256,27 +1259,7 @@ export function DiagnosisPage() {
                 />
               </div>
             </div>
-          ) : (
-            /* Step 2 Stepper */
-            <div className="mb-6 px-1">
-              <div className="flex flex-col gap-2 text-xs font-semibold uppercase tracking-[0.14em] text-slate-500 sm:flex-row sm:items-center sm:justify-between">
-                <span className="flex items-center gap-1.5"><Sparkles className="h-3.5 w-3.5 text-cyan-500" /> {t('assessment.healthAssessment', 'Health Assessment')}</span>
-                <span>{flowPercent}% {t('assessment.complete', 'Complete')}</span>
-              </div>
-              <div className="mt-4 overflow-x-auto pb-1">
-                <ol className="relative mx-auto flex min-w-[520px] max-w-screen-md items-start gap-0">
-                  <div className="pointer-events-none absolute top-[22px]" style={{ left: `${inset}%`, right: `${inset}%` }}>
-                    <div className="h-1 rounded-full bg-slate-200 dark:bg-slate-700" />
-                    <div className="absolute left-0 top-0 h-1 rounded-full bg-gradient-to-r from-cyan-400 to-cyan-600 transition-all duration-500" style={{ width: '100%' }} />
-                  </div>
-                  {STEP_ITEMS_CONFIG.map((item) => {
-                    const status = result ? 'done' : item.id < step ? 'done' : item.id === step ? 'active' : 'inactive'
-                    return <StepDot key={item.id} item={item} status={status} locked={item.id > maxReached} onClick={() => jumpTo(item.id)} />
-                  })}
-                </ol>
-              </div>
-            </div>
-          )}
+          ) : null}
 
           <form onSubmit={submitAssessment} className="flex-1 flex flex-col min-h-0 h-full">
             <div key={`step-${step}-${result ? 'r' : 'n'}`} className="flex-1 flex flex-col min-h-0 h-full">

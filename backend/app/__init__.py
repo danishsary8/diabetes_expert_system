@@ -7,7 +7,7 @@ from pathlib import Path
 from time import monotonic
 
 import click
-from flask import Flask, g, request
+from flask import Flask, g, make_response, request
 from flask_cors import CORS
 from sqlalchemy import create_engine, inspect, text
 from sqlalchemy.engine import make_url
@@ -340,14 +340,17 @@ def create_app(config_object=Config):
             db.session.execute(text("SELECT id FROM users LIMIT 1")).first()
         except SQLAlchemyError as exc:
             app.logger.warning("Database readiness failed (%s)", type(exc).__name__)
-            return {"success": False, "data": {"status": "unavailable"}}, 503
-        return success_response(
-            data={
-                "status": "ok",
-                "demo_mode": bool(app.config.get("DEMO_MODE", False)),
-                **_database_health_info(app),
-            }
-        )
+            response = make_response({"success": False, "data": {"status": "unavailable"}}, 503)
+        else:
+            response = make_response(success_response(
+                data={
+                    "status": "ok",
+                    "demo_mode": bool(app.config.get("DEMO_MODE", False)),
+                    **_database_health_info(app),
+                }
+            ))
+        response.headers["Cache-Control"] = "no-store"
+        return response
 
     app.register_blueprint(auth_bp, url_prefix="/api/auth")
     app.register_blueprint(assessment_bp, url_prefix="/api/assessment")
