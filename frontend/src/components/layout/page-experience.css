@@ -192,3 +192,31 @@
 .experience-content .experience-screening--forest .patient-cta:focus-visible {
   outline-color: #fff1b8;
 }
+
+.experience-intro--clinical {
+  border-color: #cfe3e8;
+  background: linear-gradient(112deg, #fff 42%, #e6f5f8 100%);
+}
+
+.dark .experience-intro--clinical {
+  border-color: #2c474b;
+  background: linear-gradient(112deg, #192b28 42%, #1b3842 100%);
+}
+
+.experience-intro--access {
+  border-color: #ded9ee;
+  background: linear-gradient(112deg, #fff 42%, #f0ebfa 100%);
+}
+
+.dark .experience-intro--access {
+  border-color: #423d55;
+  background: linear-gradient(112deg, #24253a 42%, #34304b 100%);
+}
+
+.assessment-question :is(button[role="radio"], button[role="checkbox"], .experience-continue) {
+  min-height: 44px;
+}
+
+.experience-guide-hero input[type="search"]::-webkit-search-cancel-button {
+  display: none;
+}

@@ -55,7 +55,7 @@ export function NotFoundPage({ isAuthenticated = false }) {
   const homeTarget = isAuthenticated ? '/dashboard' : '/'
 
   return (
-    <div className="relative flex min-h-screen w-full flex-col justify-between overflow-x-hidden bg-slate-50/80 text-slate-900 transition-colors duration-200 dark:bg-[#060814] dark:text-slate-100">
+    <div className="relative flex min-h-screen w-full flex-col justify-between overflow-x-hidden bg-[#f2f7f3] text-slate-900 transition-colors duration-200 dark:bg-[#101d1b] dark:text-slate-100">
       {/* ── Ambient Background Glows ── */}
       <div className="pointer-events-none absolute -top-40 left-1/2 -z-10 h-96 w-[36rem] -translate-x-1/2 rounded-full bg-primary-500/10 blur-3xl dark:bg-primary-500/15" />
       <div className="pointer-events-none absolute -bottom-40 left-10 -z-10 h-80 w-80 rounded-full bg-cyan-500/10 blur-3xl dark:bg-cyan-500/15" />

@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef } from 'react'
+import { useEffect, useRef } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { Activity, GraduationCap, Pill, Stethoscope } from 'lucide-react'
 import { useAuth } from '@/contexts/AuthContext'
@@ -37,18 +37,12 @@ export function LandingPage() {
   const canvasRef = useRef(null)
   const fullText  = t('landing.title')
 
-  // ── Animation States
-  const [typedText, setTypedText] = useState('')
-  const [showSubtitle, setShowSubtitle] = useState(false)
-  const [visibleBadges, setVisibleBadges] = useState(0)
-  const [showCTA, setShowCTA] = useState(false)
-  const [showTeam, setShowTeam] = useState(false)
-
   /* ── Particle Canvas (Background Network) ── */
   useEffect(() => {
     const canvas = canvasRef.current
-    if (!canvas) return
+    if (!canvas || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
     const ctx = canvas.getContext('2d')
+    if (!ctx) return
     const PARTICLE_COUNT = 60
     const MAX_DIST = 140
     let W, H, particles, raf
@@ -95,46 +89,13 @@ export function LandingPage() {
     return () => { cancelAnimationFrame(raf); window.removeEventListener('resize', resize) }
   }, [])
 
-  /* ── Typewriter & Sequence Orchestration ── */
-  useEffect(() => {
-    let charIndex = 0
-    
-    // Smooth orchestration timeline
-    const startTimer = setTimeout(() => {
-      const typeInterval = setInterval(() => {
-        charIndex++
-        setTypedText(fullText.slice(0, charIndex))
-        if (charIndex >= fullText.length) {
-          clearInterval(typeInterval)
-          
-          setTimeout(() => setShowSubtitle(true), 300)
-          
-          setTimeout(() => {
-            let count = 0
-            const badgeReveal = setInterval(() => {
-              count++
-              setVisibleBadges(count)
-              if (count >= 3) {
-                clearInterval(badgeReveal)
-                setTimeout(() => setShowCTA(true), 400)
-                setTimeout(() => setShowTeam(true), 800)
-              }
-            }, 200) // Fast snappy badges
-          }, 700)
-        }
-      }, 70) // Smooth typing speed
-    }, 800)
-
-    return () => clearTimeout(startTimer)
-  }, [fullText])
-
   const handleStart = () => {
     const target = user ? '/dashboard' : '/login'
     navigate(target)
   }
 
   return (
-    <div style={{ position: 'fixed', inset: 0, backgroundColor: C.bg, overflowY: 'auto', overflowX: 'hidden', fontFamily: 'var(--font-latin-sans)' }}>
+    <div className="landing-page" style={{ position: 'relative', minHeight: '100dvh', backgroundColor: C.bg, overflow: 'clip', fontFamily: 'var(--font-latin-sans)' }}>
 
       {/* ── Abstract Blurred Ambient Backgrounds (Modern Touch) ── */}
       <div style={{ position: 'fixed', top: '-10%', left: '-5%', width: '40vw', height: '40vw', background: 'radial-gradient(circle, rgba(20,184,166,0.1) 0%, rgba(255,255,255,0) 70%)', filter: 'blur(60px)', zIndex: 0, pointerEvents: 'none', animation: 'floatSlow 20s ease-in-out infinite alternate' }} />
@@ -175,18 +136,11 @@ export function LandingPage() {
           fontFamily: 'var(--font-latin-display)', fontSize: 'clamp(2rem, 5.5vw, 4rem)', fontWeight: 800, letterSpacing: '-0.02em',
           marginBottom: '1rem', minHeight: '1.2em', position: 'relative'
         }}>
-          <span className="gradient-text">
-            {typedText}
-          </span>
-          <span style={{ 
-            display: 'inline-block', width: 4, height: '0.85em', backgroundColor: C.tealLight, 
-            marginLeft: 8, verticalAlign: 'middle', borderRadius: 4, boxShadow: '0 0 10px rgba(20,184,166,0.5)',
-            animation: 'lpBlink 0.9s infinite step-end', opacity: typedText.length === fullText.length ? 0 : 1
-          }} />
+          <span className="gradient-text">{fullText}</span>
         </h1>
 
         {/* Subtitle */}
-        <p className="landing-subtitle" style={{ maxWidth: 620, fontSize: '1.15rem', color: C.textMid, lineHeight: '1.6', fontWeight: 300, opacity: showSubtitle ? 1 : 0, transform: `translateY(${showSubtitle ? 0 : 15}px)`, transition: 'all 0.8s cubic-bezier(0.16, 1, 0.3, 1)', marginBottom: '3rem' }}>
+        <p className="landing-subtitle" style={{ maxWidth: 620, fontSize: '1.15rem', color: C.textMid, lineHeight: '1.6', fontWeight: 300, marginBottom: '3rem' }}>
           {t('landing.subtitle')}
         </p>
 
@@ -205,7 +159,6 @@ export function LandingPage() {
                 background: C.glassBg, border: `1px solid ${C.glassBorder}`, 
                 boxShadow: C.glassShadow, backdropFilter: 'blur(12px)',
                 color: C.teal, fontWeight: 600, fontSize: '0.95rem',
-                opacity: visibleBadges > i ? 1 : 0, transform: `translateY(${visibleBadges > i ? 0 : 20}px) scale(${visibleBadges > i ? 1 : 0.95})`, 
                 transition: 'all 0.6s cubic-bezier(0.34, 1.56, 0.64, 1)',
               }}>
                 <Icon className="h-4 w-4" style={{ color: C.teal }} />
@@ -216,8 +169,8 @@ export function LandingPage() {
         </div>
 
         {/* ── 4. Premium CTA Button ── */}
-        <div style={{ opacity: showCTA ? 1 : 0, transform: `translateY(${showCTA ? 0 : 20}px)`, transition: 'all 0.8s cubic-bezier(0.16, 1, 0.3, 1)' }}>
-          <button onClick={handleStart} className="premium-btn">
+        <div>
+          <button type="button" onClick={handleStart} className="premium-btn">
             {t('landing.cta')}
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" className="btn-arrow">
               <line x1="5" y1="12" x2="19" y2="12"></line>
@@ -227,7 +180,7 @@ export function LandingPage() {
         </div>
 
         {/* ── 5. Elevated Team Cards ── */}
-        <div className="lp-team" style={{ marginTop: '5rem', opacity: showTeam ? 1 : 0, transform: `translateY(${showTeam ? 0 : 20}px)`, transition: 'all 1s ease' }}>
+        <div className="lp-team" style={{ marginTop: '5rem' }}>
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '1rem', marginBottom: '2rem' }}>
             <div style={{ height: 1, width: 40, background: `linear-gradient(to right, transparent, ${C.tealBorder})` }} />
             <p style={{ fontSize: '0.7rem', letterSpacing: '3px', color: C.textSoft, textTransform: 'uppercase', margin: 0, fontWeight: 600 }}>{t('landing.developedBy')}</p>
@@ -267,7 +220,7 @@ export function LandingPage() {
         </div>
       </main>
 
-      <footer className="lp-footer" style={{ position: 'fixed', bottom: '1.5rem', width: '100%', textAlign: 'center', fontSize: '0.75rem', color: C.textFaint, fontWeight: 500, zIndex: 3 }}>
+      <footer className="lp-footer" style={{ position: 'relative', padding: '0 1rem 1.5rem', textAlign: 'center', fontSize: '0.75rem', color: C.textFaint, fontWeight: 500, zIndex: 3 }}>
         <p>{t('landing.footerVersion')}  <span style={{ margin: '0 0.5rem', color: C.tealBorder }}>|</span>  {t('landing.footerUniversity')}  <span style={{ margin: '0 0.5rem', color: C.tealBorder }}>—</span>  {t('landing.footerCity')}</p>
       </footer>
 
@@ -278,11 +231,18 @@ export function LandingPage() {
         @keyframes spinSlow { 100% { transform: rotate(360deg); } }
         @keyframes floatSlow { 0% { transform: translate(0, 0); } 100% { transform: translate(30px, 30px); } }
         @keyframes gradientFlow { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
-        @keyframes lpBlink { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }
+        .landing-page :is(button, a):focus-visible {
+          outline: 3px solid #0e6555;
+          outline-offset: 4px;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+          .landing-page * { animation: none !important; transition: none !important; }
+        }
 
         /* Premium Text Gradient */
         .gradient-text {
-          background: linear-gradient(135deg, #0f172a 0%, #175bb7 50%, #0284c7 100%);
+          background: linear-gradient(135deg, #123c32 0%, #08736c 50%, #137c9a 100%);
           background-size: 200% auto;
           color: transparent;
           -webkit-background-clip: text;
@@ -304,7 +264,7 @@ export function LandingPage() {
           gap: 0.8rem;
           padding: 1.1rem 2.8rem;
           border-radius: 50px;
-          background: linear-gradient(135deg, #1f76e8, #2f8cff);
+          background: linear-gradient(135deg, #0b5748, #087571);
           color: #fff;
           border: none;
           font-family: var(--font-latin-display);

@@ -106,7 +106,7 @@ export function TreatmentPlanningPage() {
       {/* ================================================================== */}
       {/* 1. HEADER: Title, Subtitle, Search & Create Button                 */}
       {/* ================================================================== */}
-      <div className="experience-intro flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+      <div className="experience-intro experience-intro--clinical flex flex-col md:flex-row md:items-center md:justify-between gap-4">
         <div>
           <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900 dark:text-slate-50">
             Treatment Planning
@@ -122,6 +122,7 @@ export function TreatmentPlanningPage() {
             <Search className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-slate-400" />
             <input
               type="text"
+              aria-label="Search treatment plans"
               placeholder="Search patient, ID, protocol..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}

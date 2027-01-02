@@ -1216,7 +1216,7 @@ export function DiagnosisPage() {
 
                   {!isDraftPristine && !result && (
                     <span className={cn(
-                      "hidden sm:inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1 rounded-full",
+                      "inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1 rounded-full",
                       isColoredInterview
                         ? "text-white/90 bg-white/15 backdrop-blur-xs"
                         : "text-emerald-700 dark:text-emerald-300 bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800"
@@ -1252,7 +1252,7 @@ export function DiagnosisPage() {
               </div>
 
               {/* Progress bar */}
-              <div className={cn("h-2.5 w-full rounded-full relative z-0", isColoredInterview ? "bg-white/15 ring-1 ring-inset ring-white/10" : "bg-slate-200 dark:bg-slate-800")}>
+              <div role="progressbar" aria-label={t('assessment.healthAssessment', 'Health assessment')} aria-valuemin={0} aria-valuemax={totalQNum} aria-valuenow={currentNode ? currentQNum : totalQNum} className={cn("h-2.5 w-full rounded-full relative z-0", isColoredInterview ? "bg-white/15 ring-1 ring-inset ring-white/10" : "bg-slate-200 dark:bg-slate-800")}>
                 <div
                   className={cn("h-2.5 rounded-full transition-all duration-500 ease-out", isColoredInterview ? "bg-gradient-to-r from-emerald-300 via-cyan-200 to-white shadow-[0_0_16px_rgba(167,243,208,0.65)]" : "bg-gradient-to-r from-primary-500 to-cyan-500")}
                   style={{ width: !currentNode ? '100%' : `${Math.max(4, Math.round((currentQNum / totalQNum) * 100))}%` }}
@@ -1458,6 +1458,14 @@ export function DiagnosisPage() {
               {/* ═══════════════ STEP 2 (REVIEW) — Lab & Submit ════════════ */}
               {step === REVIEW_STEP ? (
                 <div className="assessment-step-list space-y-6">
+                  <header className="experience-intro">
+                    <h1 className="text-2xl font-bold tracking-tight sm:text-3xl">
+                      {t('assessment.reviewSummary', 'Review Summary')}
+                    </h1>
+                    <p className="mt-1 text-sm text-slate-600 dark:text-slate-300">
+                      {t('assessment.reviewBeforeSubmit', 'Check your answers before submitting your health check.')}
+                    </p>
+                  </header>
                   {/* ── Patient Profile & Assessment Context Banner ── */}
                   <div className="rounded-2xl border border-slate-200/90 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 sm:p-5 shadow-xs">
                     <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">

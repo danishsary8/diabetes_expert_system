@@ -117,9 +117,9 @@ export function PrivacyPage() {
   const c = isKhmer ? CONTENT.km : CONTENT.en
 
   return (
-    <div className="min-h-screen bg-white text-slate-800">
+    <div className="min-h-screen bg-[#f2f7f3] text-slate-800 dark:bg-[#101d1b] dark:text-slate-200">
       <header className="mx-auto flex max-w-3xl items-center justify-between px-4 py-5 sm:px-6">
-        <Link to="/" className="inline-flex items-center gap-2 text-sm font-semibold text-primary-700 hover:text-primary-900">
+        <Link to="/" className="inline-flex items-center gap-2 text-sm font-semibold text-primary-700 hover:text-primary-900 dark:text-emerald-300 dark:hover:text-emerald-100">
           <ArrowLeft className="h-4 w-4" />
           {c.back}
         </Link>
@@ -127,14 +127,16 @@ export function PrivacyPage() {
       </header>
 
       <main className="mx-auto max-w-3xl px-4 pb-16 sm:px-6">
-        <h1 className="text-3xl font-bold text-slate-900 sm:text-4xl">{c.title}</h1>
-        <p className="mt-2 text-sm text-slate-500">{c.updated}</p>
+        <div className="rounded-3xl bg-gradient-to-br from-[#0a332d] to-[#0e6054] px-5 py-8 text-white sm:px-8">
+          <h1 className="text-3xl font-bold tracking-tight sm:text-4xl">{c.title}</h1>
+          <p className="mt-2 text-sm text-emerald-100">{c.updated}</p>
+        </div>
 
-        <div className="mt-8 space-y-8">
+        <div className="mt-5 space-y-6 rounded-3xl border border-emerald-100 bg-white p-5 sm:p-8 dark:border-emerald-950 dark:bg-[#192b28]">
           {c.sections.map((section) => (
             <section key={section.heading}>
-              <h2 className="text-xl font-semibold text-slate-900">{section.heading}</h2>
-              <ul className="mt-3 space-y-2 leading-relaxed text-slate-700">
+              <h2 className="text-xl font-semibold text-slate-900 dark:text-slate-50">{section.heading}</h2>
+              <ul className="mt-3 space-y-2 leading-relaxed text-slate-700 dark:text-slate-300">
                 {section.body.map((line) => (
                   <li key={line}>{line}</li>
                 ))}
