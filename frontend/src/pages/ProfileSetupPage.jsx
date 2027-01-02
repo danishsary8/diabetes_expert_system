@@ -123,7 +123,7 @@ function SideStepper({ step, titles, t }) {
               {done ? <Check className="h-5 w-5" strokeWidth={3} aria-hidden /> : <Icon className="h-5 w-5" aria-hidden />}
             </span>
             <span className="min-w-0">
-              <span className={cn('block truncate text-[15px] font-semibold', current || done ? 'text-white' : 'text-white/75')}>{title}</span>
+              <span className={cn('block break-words text-[15px] font-semibold', current || done ? 'text-white' : 'text-white/75')}>{title}</span>
               <span className="block text-xs font-medium text-white/70">
                 {done
                   ? t(`${NS}.statusDone`, 'Completed')
@@ -157,7 +157,7 @@ function MobileStepper({ step, titles }) {
                   )}
                 />
               </div>
-              <p className={cn('mt-2 truncate text-xs font-semibold', s === step ? 'text-slate-900 dark:text-slate-100' : 'text-slate-400 dark:text-slate-500')}>
+              <p className={cn('mt-2 break-words text-xs font-semibold', s === step ? 'text-slate-900 dark:text-slate-100' : 'text-slate-600 dark:text-slate-400')}>
                 {title}
               </p>
             </div>
@@ -355,7 +355,7 @@ export function ProfileSetupPage() {
   )
 
   return (
-    <div className="relative min-h-screen overflow-clip bg-[#eff8f8] dark:bg-slate-950">
+    <div className="relative min-h-screen overflow-clip bg-[#f2f7f3] dark:bg-[#101d1b]">
       {/* Top bar */}
       <header className="relative z-20 mx-auto flex w-full max-w-6xl items-center justify-between gap-4 px-4 pt-4 sm:px-6 lg:px-8">
         <div className="flex items-center gap-2.5">
@@ -371,7 +371,7 @@ export function ProfileSetupPage() {
 
       <main className="relative z-10 mx-auto grid w-full max-w-6xl items-start gap-6 px-4 pb-20 pt-5 sm:px-6 lg:grid-cols-[minmax(0,360px)_minmax(0,1fr)] lg:gap-7 lg:px-8 lg:pt-6">
         {/* ---------- Colourful side panel (desktop) ---------- */}
-        <aside className="relative hidden overflow-hidden rounded-[28px] bg-gradient-to-b from-[#086b66] to-[#095f61] p-6 text-white lg:flex lg:flex-col">
+        <aside className="relative hidden overflow-hidden rounded-[28px] bg-gradient-to-b from-[#0a332d] via-[#0e5b4c] to-[#126d69] p-6 text-white lg:flex lg:flex-col">
           <div className="relative">
             <p className="text-xs font-semibold uppercase tracking-[0.16em] text-white/70">
               {t(`${NS}.stepProgress`, 'Step {{current}} of {{total}}', { current: step, total: TOTAL_STEPS })}

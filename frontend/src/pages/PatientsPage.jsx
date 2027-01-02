@@ -222,7 +222,7 @@ export function PatientsPage() {
   return (
     <div className="space-y-6">
       {/* Page Header */}
-      <div className="experience-intro flex flex-col gap-4 xl:flex-row xl:items-start xl:justify-between">
+      <div className="experience-intro experience-intro--clinical flex flex-col gap-4 xl:flex-row xl:items-start xl:justify-between">
         <div className="min-w-0">
           <h1 className="text-2xl font-bold tracking-tight text-slate-950 dark:text-slate-50">
             {t('patientsPage.hero.title', 'Patient Management')}

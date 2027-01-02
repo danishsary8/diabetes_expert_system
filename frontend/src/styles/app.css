@@ -261,84 +261,84 @@
       overflow-y: auto;
       overscroll-behavior: contain;
     }
-    .assessment-fit main {
+    .assessment-fit .assessment-question {
       min-height: 0 !important;
     }
     /* Full-width questions: checklists in three columns, the three lab
        tests side by side (extra tests span the row underneath). */
-    .assessment-fit main[data-wide] .multi-grid {
+    .assessment-fit .assessment-question[data-wide] .multi-grid {
       grid-template-columns: repeat(3, minmax(0, 1fr));
     }
-    .assessment-fit main[data-wide] .labs-grid {
+    .assessment-fit .assessment-question[data-wide] .labs-grid {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 1rem;
     }
-    .assessment-fit main[data-wide] .labs-grid > * { margin-top: 0 !important; }
-    .assessment-fit main[data-wide] .labs-grid > :nth-child(n + 4) { grid-column: 1 / -1; }
+    .assessment-fit .assessment-question[data-wide] .labs-grid > * { margin-top: 0 !important; }
+    .assessment-fit .assessment-question[data-wide] .labs-grid > :nth-child(n + 4) { grid-column: 1 / -1; }
     /* "Additional lab tests": title and inputs share one row. */
-    .assessment-fit main[data-wide] .labs-grid > :nth-child(4) { display: flex; flex-wrap: wrap; align-items: center; column-gap: 1.25rem; }
-    .assessment-fit main[data-wide] .labs-grid > :nth-child(4) > .grid { flex: 1 1 26rem; margin-top: 0; }
-    .assessment-fit main[data-wide] .labs-grid > :nth-child(4) > ul { flex-basis: 100%; }
+    .assessment-fit .assessment-question[data-wide] .labs-grid > :nth-child(4) { display: flex; flex-wrap: wrap; align-items: center; column-gap: 1.25rem; }
+    .assessment-fit .assessment-question[data-wide] .labs-grid > :nth-child(4) > .grid { flex: 1 1 26rem; margin-top: 0; }
+    .assessment-fit .assessment-question[data-wide] .labs-grid > :nth-child(4) > ul { flex-basis: 100%; }
     /* In a third of the row, the range buttons sit two by two. */
-    .assessment-fit main[data-wide] .labs-grid .segment-group { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .assessment-fit main[data-wide] .labs-grid .segment-btn { min-width: 0; padding-top: 0.5rem; padding-bottom: 0.5rem; }
+    .assessment-fit .assessment-question[data-wide] .labs-grid .segment-group { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .assessment-fit .assessment-question[data-wide] .labs-grid .segment-btn { min-width: 0; padding-top: 0.5rem; padding-bottom: 0.5rem; }
   }
 
   @media (min-width: 1024px) and (max-height: 900px) {
-    .assessment-fit main {
+    .assessment-fit .assessment-question {
       padding-top: 0.75rem;
       padding-bottom: 1rem;
     }
     .assessment-fit__body > .pt-8 { padding-top: 1.25rem; }
     .assessment-fit__body > .pt-8 .mb-4 { margin-bottom: 0.75rem; }
-    .assessment-fit main h1 {
+    .assessment-fit .assessment-question h1 {
       font-size: clamp(1.65rem, 4.4vh, 2.25rem);
       line-height: 1.15;
     }
-    .assessment-fit main h1 + p {
+    .assessment-fit .assessment-question h1 + p {
       margin-top: 0.5rem;
       font-size: 1rem;
       line-height: 1.5;
     }
-    .assessment-fit main .mt-8 { margin-top: 1.25rem; }
-    .assessment-fit main .mt-10 { margin-top: 1.5rem; }
-    .assessment-fit main .mb-8 { margin-bottom: 1rem; }
-    .assessment-fit main .mb-5 { margin-bottom: 0.75rem; }
-    .assessment-fit main .mt-6 { margin-top: 1rem; }
-    .assessment-fit main .space-y-4 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.6rem; }
-    .assessment-fit main .space-y-3 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.5rem; }
+    .assessment-fit .assessment-question .mt-8 { margin-top: 1.25rem; }
+    .assessment-fit .assessment-question .mt-10 { margin-top: 1.5rem; }
+    .assessment-fit .assessment-question .mb-8 { margin-bottom: 1rem; }
+    .assessment-fit .assessment-question .mb-5 { margin-bottom: 0.75rem; }
+    .assessment-fit .assessment-question .mt-6 { margin-top: 1rem; }
+    .assessment-fit .assessment-question .space-y-4 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.6rem; }
+    .assessment-fit .assessment-question .space-y-3 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.5rem; }
 
     /* Answer cards: same look, less height. */
-    .assessment-fit main [role='radio'] {
+    .assessment-fit .assessment-question [role='radio'] {
       padding-top: 0.5rem;
       padding-bottom: 0.5rem;
     }
-    .assessment-fit main [role='radio'] > div:first-child {
+    .assessment-fit .assessment-question [role='radio'] > div:first-child {
       height: 2rem;
       width: 2rem;
     }
-    .assessment-fit main [role='radio'] span.text-lg {
+    .assessment-fit .assessment-question [role='radio'] span.text-lg {
       font-size: 1.075rem;
     }
-    .assessment-fit main [role='checkbox'] { padding: 0.35rem; }
-    .assessment-fit main [role='checkbox'] > div:first-child {
+    .assessment-fit .assessment-question [role='checkbox'] { padding: 0.35rem; }
+    .assessment-fit .assessment-question [role='checkbox'] > div:first-child {
       height: 3rem;
       width: 3rem;
     }
 
     /* Lab form: tighter cards so all three tests and Continue fit. */
-    .assessment-fit main .labs-grid { gap: 0.75rem; }
-    .assessment-fit main[data-wide] .mt-10 { margin-top: 1rem; }
-    .assessment-fit main .labs-grid .q-section { padding: 0.75rem 1rem; }
-    .assessment-fit main .labs-grid .q-section-sub { margin-top: 0.15rem; }
-    .assessment-fit main .labs-grid .mt-3 { margin-top: 0.5rem; }
-    .assessment-fit main .labs-grid .segment-btn { min-height: 0; padding-top: 0.35rem; padding-bottom: 0.35rem; }
-    .assessment-fit main .labs-grid .input-base { min-height: 0; height: 2.4rem; }
-    .assessment-fit main .labs-grid .label-text { margin-bottom: 0.25rem; }
+    .assessment-fit .assessment-question .labs-grid { gap: 0.75rem; }
+    .assessment-fit .assessment-question[data-wide] .mt-10 { margin-top: 1rem; }
+    .assessment-fit .assessment-question .labs-grid .q-section { padding: 0.75rem 1rem; }
+    .assessment-fit .assessment-question .labs-grid .q-section-sub { margin-top: 0.15rem; }
+    .assessment-fit .assessment-question .labs-grid .mt-3 { margin-top: 0.5rem; }
+    .assessment-fit .assessment-question .labs-grid .segment-btn { min-height: 0; padding-top: 0.35rem; padding-bottom: 0.35rem; }
+    .assessment-fit .assessment-question .labs-grid .input-base { min-height: 0; height: 2.4rem; }
+    .assessment-fit .assessment-question .labs-grid .label-text { margin-bottom: 0.25rem; }
 
     /* Previous / Continue: slightly shorter pills. */
-    .assessment-fit main button.py-3 {
+    .assessment-fit .assessment-question button.py-3 {
       padding-top: 0.6rem;
       padding-bottom: 0.6rem;
     }
@@ -348,28 +348,26 @@
      so the big number badge gives its width back to the question, and the
      buttons tighten so Previous / Skip / Continue stay on one row. */
   @media (min-width: 1024px) and (max-width: 1439px) {
-    .assessment-fit main .patient-glass { display: none !important; }
-    .assessment-fit main .gap-5:has(> button) { gap: 0.75rem; }
-    .assessment-fit main button.px-8 { padding-left: 1.5rem; padding-right: 1.5rem; }
-    .assessment-fit main button.px-10 { padding-left: 1.75rem; padding-right: 1.75rem; }
-    .assessment-fit main button.px-6.py-3 { padding-left: 0.75rem; padding-right: 0.75rem; }
+    .assessment-fit .assessment-question .patient-glass { display: none !important; }
+    .assessment-fit .assessment-question .gap-5:has(> button) { gap: 0.75rem; }
+    .assessment-fit .assessment-question button.px-8 { padding-left: 1.5rem; padding-right: 1.5rem; }
+    .assessment-fit .assessment-question button.px-10 { padding-left: 1.75rem; padding-right: 1.75rem; }
+    .assessment-fit .assessment-question button.px-6.py-3 { padding-left: 0.75rem; padding-right: 0.75rem; }
   }
 
   @media (min-width: 1024px) and (max-height: 780px) {
     /* Lab form on short screens: the unit is already in each field label,
        and each range button reads "Normal  < 100" on one line. */
-    .assessment-fit main .labs-grid .q-section-sub { display: none; }
-    .assessment-fit main .labs-grid .mt-3 { margin-top: 0.35rem; }
-    .assessment-fit main[data-wide] .mt-10 { margin-top: 0.75rem; }
-    .assessment-fit main .labs-grid .segment-btn { display: flex; align-items: baseline; justify-content: center; gap: 0.35rem; flex-wrap: wrap; }
-    .assessment-fit main .labs-grid .segment-btn > div + div { margin-top: 0; }
+    .assessment-fit .assessment-question .labs-grid .mt-3 { margin-top: 0.35rem; }
+    .assessment-fit .assessment-question[data-wide] .mt-10 { margin-top: 0.75rem; }
+    .assessment-fit .assessment-question .labs-grid .segment-btn { display: flex; align-items: baseline; justify-content: center; gap: 0.35rem; flex-wrap: wrap; }
+    .assessment-fit .assessment-question .labs-grid .segment-btn > div + div { margin-top: 0; }
   }
 
   @media (min-width: 1024px) and (max-height: 720px) {
-    .assessment-fit main h1 + p { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
-    .assessment-fit main [role='radio'] { padding-top: 0.35rem; padding-bottom: 0.35rem; }
-    .assessment-fit main .mt-10 { margin-top: 1rem; }
-    .assessment-fit main .mt-8 { margin-top: 0.9rem; }
+    .assessment-fit .assessment-question [role='radio'] { padding-top: 0.35rem; padding-bottom: 0.35rem; }
+    .assessment-fit .assessment-question .mt-10 { margin-top: 1rem; }
+    .assessment-fit .assessment-question .mt-8 { margin-top: 0.9rem; }
   }
 
   @keyframes pageOpenMotion {

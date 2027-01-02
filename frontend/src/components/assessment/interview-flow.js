@@ -738,7 +738,7 @@ export const INTERVIEW_NODES = [
     titleKey: 'assessment.interview.hasLabsTitle',
     titleFallback: 'Do you have recent lab results?',
     helperKey: 'assessment.interview.hasLabsHelper',
-    helperFallback: 'Lab values sharpen accuracy a lot — but the interview works without them.',
+    helperFallback: 'Enter readings you already have. You can continue without them.',
   },
   {
     id: 'labs',

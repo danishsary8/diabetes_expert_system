@@ -35,10 +35,11 @@ export function QuestionCard({
       {/* Left Content */}
       {/* Without an illustration the question takes the full width, so long
           checklists and lab forms fit on one screen. */}
-      <main
+      <section
+        aria-labelledby="health-check-question"
         data-wide={displayMedia ? undefined : ''}
         className={cn(
-          'w-full flex flex-col justify-between px-6 sm:px-12 lg:px-16 py-6 relative z-20 text-white min-h-[460px] lg:min-h-[520px]',
+          'assessment-question w-full flex flex-col justify-between px-6 sm:px-12 lg:px-16 py-6 relative z-20 text-white min-h-[460px] lg:min-h-[520px]',
           displayMedia ? 'lg:w-[58%]' : 'lg:max-w-6xl'
         )}
       >
@@ -49,7 +50,7 @@ export function QuestionCard({
           </div>
 
           <div className="flex-1 min-w-0">
-            <h1 className="text-3xl sm:text-4xl font-bold leading-tight text-white">
+            <h1 id="health-check-question" className="text-3xl sm:text-4xl font-bold leading-tight text-white">
               {title}
             </h1>
 
@@ -80,7 +81,7 @@ export function QuestionCard({
             ) : null}
           </div>
         </div>
-      </main>
+      </section>
 
       {/* Question illustration (sized and faded by .assessment-illustration) */}
       {displayMedia ? (
@@ -305,7 +306,7 @@ export function SegmentButtons({ options, value, onChange }) {
   return (
     <div className="segment-group">
       {options.map((opt) => (
-        <button key={opt.id} type="button" className={cn('segment-btn', value === opt.id && 'active')} onClick={() => onChange(opt)}>
+        <button key={opt.id} type="button" aria-pressed={value === opt.id} className={cn('segment-btn', value === opt.id && 'active')} onClick={() => onChange(opt)}>
           <div className="text-sm font-semibold">{opt.label}</div>
           {opt.sub ? <div className="mt-0.5 text-[11px] opacity-70">{opt.sub}</div> : null}
         </button>
@@ -334,6 +335,7 @@ export function LabsSection({ form, qcm, t, labOptions, renderBadge, extraLabs, 
             <input
               className={cn("input-base", isFgInvalid && "border-rose-400 bg-rose-50/50 dark:bg-rose-950/30 ring-1 ring-rose-400")}
               type="number"
+              aria-invalid={isFgInvalid}
               min={40}
               max={600}
               placeholder="e.g. 115"
@@ -359,6 +361,7 @@ export function LabsSection({ form, qcm, t, labOptions, renderBadge, extraLabs, 
             <input
               className={cn("input-base", isHbInvalid && "border-rose-400 bg-rose-50/50 dark:bg-rose-950/30 ring-1 ring-rose-400")}
               type="number"
+              aria-invalid={isHbInvalid}
               step="0.1"
               min={3}
               max={20}
@@ -384,6 +387,7 @@ export function LabsSection({ form, qcm, t, labOptions, renderBadge, extraLabs, 
             <input
               className={cn("input-base", isOgInvalid && "border-rose-400 bg-rose-50/50 dark:bg-rose-950/30 ring-1 ring-rose-400")}
               type="number"
+              aria-invalid={isOgInvalid}
               min={40}
               max={800}
               placeholder="e.g. 165"
@@ -402,8 +406,8 @@ export function LabsSection({ form, qcm, t, labOptions, renderBadge, extraLabs, 
       <div className="q-section">
         <div className="q-section-title"><Plus className="h-5 w-5 text-slate-500" /> {t('assessment.additionalLabTests', 'Additional lab tests (optional)')}</div>
         <div className="mt-3 grid gap-3 md:grid-cols-[1.2fr_1fr_auto]">
-          <input className="input-base" placeholder={t('assessment.testName', 'Test name')} value={form.extra_lab_name} onChange={(e) => onField('extra_lab_name', e.target.value)} />
-          <input className="input-base" placeholder={t('assessment.value', 'Value')} type="number" step="0.01" value={form.extra_lab_value} onChange={(e) => onField('extra_lab_value', e.target.value)} />
+          <input className="input-base" aria-label={t('assessment.testName', 'Test name')} placeholder={t('assessment.testName', 'Test name')} value={form.extra_lab_name} onChange={(e) => onField('extra_lab_name', e.target.value)} />
+          <input className="input-base" aria-label={t('assessment.value', 'Value')} placeholder={t('assessment.value', 'Value')} type="number" step="0.01" value={form.extra_lab_value} onChange={(e) => onField('extra_lab_value', e.target.value)} />
           <button type="button" className="btn-secondary gap-1.5" onClick={onAddExtraLab}><Plus className="h-4 w-4" /> {t('assessment.add', 'Add')}</button>
         </div>
         {extraLabs.length ? (

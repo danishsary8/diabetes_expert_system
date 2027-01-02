@@ -371,12 +371,14 @@ export function ProfilePage() {
 
   return (
     <div className="mx-auto w-full max-w-3xl px-4 py-8 sm:px-6">
-      <h1 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-slate-50">
-        {t(`${NS}.title`, 'Your profile')}
-      </h1>
-      <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
-        {t(`${NS}.subtitle`, 'Manage your account, profile photo, and clinical or health credentials.')}
-      </p>
+      <header className="experience-intro">
+        <h1 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-slate-50">
+          {t(`${NS}.title`, 'Your profile')}
+        </h1>
+        <p className="mt-1 text-sm text-slate-600 dark:text-slate-300">
+          {t(`${NS}.subtitle`, 'Manage your account, profile photo, and clinical or health credentials.')}
+        </p>
+      </header>
 
       {/* ── 1. Hero / Avatar & Identity Card ── */}
       <div className="surface mt-6 overflow-hidden p-0">

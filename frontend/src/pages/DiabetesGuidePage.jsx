@@ -131,7 +131,7 @@ export function DiabetesGuidePage() {
   return (
     <div className="space-y-8 pb-16">
       {/* ── Top Hero Banner ── */}
-      <section className="experience-guide-hero relative overflow-hidden rounded-3xl bg-slate-950 p-6 sm:p-10 text-white shadow-xl border border-slate-800/80">
+      <section className="experience-guide-hero relative overflow-hidden rounded-3xl bg-[#0a332d] p-6 sm:p-10 text-white shadow-xl border border-slate-800/80">
         {/* Background 3D Clinical Graphic & Gradient Overlays */}
         <div className="absolute inset-0 pointer-events-none select-none overflow-hidden">
           <img
@@ -141,7 +141,7 @@ export function DiabetesGuidePage() {
             className="h-full w-full object-cover object-right opacity-70 dark:opacity-80 transition-opacity"
           />
           {/* Horizontal fade: solid dark on the left for maximum text readability, revealing glowing DNA/molecules on right */}
-          <div className="absolute inset-0 bg-gradient-to-r from-slate-950 via-slate-950/75 via-50% to-transparent" />
+          <div className="absolute inset-0 bg-gradient-to-r from-[#0a332d] via-[#0a332d]/90 via-50% to-transparent" />
           {/* Vertical subtle vignette */}
           <div className="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-slate-950/20" />
         </div>
@@ -186,13 +186,14 @@ export function DiabetesGuidePage() {
         {/* ── Search Bar in Hero ── */}
         <div className="relative z-10 mt-8 max-w-2xl">
           <div className="relative flex items-center">
-            <Search className="absolute left-4 h-4 w-4 text-slate-400" />
+            <Search aria-hidden="true" className="pointer-events-none absolute left-4 h-4 w-4 text-slate-400" />
             <input
-              type="text"
+              type="search"
+              aria-label={t('diabetesGuide.searchPlaceholder', 'Search symptoms')}
               value={searchQuery}
               onChange={(e) => {
                 setSearchQuery(e.target.value)
-                if (activeTab !== 'symptoms') setActiveTab('symptoms')
+                if (e.target.value.trim() && activeTab !== 'symptoms') setActiveTab('symptoms')
               }}
               placeholder={t(
                 'diabetesGuide.searchPlaceholder',
@@ -203,6 +204,7 @@ export function DiabetesGuidePage() {
             {searchQuery ? (
               <button
                 type="button"
+                aria-label={t('diabetesGuide.clearSearch', 'Clear search')}
                 onClick={() => setSearchQuery('')}
                 className="absolute right-3.5 rounded-full p-1 text-slate-400 hover:bg-white/20 hover:text-white"
               >
@@ -218,6 +220,7 @@ export function DiabetesGuidePage() {
         <div className="grid w-full grid-cols-2 gap-1.5 rounded-2xl bg-slate-100 p-1.5 sm:flex sm:w-auto sm:items-center sm:gap-2 dark:bg-slate-900">
           <button
             type="button"
+            aria-pressed={activeTab === 'types'}
             onClick={() => setActiveTab('types')}
             className={cn(
               'flex items-center justify-center gap-2 whitespace-nowrap rounded-xl px-3 py-2.5 text-[13px] font-bold transition-all sm:px-4 sm:text-sm',
@@ -232,6 +235,7 @@ export function DiabetesGuidePage() {
 
           <button
             type="button"
+            aria-pressed={activeTab === 'symptoms'}
             onClick={() => setActiveTab('symptoms')}
             className={cn(
               'flex items-center justify-center gap-2 whitespace-nowrap rounded-xl px-3 py-2.5 text-[13px] font-bold transition-all sm:px-4 sm:text-sm',

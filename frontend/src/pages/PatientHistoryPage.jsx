@@ -352,7 +352,7 @@ export function PatientHistoryPage() {
       {/* ── Top Row: Patient Profile + Visit History (Heatmap) ─── */}
       <div className="grid gap-4 sm:gap-5 lg:grid-cols-2 items-stretch">
         {/* Patient Profile Card */}
-        <section className="surface overflow-hidden p-3.5 sm:p-4 flex items-center">
+        <section className="experience-intro experience-intro--clinical flex items-center overflow-hidden">
           <div className="flex items-center gap-3.5 sm:gap-4 w-full">
             <UserAvatar
               name={patient?.full_name}
@@ -362,7 +362,7 @@ export function PatientHistoryPage() {
               className="h-20 w-20 sm:h-22 sm:w-22 rounded-2xl text-xl sm:text-2xl shadow-sm ring-1 ring-slate-200/80 dark:ring-slate-800 shrink-0"
             />
             <div className="min-w-0 flex-1">
-              <h1 className="break-words text-base sm:text-lg font-bold tracking-tight text-slate-900 dark:text-slate-50">
+              <h1 className="break-words text-xl sm:text-2xl font-bold tracking-tight text-slate-900 dark:text-slate-50">
                 {patient?.full_name || '—'}
               </h1>
               <div className="mt-1 space-y-0.5 text-xs sm:text-[13px] leading-snug">

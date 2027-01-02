@@ -611,6 +611,19 @@ export function RulesPage() {
 
   return (
     <Tabs defaultValue="dashboard" className="w-full min-w-0 space-y-5">
+      <header className="experience-intro experience-intro--clinical flex items-center gap-4">
+        <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-cyan-100 text-cyan-900 dark:bg-cyan-950 dark:text-cyan-200">
+          <BookOpen aria-hidden="true" className="h-5 w-5" />
+        </span>
+        <div className="min-w-0">
+          <h1 className="text-2xl font-bold tracking-tight text-slate-950 dark:text-white">
+            {t('nav.knowledgeBase', 'Knowledge Base')}
+          </h1>
+          <p className="mt-1 text-sm text-slate-600 dark:text-slate-300">
+            {t('rules.dashboard.filterSelectReview', 'Filter and select a rule to review versions and edit conditions.')}
+          </p>
+        </div>
+      </header>
       <div className="flex min-w-0 items-center justify-between overflow-x-auto pb-1">
         <TabsList className="shrink-0">
           <TabsTrigger value="dashboard">{t('rules.tabs.overview', 'Overview')}</TabsTrigger>
