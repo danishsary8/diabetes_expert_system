@@ -260,32 +260,23 @@ export function CarePlanPage() {
                 ? t('patientHome.overview.noPlanHelp', 'When your care team shares a plan, it will appear here.')
                 : t('carePlanHero.planDescription', 'Review instructions shared by your care team.')}
           </p>
-          <div className="mt-8 flex flex-wrap items-center justify-between gap-4">
-            <div className="flex flex-wrap items-center gap-3">
-              <button
-                type="button"
-                onClick={() => setActiveTab('Treatment Plan')}
-                className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-amber-300 px-5 py-3 sm:w-auto text-sm font-bold text-navy-deep shadow-[0_8px_24px_-10px_rgba(247,165,62,0.9)] transition-transform hover:-translate-y-0.5 hover:bg-amber-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-200"
-              >
-                <Stethoscope className="h-4.5 w-4.5" />
+          <div className="mt-6">
+            {patientPlan ? (
+              <button type="button" onClick={() => setActiveTab('Treatment Plan')} className="experience-plan-action">
+                <Stethoscope size={16} aria-hidden="true" />
                 {t('carePlanHero.treatmentPlan', 'See my doctor’s plan')}
               </button>
-              <Link
-                to={latestResult?.id ? `/diagnosis/result?diagnosis_result_id=${latestResult.id}` : '/my-results'}
-                className="inline-flex w-full items-center justify-center gap-2 rounded-full px-4 py-3 text-sm font-semibold text-white ring-1 sm:w-auto ring-inset ring-white/25 transition-colors hover:bg-white/10"
-              >
-                <FileText className="h-4 w-4" />
+            ) : latestResult?.id ? (
+              <Link to={`/diagnosis/result?diagnosis_result_id=${latestResult.id}`} className="experience-plan-action">
+                <FileText size={16} aria-hidden="true" />
                 {t('carePlanHero.report', 'Open my report')}
               </Link>
-              <Link
-                to="/diagnosis"
-                className="inline-flex w-full items-center justify-center gap-2 rounded-full px-4 py-3 text-sm font-semibold text-white/85 sm:w-auto transition-colors hover:bg-white/10 hover:text-white"
-              >
-                <PlusCircle className="h-4 w-4" />
+            ) : (
+              <Link to="/diagnosis" className="experience-plan-action">
+                <PlusCircle size={16} aria-hidden="true" />
                 {t('carePlanHero.newCheck', 'New health check')}
               </Link>
-            </div>
-
+            )}
           </div>
         </div>
       </section>
@@ -327,31 +318,17 @@ export function CarePlanPage() {
           {/* LEFT COLUMN (8 cols / ~67%): Main Protocol & Regimen Actions     */}
           {/* ================================================================ */}
           <div className="xl:col-span-8 space-y-6 min-w-0">
-            <section className="patient-card p-5">
-              <h2 className="text-lg font-semibold text-slate-900 dark:text-slate-100">
-                {t('patientHome.overview.nextStep', 'Know your next step')}
-              </h2>
-              <div className="mt-3 flex flex-wrap gap-2">
-                {latestResult?.id && (
-                  <Link className="btn-secondary gap-2" to={`/diagnosis/result?diagnosis_result_id=${latestResult.id}`}>
-                    <FileText size={16} aria-hidden="true" />
-                    {t('carePlanHero.report', 'Open my report')}
-                  </Link>
-                )}
-                {patientPlan && (
-                  <button type="button" className="btn-secondary gap-2" onClick={() => setActiveTab('Treatment Plan')}>
-                    <Stethoscope size={16} aria-hidden="true" />
-                    {t('carePlanHero.treatmentPlan', 'See my doctor’s plan')}
-                  </button>
-                )}
-                {!latestResult && !patientPlan && (
-                  <Link className="btn-secondary gap-2" to="/diagnosis">
-                    <PlusCircle size={16} aria-hidden="true" />
-                    {t('carePlanHero.newCheck', 'New health check')}
-                  </Link>
-                )}
-              </div>
-            </section>
+            {patientPlan && latestResult?.id && (
+              <section className="patient-card p-5">
+                <h2 className="text-lg font-semibold text-slate-900 dark:text-slate-100">
+                  {t('patientHome.overview.nextStep', 'Know your next step')}
+                </h2>
+                <Link className="btn-secondary mt-3 min-h-11 gap-2" to={`/diagnosis/result?diagnosis_result_id=${latestResult.id}`}>
+                  <FileText size={16} aria-hidden="true" />
+                  {t('carePlanHero.report', 'Open my report')}
+                </Link>
+              </section>
+            )}
 
             {/* 2. Prescribed Medications Table */}
             <CarePlanMedications plan={patientPlan} t={t} />

@@ -1,3 +1,4 @@
+import screeningIllustration from '@/assets/jade-screening.webp'
 import { useEffect, useMemo, useState } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
 import {
@@ -672,26 +673,29 @@ export function DiagnosisResultPage() {
         onConfirm={handleRestartConfirm}
       />
 
-      <section className={`experience-screening relative overflow-hidden rounded-3xl border shadow-[0_24px_60px_-32px_rgba(15,23,42,0.45)] ${resultTone.panel}`}>
+      <section className={`experience-screening relative overflow-hidden rounded-3xl border ${hasUrgentWarning ? resultTone.panel : "experience-screening--forest"}`}>
         <div aria-hidden="true" className={`h-1.5 w-full bg-gradient-to-r ${resultTone.stripe}`} />
         <div aria-hidden="true" className="pointer-events-none absolute -left-16 -top-20 h-56 w-56 rounded-full bg-white/60 blur-3xl dark:bg-white/5" />
-        <div className="relative grid lg:grid-cols-[minmax(0,1.55fr)_minmax(260px,0.75fr)]">
-          <article className="px-5 py-6 sm:px-7 sm:py-8 lg:px-9">
+        {!hasUrgentWarning && (
+          <img src={screeningIllustration} className="experience-screening-art" alt="" width="960" height="640" />
+        )}
+        <div className="relative">
+          <article className="experience-screening-copy relative px-5 py-6 sm:px-7 sm:py-8 lg:px-9">
             <div className="flex items-center gap-3">
               <span className={`flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl ${resultTone.icon}`}>
                 <ShieldCheck className="h-6 w-6" />
               </span>
-              <div>
-                <p className="text-[11px] font-extrabold uppercase tracking-[0.14em] text-slate-500 dark:text-slate-400">
+              <div className="min-w-0">
+                <p className="experience-screening-label text-[11px] font-extrabold uppercase tracking-[0.14em] text-slate-500 dark:text-slate-400">
                   {t('diagnosisResult.screeningResult', 'Your screening result')}
                 </p>
-                <h2 className="mt-1 break-words text-2xl font-extrabold leading-tight tracking-tight text-slate-950 dark:text-white sm:text-[2.15rem]">
+                <h2 className="experience-screening-headline mt-1 break-words text-2xl font-extrabold leading-tight tracking-tight text-slate-950 dark:text-white sm:text-[2.15rem]">
                   {primaryHeadline}
                 </h2>
               </div>
             </div>
 
-            <p className="mt-4 max-w-2xl text-sm leading-relaxed text-slate-700 dark:text-slate-300 sm:text-base">
+            <p className="experience-screening-summary mt-4 max-w-2xl text-sm leading-relaxed text-slate-700 dark:text-slate-300 sm:text-base">
               {t('diagnosisResult.simpleMeaning', 'Your answers match a pattern that may need medical follow-up. This screening does not confirm a diagnosis.')}
             </p>
 
@@ -723,38 +727,10 @@ export function DiagnosisResultPage() {
               <ArrowRight className="h-4 w-4" />
             </a>
           </article>
-
-          <aside className="border-t border-slate-200/70 bg-white/65 px-5 py-6 dark:border-slate-800 dark:bg-slate-950/35 sm:px-7 sm:py-8 lg:border-l lg:border-t-0">
-            <p className="text-[11px] font-extrabold uppercase tracking-[0.14em] text-slate-500 dark:text-slate-400">
-              {t('diagnosisResult.overallScore', 'Result confidence')}
-            </p>
-            <div className="mt-3 flex items-end justify-between gap-4">
-              <div>
-                <p className="text-xl font-extrabold text-slate-950 dark:text-white">{tExact(confidenceMeta.title)}</p>
-                <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
-                  {t('diagnosisResult.confidenceHelp', 'How much supporting information was available')}
-                </p>
-                {confidenceStatus ? (
-                  <p className="mt-2 inline-flex rounded-full bg-slate-100 px-2.5 py-1 text-[11px] font-bold text-slate-700 dark:bg-slate-800 dark:text-slate-200">
-                    {confidenceStatus}
-                  </p>
-                ) : null}
-              </div>
-              <span className={`shrink-0 rounded-full px-3 py-1 text-sm font-extrabold ${resultTone.badge}`}>{certaintyPercent}%</span>
-            </div>
-            <div className="mt-5 h-2 overflow-hidden rounded-full bg-slate-200 dark:bg-slate-800">
-              <div className="h-full rounded-full bg-gradient-to-r from-primary-500 via-teal-400 to-cyan-400 transition-[width] duration-700" style={{ width: `${certaintyPercent}%` }} />
-            </div>
-            <p className="mt-4 text-xs leading-relaxed text-slate-600 dark:text-slate-300 sm:text-sm">
-              {confidenceReason || ((evidenceCompleteness?.missing_recommended_labs || missingLabs).length
-                ? t('diagnosisResult.confidenceMissingLabs', 'More information or recommended blood tests can make this result clearer.')
-                : t('diagnosisResult.confidenceGeneral', 'A healthcare professional can review this result and confirm what it means for you.'))}
-            </p>
-          </aside>
         </div>
       </section>
 
-      <div id="next-steps" className="scroll-mt-24">
+      <div id="next-steps" tabIndex={-1} className="scroll-mt-24">
       <SurfaceSection title={t('diagnosisResult.actionableRecommendations', 'What you should do next')} icon={ClipboardList} tone="emerald">
         {recommendations.length ? (
           <ol className="divide-y divide-slate-100 dark:divide-slate-800">
@@ -790,6 +766,36 @@ export function DiagnosisResultPage() {
         )}
       </SurfaceSection>
       </div>
+
+      <details className="experience-confidence rounded-2xl border border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900">
+        <summary className="cursor-pointer px-5 py-3 font-bold text-slate-900 dark:text-slate-100">
+          {t('diagnosisResult.overallScore', 'Result confidence')}
+        </summary>
+        <div className="border-t border-slate-200 px-5 pb-5 dark:border-slate-800">
+            <div className="mt-3 flex items-end justify-between gap-4">
+              <div>
+                <p className="text-xl font-extrabold text-slate-950 dark:text-white">{tExact(confidenceMeta.title)}</p>
+                <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
+                  {t('diagnosisResult.confidenceHelp', 'How much supporting information was available')}
+                </p>
+                {confidenceStatus ? (
+                  <p className="mt-2 inline-flex rounded-full bg-slate-100 px-2.5 py-1 text-[11px] font-bold text-slate-700 dark:bg-slate-800 dark:text-slate-200">
+                    {confidenceStatus}
+                  </p>
+                ) : null}
+              </div>
+              <span className={`shrink-0 rounded-full px-3 py-1 text-sm font-extrabold ${resultTone.badge}`}>{certaintyPercent}%</span>
+            </div>
+            <div className="mt-5 h-2 overflow-hidden rounded-full bg-slate-200 dark:bg-slate-800">
+              <div className="h-full rounded-full bg-gradient-to-r from-primary-500 via-teal-400 to-cyan-400 transition-[width] duration-700" style={{ width: `${certaintyPercent}%` }} />
+            </div>
+            <p className="mt-4 text-xs leading-relaxed text-slate-600 dark:text-slate-300 sm:text-sm">
+              {confidenceReason || ((evidenceCompleteness?.missing_recommended_labs || missingLabs).length
+                ? t('diagnosisResult.confidenceMissingLabs', 'More information or recommended blood tests can make this result clearer.')
+                : t('diagnosisResult.confidenceGeneral', 'A healthcare professional can review this result and confirm what it means for you.'))}
+            </p>
+        </div>
+      </details>
 
       <div className="space-y-6">
       {showPrevention && preventionContent ? (
