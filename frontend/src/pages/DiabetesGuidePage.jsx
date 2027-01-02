@@ -57,7 +57,7 @@ const ICON_MAP = {
 }
 
 export function DiabetesGuidePage() {
-  const { t, isKhmer } = useLanguage()
+  const { t, tExact, isKhmer } = useLanguage()
   const navigate = useNavigate()
 
   const [activeTab, setActiveTab] = useState('types') // 'types' | 'symptoms'
@@ -217,8 +217,8 @@ export function DiabetesGuidePage() {
                     <div className="mt-2 divide-y divide-slate-100 rounded-xl border border-slate-100 dark:divide-slate-800 dark:border-slate-800 text-xs">
                       {type.biomarkers.map((bio, idx) => (
                         <div key={idx} className="flex items-center justify-between gap-4 p-2.5">
-                          <span className="min-w-0 font-medium text-slate-600 dark:text-slate-400">{bio.label}</span>
-                          <span className="min-w-0 text-right font-bold text-slate-900 dark:text-slate-200">{bio.value}</span>
+                          <span className="min-w-0 font-medium text-slate-600 dark:text-slate-400">{tExact(bio.label)}</span>
+                          <span className="min-w-0 text-right font-bold text-slate-900 dark:text-slate-200">{tExact(bio.value)}</span>
                         </div>
                       ))}
                     </div>
@@ -526,7 +526,7 @@ export function DiabetesGuidePage() {
                         className="inline-flex items-center gap-1.5 rounded-lg bg-slate-100 px-3 py-1 text-xs font-bold text-slate-800 dark:bg-slate-800 dark:text-slate-200"
                       >
                         <CheckCircle2 className="h-3.5 w-3.5 text-primary-500" />
-                        <span>{typeLabel}</span>
+                        <span>{tExact(typeLabel)}</span>
                       </span>
                     ))}
                   </div>

@@ -457,11 +457,11 @@ export function TreatmentPlanCreatePage() {
             className="inline-flex items-center gap-2 text-xs font-semibold text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-slate-200 transition mb-2"
           >
             <ArrowLeft className="h-3.5 w-3.5" />
-            <span>Back to All Treatment Plans</span>
+            <span>{t('treatmentWorkspace.back_to_all_treatment_plans', "Back to All Treatment Plans")}</span>
           </button>
           <div className="flex flex-wrap items-center gap-2.5">
             <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900 dark:text-slate-50">
-              Create Custom Treatment Plan
+              {t('treatmentWorkspace.create_custom_treatment_plan', "Create Custom Treatment Plan")}
             </h1>
             <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 px-2.5 py-0.5 text-xs font-bold text-emerald-700 border border-emerald-200/60 dark:bg-emerald-950/60 dark:text-emerald-300">
               <Stethoscope className="h-3.5 w-3.5" />
@@ -595,8 +595,8 @@ export function TreatmentPlanCreatePage() {
                     type="search"
                     value={patientQuery}
                     onChange={(e) => setPatientQuery(e.target.value)}
-                    placeholder="Search by name or phone…"
-                    aria-label="Search patients"
+                    placeholder={t('treatmentWorkspace.search_by_name_or_phone', "Search by name or phone…")}
+                    aria-label={t('treatmentWorkspace.search_patients', "Search patients")}
                     className="mb-2 w-full rounded-xl border border-slate-200/80 bg-slate-50/70 p-2.5 text-xs font-medium text-slate-800 focus:bg-white focus:outline-none focus:ring-1 focus:ring-primary-500 dark:border-slate-700 dark:bg-slate-800/60 dark:text-slate-100"
                   />
                   <select
@@ -640,7 +640,7 @@ export function TreatmentPlanCreatePage() {
                     type="text"
                     value={formData.protocolName}
                     onChange={(e) => setFormData({ ...formData, protocolName: e.target.value })}
-                    placeholder="e.g. Intensive Glycemic Stabilization Protocol"
+                    placeholder={t('treatmentWorkspace.e_g_intensive_glycemic_stabilization_protocol', "e.g. Intensive Glycemic Stabilization Protocol")}
                     className="w-full rounded-xl border border-slate-200/80 bg-slate-50/70 p-2.5 text-xs font-medium text-slate-800 focus:bg-white focus:outline-none focus:ring-1 focus:ring-primary-500 dark:border-slate-700 dark:bg-slate-800/60 dark:text-slate-100"
                     required
                   />
@@ -654,7 +654,7 @@ export function TreatmentPlanCreatePage() {
                     type="text"
                     value={formData.diagnosis}
                     onChange={(e) => setFormData({ ...formData, diagnosis: e.target.value })}
-                    placeholder="e.g. Type 2 Diabetes Mellitus"
+                    placeholder={t('treatmentWorkspace.e_g_type_2_diabetes_mellitus', "e.g. Type 2 Diabetes Mellitus")}
                     className="w-full rounded-xl border border-slate-200/80 bg-slate-50/70 p-2.5 text-xs font-medium text-slate-800 focus:bg-white focus:outline-none focus:ring-1 focus:ring-primary-500 dark:border-slate-700 dark:bg-slate-800/60 dark:text-slate-100"
                   />
                 </div>
@@ -673,7 +673,7 @@ export function TreatmentPlanCreatePage() {
 
                 <div>
                   <label className="text-xs font-bold text-slate-700 dark:text-slate-300 block mb-1">
-                    Protocol Duration
+                    {t('treatmentWorkspace.protocol_duration', "Protocol Duration")}
                   </label>
                   <select
                     value={formData.durationWeeks}
@@ -786,7 +786,7 @@ export function TreatmentPlanCreatePage() {
                             type="button"
                             onClick={() => handleRemoveProcedure(proc.id)}
                             className="text-slate-400 hover:text-rose-600 p-1 transition"
-                            aria-label="Delete procedure"
+                            aria-label={t('treatmentWorkspace.delete_procedure', "Delete procedure")}
                           >
                             <Trash2 className="h-3.5 w-3.5" />
                           </button>
@@ -820,7 +820,7 @@ export function TreatmentPlanCreatePage() {
                       type="text"
                       value={newProcTitle}
                       onChange={(e) => setNewProcTitle(e.target.value)}
-                      placeholder="Procedure title (e.g. Diabetic Foot Microvascular Check)"
+                      placeholder={t('treatmentWorkspace.procedure_title_e_g_diabetic_foot_microvascular_check', "Procedure title (e.g. Diabetic Foot Microvascular Check)")}
                       className="w-full rounded-xl border border-slate-200 bg-white p-2.5 text-xs text-slate-800 focus:outline-none focus:ring-1 focus:ring-primary-500 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100"
                     />
                   </div>
@@ -843,7 +843,7 @@ export function TreatmentPlanCreatePage() {
                       type="text"
                       value={newProcDesc}
                       onChange={(e) => setNewProcDesc(e.target.value)}
-                      placeholder="Clinical instructions & protocol steps"
+                      placeholder={t('treatmentWorkspace.clinical_instructions_protocol_steps', "Clinical instructions & protocol steps")}
                       className="w-full rounded-xl border border-slate-200 bg-white p-2.5 text-xs text-slate-800 focus:outline-none focus:ring-1 focus:ring-primary-500 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100"
                     />
                   </div>
@@ -920,7 +920,7 @@ export function TreatmentPlanCreatePage() {
                       type="button"
                       onClick={() => handleRemoveMedication(idx)}
                       className="text-slate-400 hover:text-rose-600 p-1"
-                      aria-label="Remove medication"
+                      aria-label={t('treatmentWorkspace.remove_medication', "Remove medication")}
                     >
                       <Trash2 className="h-3.5 w-3.5" />
                     </button>
@@ -938,14 +938,14 @@ export function TreatmentPlanCreatePage() {
                     type="text"
                     value={newMedName}
                     onChange={(e) => setNewMedName(e.target.value)}
-                    placeholder="Medication name"
+                    placeholder={t('treatmentWorkspace.medication_name', "Medication name")}
                     className="rounded-lg border border-slate-200 bg-white p-2 text-xs text-slate-800 focus:outline-none dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100"
                   />
                   <input
                     type="text"
                     value={newMedDosage}
                     onChange={(e) => setNewMedDosage(e.target.value)}
-                    placeholder="Dosage (e.g. 500mg)"
+                    placeholder={t('treatmentWorkspace.dosage_e_g_500mg', "Dosage (e.g. 500mg)")}
                     className="rounded-lg border border-slate-200 bg-white p-2 text-xs text-slate-800 focus:outline-none dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100"
                   />
                 </div>
@@ -954,7 +954,7 @@ export function TreatmentPlanCreatePage() {
                     type="text"
                     value={newMedFreq}
                     onChange={(e) => setNewMedFreq(e.target.value)}
-                    placeholder="Frequency (e.g. Twice daily with meals)"
+                    placeholder={t('treatmentWorkspace.frequency_e_g_twice_daily_with_meals', "Frequency (e.g. Twice daily with meals)")}
                     className="flex-1 rounded-lg border border-slate-200 bg-white p-2 text-xs text-slate-800 focus:outline-none dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100"
                   />
                   <button
@@ -1020,14 +1020,14 @@ export function TreatmentPlanCreatePage() {
                   type="text"
                   value={newMilestoneTitle}
                   onChange={(e) => setNewMilestoneTitle(e.target.value)}
-                  placeholder="Milestone title"
+                  placeholder={t('treatmentWorkspace.milestone_title', "Milestone title")}
                   className="flex-1 rounded-lg border border-slate-200 bg-white p-2 text-xs text-slate-800 focus:outline-none dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100"
                 />
                 <input
                   type="text"
                   value={newMilestoneDate}
                   onChange={(e) => setNewMilestoneDate(e.target.value)}
-                  placeholder="Week / Date"
+                  placeholder={t('treatmentWorkspace.week_date', "Week / Date")}
                   className="w-24 rounded-lg border border-slate-200 bg-white p-2 text-xs text-slate-800 focus:outline-none dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100 font-mono"
                 />
                 <button

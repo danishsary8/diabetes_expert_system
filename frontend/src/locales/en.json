@@ -44,7 +44,16 @@
     "disableUser": "Disable User",
     "enableUser": "Enable User",
     "loading": "Loading...",
-    "yearsShort": "yrs"
+    "yearsShort": "yrs",
+    "close": "Close",
+    "nameRequired": "Full Name is required.",
+    "none": "None reported",
+    "notTested": "Not tested",
+    "of": "of",
+    "saveFailed": "Could not save profile changes.",
+    "tryAdjustingFilters": "Try adjusting your search terms or category filter.",
+    "userMenu": "User menu",
+    "yearsUnit": "yrs"
   },
   "auth": {
     "finishRegistration": "Finish setting up your account",
@@ -135,7 +144,8 @@
     "doctor": "Doctor",
     "nurse": "Nurse",
     "admin": "Admin",
-    "super_admin": "Super Admin"
+    "super_admin": "Super Admin",
+    "reviewer": "Reviewer"
   },
   "nav": {
     "patientHome": "Home",
@@ -1598,7 +1608,11 @@
       "sleepBorderline": "6–7 hours (Slightly short)",
       "sleepShort": "< 6 hours / Diagnosed sleep apnea",
       "habitsTitle": "Smoking & Alcohol Habits",
-      "habitsHelper": "Tobacco use and excessive alcohol intake increase metabolic load and cardiovascular risk."
+      "habitsHelper": "Tobacco use and excessive alcohol intake increase metabolic load and cardiovascular risk.",
+      "questionProgress": "Question {{current}} of {{total}}",
+      "completedProgress": "All {{total}} questions answered",
+      "ethnicity": "Ethnicity",
+      "orSelectRange": "Or select age range"
     },
     "options": {
       "age": {
@@ -1622,7 +1636,8 @@
       "ogtt": {
         "normal": "Normal",
         "prediabetes": "Pre-diabetes",
-        "diabetes": "Diabetes"
+        "diabetes": "Diabetes",
+        "severe": "Severe"
       }
     },
     "fields": {
@@ -1714,7 +1729,8 @@
       "loading": "Loading patients...",
       "selectPlaceholder": "Select patient",
       "noPatients": "No patients available",
-      "noSelection": "Not selected"
+      "noSelection": "Not selected",
+      "pleaseSelect": "Please select a patient."
     },
     "profile": {
       "ageTitle": "How old are you?",
@@ -1767,7 +1783,16 @@
       "ogttTitle": "2-Hour OGTT (optional)",
       "ogttHelper": "mg/dL — measured 2 hours after 75g glucose load",
       "rpgTitle": "Random Blood Glucose (optional)",
-      "rpgHelper": "mg/dL — any time, no fasting needed"
+      "rpgHelper": "mg/dL — any time, no fasting needed",
+      "fastingDiabetic": "Diabetic (≥ 126)",
+      "fastingNormal": "Normal (< 100)",
+      "fastingPrediabetic": "Impaired (100–125)",
+      "hba1cDiabetic": "Diabetic (≥ 6.5%)",
+      "hba1cNormal": "Normal (< 5.7%)",
+      "hba1cPrediabetic": "Prediabetes (5.7–6.4%)",
+      "ogttDiabetic": "Diabetic (≥ 200)",
+      "ogttNormal": "Normal (< 140)",
+      "ogttPrediabetic": "Impaired (140–199)"
     },
     "riskFactors": {
       "title": "Risk factors checklist",
@@ -1860,7 +1885,8 @@
       "fastingRange": "Fasting glucose must be between 40 and 600.",
       "hba1cRange": "HbA1c must be between 3 and 20.",
       "randomRange": "Random glucose must be between 30 and 1000.",
-      "submitFailed": "Assessment failed"
+      "submitFailed": "Assessment failed",
+      "submit": "Assessment failed. Please try again."
     },
     "risks": {
       "title": "Risk factors",
@@ -1970,7 +1996,8 @@
     "noExplanationDesc": "Explanation trace will appear after your first assessment.",
     "topConclusion": "Top Conclusion",
     "loadError": "Failed to load your diagnosis history",
-    "patientLabel": "Patient"
+    "patientLabel": "Patient",
+    "heroExplanation": "Based on all available clinical data, the inference engine calculated a {{level}} probability for this assessment."
   },
   "diagnosisResult": {
     "clinicalEvidenceSubtitle": "Biomarkers, symptoms, and risk factors that influenced this assessment",
@@ -2618,7 +2645,8 @@
           "meaning": "Some ethnic groups (South Asian, Southeast Asian and others) face higher risk at lower weights — screen earlier."
         }
       }
-    }
+    },
+    "downloadPdfFailed": "Failed to download PDF report"
   },
   "sidebar": {
     "dashboard": "Dashboard",
@@ -2712,7 +2740,8 @@
       "overview": "Overview",
       "editor": "Rule Editor",
       "visual": "Visual Graph",
-      "sandbox": "Sandbox"
+      "sandbox": "Sandbox",
+      "facts": "Facts"
     },
     "dashboard": {
       "visualLogicGraph": "Visual Logic Graph",
@@ -2881,7 +2910,8 @@
       "reviewed": "Reviewed",
       "pending": "Pending",
       "noCases": "No recent cases found in the selected timeframe."
-    }
+    },
+    "noTriggeredRules": "No rules triggered yet in this timeframe."
   },
   "dashboard": {
     "hero": {
@@ -3152,7 +3182,8 @@
       "assess": "Assess",
       "notAssessed": "Not Assessed",
       "noDiagnosisYet": "No diagnosis recorded yet",
-      "callPatient": "Call {{phone}}"
+      "callPatient": "Call {{phone}}",
+      "patients": "patients"
     },
     "conditions": {
       "diabetes": "Likely Diabetes",
@@ -3178,6 +3209,21 @@
       "saving": "Saving...",
       "updatePatient": "Update Patient",
       "createPatient": "Create Patient"
+    },
+    "hero": {
+      "description": "Profiles, symptoms, labs, and diagnosis timelines.",
+      "title": "Patient Management"
+    },
+    "list": {
+      "filters": "Filters",
+      "noPhone": "No phone on file",
+      "title": "Patients"
+    },
+    "stats": {
+      "assessed": "Fully Assessed",
+      "diagnosed": "With Diagnosis",
+      "recent": "Recent (30 days)",
+      "total": "Total Patients"
     }
   },
   "historyPage": {
@@ -3222,6 +3268,52 @@
       "by": "By",
       "when": "When",
       "noHistory": "No diagnosis history yet."
+    },
+    "errors": {
+      "addLab": "Failed to add lab result",
+      "addSymptom": "Failed to add symptom",
+      "loadHistory": "Failed to load patient history",
+      "updateProfile": "Failed to update profile"
+    },
+    "header": {
+      "visitHistory": "Visit History"
+    },
+    "labs": {
+      "desc": "Track glucose and HbA1c measurements over time."
+    },
+    "medical": {
+      "familyHistory": "Family History",
+      "height": "Height",
+      "hypertension": "Hypertension",
+      "lastUpdated": "Last Updated",
+      "title": "Medical Record",
+      "weight": "Weight"
+    },
+    "overview": {
+      "none": "No assessments recorded yet.",
+      "seeAll": "See all",
+      "viewResult": "View Result"
+    },
+    "sidebar": {
+      "quickStats": "Quick Stats"
+    },
+    "symptoms": {
+      "desc": "Record observed symptoms to enrich future assessments."
+    },
+    "tabs": {
+      "diagnoses": "Diagnoses",
+      "labs": "Lab Results",
+      "nav": "Patient sections",
+      "overview": "Overview",
+      "profile": "Profile",
+      "symptoms": "Symptoms"
+    },
+    "visitHistory": {
+      "checkup": "Medical Checkup",
+      "emergency": "Emergency",
+      "new": "New",
+      "returning": "Returning",
+      "thanLastMonth": "Than last month"
     }
   },
   "reviewPage": {
@@ -3238,7 +3330,8 @@
       "urgent": "URGENT",
       "standard": "Standard",
       "score": "Score",
-      "unknownPatient": "Unknown Patient"
+      "unknownPatient": "Unknown Patient",
+      "loadingFailed": "Failed to load diagnosis review list"
     },
     "details": {
       "noPatientSelected": "No Patient Selected",
@@ -3268,7 +3361,8 @@
       "urgentReasonRequired": "Urgent reason is required when urgent flag is enabled.",
       "submit": "Sign & Submit Review",
       "saving": "Saving Review...",
-      "submitNotice": "Submitting this form will mark the assessment as Reviewed."
+      "submitNotice": "Submitting this form will mark the assessment as Reviewed.",
+      "saveFailed": "Failed to save diagnosis review"
     },
     "viewModes": {
       "byPatient": "By Patient",
@@ -3316,7 +3410,11 @@
       "routine": "Routine findings — maintain healthy diet and annual checkup.",
       "followUp": "Schedule 3-month fasting glucose & HbA1c lab repeat.",
       "urgent": "Immediate endocrinology referral and glycemic monitoring required.",
-      "lifestyle": "Initiate medical nutrition therapy and 150 min/week exercise."
+      "lifestyle": "Initiate medical nutrition therapy and 150 min/week exercise.",
+      "followUpLabel": "3-month lab repeat",
+      "lifestyleLabel": "Lifestyle plan",
+      "routineLabel": "Routine follow-up",
+      "urgentLabel": "Urgent referral"
     },
     "actions": {
       "viewReport": "Official PDF Report",
@@ -3391,6 +3489,11 @@
       "description": "An unexpected error occurred. Please try refreshing the page.",
       "tryAgain": "Try Again",
       "goHome": "Go Home"
+    },
+    "request": {
+      "timeout": "The request took too long. Please try again.",
+      "offline": "Could not connect. Check your internet connection and try again.",
+      "failed": "Could not complete the request. Please try again."
     }
   },
   "knowledgeIntegrity": {
@@ -3690,5 +3793,138 @@
     "care": "Care plan",
     "results": "Results",
     "guide": "Guide"
+  },
+  "reviewWorkspace": {
+    "clinical_workspace": "Clinical workspace",
+    "by_patient": "By patient",
+    "all_records": "All records",
+    "search_patients_or_diagnoses": "Search patients or diagnoses",
+    "sort": "Sort",
+    "assessment_review": "Assessment review",
+    "no_patient_selected": "No Patient Selected",
+    "records": "Records",
+    "assessment_history": "Assessment history",
+    "ai_diagnostic_output": "AI diagnostic output",
+    "confidence_score": "Confidence score",
+    "clinical_evidence": "Clinical evidence",
+    "patient_note": "Patient note",
+    "recommendations": "Recommendations",
+    "doctor_review": "Doctor review",
+    "clinical_note": "Clinical note",
+    "flag_as_urgent": "Flag as urgent",
+    "urgency_reason": "Urgency reason",
+    "why_is_this_urgent_required": "Why is this urgent? (Required)",
+    "open_treatment_planner": "Open treatment planner",
+    "all": "All",
+    "pending": "Pending",
+    "pending_review": "Pending review",
+    "urgent": "Urgent",
+    "reviewed": "Reviewed",
+    "patient": "Patient",
+    "doctor": "Doctor",
+    "unknown_patient": "Unknown patient",
+    "no_records_match_your_search": "No records match your search.",
+    "your_review_queue_is_clear": "Your review queue is clear.",
+    "no_specific_recommendations_were_provided": "No specific recommendations were provided.",
+    "fasting_glucose": "Fasting glucose",
+    "age_sex": "Age / sex",
+    "saving": "Saving…",
+    "sign_submit_review": "Sign & submit review",
+    "select_patient_help": "Select a patient from the queue to review the clinical output.",
+    "notes_placeholder": "Add assessment notes or follow-up instructions…",
+    "saving_help": "Saving marks this assessment reviewed.",
+    "critical_warning": "Critical warning: prompt clinical attention required."
+  },
+  "adminWorkspace": {
+    "system_administration": "System administration",
+    "user_directory": "User directory",
+    "add_user": "Add User",
+    "manage_roles": "Manage Roles",
+    "view_audit_log": "View Audit Log",
+    "live_data": "Live data",
+    "view_all_users": "View all users",
+    "search_users": "Search users",
+    "filter_by_role": "Filter by role",
+    "filter_by_status": "Filter by status",
+    "all_roles": "All Roles",
+    "admin": "Admin",
+    "doctor": "Doctor",
+    "patient": "Patient",
+    "all_status": "All Status",
+    "active": "Active",
+    "inactive": "Inactive",
+    "no_users_match_your_filters": "No users match your filters.",
+    "manage": "Manage",
+    "access_needs_attention": "Access needs attention",
+    "no_recent_admin_activity": "No recent admin activity.",
+    "view_all_roles": "View all roles",
+    "users": "users",
+    "total_users": "Total users",
+    "doctors": "Doctors",
+    "patients": "Patients",
+    "admins": "Admins",
+    "registered_patients": "Registered patients",
+    "no_records_yet": "No records yet",
+    "clinical_staff": "Clinical staff",
+    "system_administrators": "System administrators",
+    "live_user_directory": "Live user directory",
+    "manage_accounts": "Manage accounts",
+    "review_permissions": "Review permissions",
+    "user_management": "User management",
+    "add_a_new_user": "Add a new user",
+    "full_name": "Full name",
+    "email": "Email",
+    "temporary_password": "Temporary password",
+    "role": "Role",
+    "cancel": "Cancel",
+    "all": "All",
+    "status": "Status",
+    "last_active": "Last active",
+    "action": "Action",
+    "user": "User",
+    "saving": "Saving…",
+    "disable": "Disable",
+    "enable": "Enable",
+    "system_description": "Manage users, roles, permissions, and system access.",
+    "search_placeholder": "Search name, email, or ID...",
+    "create_help": "Create an account in the shared system directory."
+  },
+  "treatmentWorkspace": {
+    "treatment_planning": "Treatment Planning",
+    "create_and_manage_comprehensive_treatment_plans_with_clinical_protocol_breakdowns": "Create and manage comprehensive treatment plans with clinical protocol breakdowns",
+    "search_treatment_plans": "Search treatment plans",
+    "search_patient_id_protocol": "Search patient, ID, protocol...",
+    "create_plan": "Create Plan",
+    "total_plans": "Total Plans",
+    "all_treatment_plans": "All treatment plans",
+    "pending_review": "Pending Review",
+    "awaiting_clinical_approval": "Awaiting clinical approval",
+    "approved": "Approved",
+    "currently_active": "Currently active",
+    "completed": "Completed",
+    "finished_plans": "Finished plans",
+    "loading_treatment_plans": "Loading treatment plans…",
+    "options": "Options",
+    "target_glucose": "Target Glucose",
+    "target_hba1c": "Target HbA1c",
+    "pharmacotherapy": "Pharmacotherapy",
+    "protocol_duration": "Protocol Duration",
+    "view_details": "View Details",
+    "back_to_all_treatment_plans": "Back to All Treatment Plans",
+    "create_custom_treatment_plan": "Create Custom Treatment Plan",
+    "search_by_name_or_phone": "Search by name or phone…",
+    "search_patients": "Search patients",
+    "e_g_intensive_glycemic_stabilization_protocol": "e.g. Intensive Glycemic Stabilization Protocol",
+    "e_g_type_2_diabetes_mellitus": "e.g. Type 2 Diabetes Mellitus",
+    "delete_procedure": "Delete procedure",
+    "procedure_title_e_g_diabetic_foot_microvascular_check": "Procedure title (e.g. Diabetic Foot Microvascular Check)",
+    "clinical_instructions_protocol_steps": "Clinical instructions & protocol steps",
+    "remove_medication": "Remove medication",
+    "medication_name": "Medication name",
+    "dosage_e_g_500mg": "Dosage (e.g. 500mg)",
+    "frequency_e_g_twice_daily_with_meals": "Frequency (e.g. Twice daily with meals)",
+    "milestone_title": "Milestone title",
+    "week_date": "Week / Date",
+    "all_plans_count": "All Treatment Plans ({{count}})"
   }
 }

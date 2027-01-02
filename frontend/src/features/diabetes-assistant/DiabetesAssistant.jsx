@@ -63,7 +63,10 @@ const TRIGGER_PLACEMENT_STORAGE_KEY = 'diabetes-assistant-trigger-placement:v1'
 const DESKTOP_MEDIA_QUERY = '(min-width: 768px)'
 const DESKTOP_EDGE_GAP = 24
 const DESKTOP_TRIGGER_GAP = 124
-const MASCOT_GREETINGS = ['Hello! 👋', 'How can I help you?']
+const MASCOT_GREETINGS = [
+  { en: 'Hello! 👋', km: 'សួស្ដី! 👋' },
+  { en: 'How can I help you?', km: 'តើខ្ញុំអាចជួយអ្វីបានខ្លះ?' },
+]
 
 const CONVERSATION_STAGES = {
   INTRO: 'intro',
@@ -237,10 +240,11 @@ function BotAvatar({ size = 'sm' }) {
 /**
  * Message bubbles with Copy and Translate actions.
  */
-function ChatMessage({ message, onStreamingComplete, onScrollToBottom }) {
+function ChatMessage({ message, isKhmer, onStreamingComplete, onScrollToBottom }) {
   const isUser = message.sender === 'user'
   const [copied, setCopied] = useState(false)
-  const [isTranslated, setIsTranslated] = useState(false)
+  const [translationOverride, setTranslationOverride] = useState(null)
+  const isTranslated = translationOverride ?? isKhmer
 
   const hasTranslation = Boolean(message.translation)
   const currentText = isTranslated && hasTranslation ? message.translation : message.text
@@ -255,7 +259,7 @@ function ChatMessage({ message, onStreamingComplete, onScrollToBottom }) {
 
   const handleToggleTranslate = (e) => {
     e.stopPropagation()
-    setIsTranslated((prev) => !prev)
+    setTranslationOverride(!isTranslated)
   }
 
   return (
@@ -294,8 +298,9 @@ function ChatMessage({ message, onStreamingComplete, onScrollToBottom }) {
                           ? 'bg-teal-50 text-teal-700 dark:bg-teal-950/60 dark:text-teal-300'
                           : 'text-slate-400 hover:bg-slate-100 hover:text-slate-700 dark:text-slate-400 dark:hover:bg-slate-700/60 dark:hover:text-slate-200',
                       ].join(' ')}
-                      title={isTranslated ? 'Show English' : 'បកប្រែជាភាសាខ្មែរ (Translate to Khmer)'}
-                      aria-label="Translate message"
+                      aria-label={isTranslated
+                        ? (isKhmer ? 'បង្ហាញជាភាសាអង់គ្លេស' : 'Show English')
+                        : (isKhmer ? 'បង្ហាញជាភាសាខ្មែរ' : 'Translate to Khmer')}
                       aria-pressed={isTranslated}
                     >
                       <Languages className="h-3.5 w-3.5" />
@@ -307,8 +312,8 @@ function ChatMessage({ message, onStreamingComplete, onScrollToBottom }) {
                     type="button"
                     onClick={handleCopy}
                     className="flex h-7 w-7 items-center justify-center rounded-full text-slate-400 transition-colors hover:bg-slate-100 hover:text-slate-700 dark:text-slate-400 dark:hover:bg-slate-700/60 dark:hover:text-slate-200"
-                    title={copied ? 'Copied' : 'Copy message'}
-                    aria-label="Copy message"
+                    title={copied ? (isKhmer ? 'បានចម្លង' : 'Copied') : undefined}
+                    aria-label={isKhmer ? 'ចម្លងសារ' : 'Copy message'}
                   >
                     {copied ? (
                       <Check className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" />
@@ -327,9 +332,9 @@ function ChatMessage({ message, onStreamingComplete, onScrollToBottom }) {
 }
 
 /** Three-dot typing bubble. */
-function AiTypingIndicator() {
+function AiTypingIndicator({ isKhmer }) {
   return (
-    <div className="assistant-msg-in flex items-end justify-start gap-2" aria-label="Assistant is typing">
+    <div className="assistant-msg-in flex items-end justify-start gap-2" aria-label={isKhmer ? 'ជំនួយការកំពុងសរសេរ' : 'Assistant is typing'}>
       <BotAvatar />
       <div className="flex items-center gap-1.5 rounded-[20px] rounded-bl-md border border-slate-200/70 bg-white px-4 py-3 shadow-[0_6px_20px_-12px_rgba(15,23,42,0.25)] dark:border-slate-700/70 dark:bg-slate-800">
         <span className="h-2 w-2 animate-bounce rounded-full bg-teal-400 [animation-delay:-0.3s]" />
@@ -1033,7 +1038,7 @@ export function DiabetesAssistant() {
         ref={panelRef}
         id="diabetes-assistant-panel"
         role="dialog"
-        aria-label={ASSISTANT_COPY.title}
+        aria-label={isKhmer ? 'ជំនួយការអំពីជំងឺទឹកនោមផ្អែម' : ASSISTANT_COPY.title}
         aria-hidden={!isOpen}
         style={isDesktopViewport && panelPosition ? { left: panelPosition.x, top: panelPosition.y } : undefined}
         className={[
@@ -1086,7 +1091,7 @@ export function DiabetesAssistant() {
                 onClick={restartConversation}
                 onPointerDown={(event) => event.stopPropagation()}
                 className="flex h-9 w-9 items-center justify-center rounded-full bg-white/15 text-white ring-1 ring-inset ring-white/20 transition-colors hover:bg-white/25 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
-                aria-label="Restart conversation"
+                aria-label={isKhmer ? 'ចាប់ផ្ដើមការសន្ទនាឡើងវិញ' : 'Restart conversation'}
                 title="Restart conversation"
               >
                 <RotateCcw className="h-4 w-4" />
@@ -1096,7 +1101,7 @@ export function DiabetesAssistant() {
                 onClick={closeAssistant}
                 onPointerDown={(event) => event.stopPropagation()}
                 className="flex h-9 w-9 items-center justify-center rounded-full bg-white/15 text-white ring-1 ring-inset ring-white/20 transition-colors hover:bg-white/25 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
-                aria-label="Close Diabetes Assistant"
+                aria-label={isKhmer ? 'បិទជំនួយការ' : 'Close Diabetes Assistant'}
                 title="Close"
               >
                 <X className="h-4 w-4" />
@@ -1133,12 +1138,13 @@ export function DiabetesAssistant() {
               <ChatMessage
                 key={message.id}
                 message={message}
+                isKhmer={isKhmer}
                 onStreamingComplete={() => handleStreamingComplete(message.id)}
                 onScrollToBottom={scrollToBottom}
               />
             ))}
 
-            {isAiTyping && <AiTypingIndicator />}
+            {isAiTyping && <AiTypingIndicator isKhmer={isKhmer} />}
           </div>
 
           {/* Quick choices / Questions */}
@@ -1197,7 +1203,9 @@ export function DiabetesAssistant() {
           isOpen ? 'invisible pointer-events-none scale-90 opacity-0' : 'visible scale-100 opacity-100',
           isTriggerDragging ? 'assistant-mascot-button--dragging' : '',
         ].join(' ')}
-        aria-label={isOpen ? 'Close Diabetes Assistant' : 'Open Diabetes Assistant'}
+        aria-label={isOpen
+          ? (isKhmer ? 'បិទជំនួយការ' : 'Close Diabetes Assistant')
+          : (isKhmer ? 'បើកជំនួយការអំពីជំងឺទឹកនោមផ្អែម' : 'Open Diabetes Assistant')}
         aria-expanded={isOpen}
         aria-controls="diabetes-assistant-panel"
         title={isOpen ? 'Close Diabetes Assistant' : 'Open Diabetes Assistant'}
@@ -1210,7 +1218,7 @@ export function DiabetesAssistant() {
             }`}
             aria-hidden="true"
           >
-            {MASCOT_GREETINGS[greetingIndex]}
+            {MASCOT_GREETINGS[greetingIndex][isKhmer ? 'km' : 'en']}
           </span>
         )}
 

@@ -2,7 +2,7 @@ export const ASSISTANT_COPY = {
   title: 'Diabetes Assistant',
   welcome: {
     en: 'Hello! 👋\nDo you have any questions about diabetes?',
-    km: 'សួស្តី! 👋\nតើអ្នកមានសំណួរអ្វីខ្លះទាក់ទងនឹងជំងឺទឹកនោមផ្អែម?',
+    km: 'សួស្តី! 👋\nតើអ្នកមានសំណួរអំពីជំងឺទឹកនោមផ្អែមទេ?',
   },
   topicPrompt: {
     en: 'What would you like to know? Choose a topic below:',
@@ -27,8 +27,8 @@ export const DIABETES_QUESTIONS = [
     id: 'what-is-diabetes',
     question: 'What is diabetes?',
     displayQuestion: 'What is diabetes?',
-    questionKm: 'តើអ្វីជាជំងឺទឹកនោមផ្អែម?',
-    displayQuestionKm: 'អ្វីជាជំងឺទឹកនោមផ្អែម?',
+    questionKm: 'តើជំងឺទឹកនោមផ្អែមជាអ្វី?',
+    displayQuestionKm: 'ជំងឺទឹកនោមផ្អែមជាអ្វី?',
     answer:
       '**Diabetes** is a chronic metabolic condition where your **blood glucose (blood sugar)** levels stay consistently too high.\n\nIt happens when:\n• The pancreas **does not produce enough insulin**\n• The body cells **cannot use insulin effectively** (insulin resistance)\n\nOver time, elevated glucose can affect key organs including the **heart**, **kidneys**, **eyes**, and **nerves**.',
     answerKm:
@@ -43,7 +43,7 @@ export const DIABETES_QUESTIONS = [
     answer:
       'Common warning signs of high blood sugar include:\n• **Excessive thirst** and frequent urination\n• **Unusual fatigue** and constant hunger\n• **Blurred vision** and dry mouth\n• **Unexplained weight loss**\n• **Slow-healing cuts** or recurring skin infections\n\n*Note:* Type 2 diabetes often develops gradually with subtle symptoms. Routine screening is vital if you have risk factors.',
     answerKm:
-      'សញ្ញាព្រមានទូទៅនៃកម្រិតជាតិស្ករក្នុងឈាមខ្ពស់រួមមាន៖\n• **ស្រេកទឹកខ្លាំង** និងនោមញឹកញាប់\n• **អស់កម្លាំងខុសធម្មតា** និងឃ្លានអាហារញឹកញាប់\n• **ស្រវាំងភ្នែក** និងស្ងួតមាត់\n• **ស្រកទម្ងន់ដោយគ្មានមូលហេតុ**\n• **របួសក្រសះស្បើយ** ឬងាយឆ្លងមេរោគលើស្បែក\n\n*ចំណាំ:* ជំងឺទឹកនោមផ្អែមប្រភេទទី ២ ច្រើនតែវិវត្តន៍យឺតៗដោយពុំមានរោគសញ្ញាច្បាស់លាស់នៅដំណាក់កាលដំបូងឡើយ។ ការពិនិត្យឈាមជាប្រចាំមានសារៈសំខាន់ណាស់ ប្រសិនបើអ្នកមានកត្តាប្រឈម។',
+      'សញ្ញាព្រមានទូទៅនៃកម្រិតជាតិស្ករក្នុងឈាមខ្ពស់រួមមាន៖\n• **ស្រេកទឹកខ្លាំង** និងនោមញឹកញាប់\n• **អស់កម្លាំងខុសធម្មតា** និងឃ្លានអាហារញឹកញាប់\n• **ស្រវាំងភ្នែក** និងស្ងួតមាត់\n• **ស្រកទម្ងន់ដោយគ្មានមូលហេតុ**\n• **របួសជាយឺត** ឬងាយឆ្លងមេរោគលើស្បែក\n\n*ចំណាំ:* ជំងឺទឹកនោមផ្អែមប្រភេទទី ២ ច្រើនតែវិវត្តន៍យឺតៗដោយពុំមានរោគសញ្ញាច្បាស់លាស់នៅដំណាក់កាលដំបូងឡើយ។ ការពិនិត្យឈាមជាប្រចាំមានសារៈសំខាន់ណាស់ ប្រសិនបើអ្នកមានកត្តាហានិភ័យ។',
   },
   {
     id: 'diabetes-types',
@@ -54,7 +54,7 @@ export const DIABETES_QUESTIONS = [
     answer:
       'The three primary forms of diabetes are:\n\n• **Type 1 Diabetes:** An autoimmune condition where the immune system destroys insulin-producing beta cells. Requires daily insulin therapy.\n• **Type 2 Diabetes:** The most common form (~90-95% of cases), where the body becomes resistant to insulin and production decreases.\n• **Gestational Diabetes:** Develops during pregnancy due to hormonal changes. It usually resolves after childbirth but raises future Type 2 risk.',
     answerKm:
-      'ជំងឺទឹកនោមផ្អែមមាន ៣ ប្រភេទចម្បង៖\n\n• **ប្រភេទទី ១ (Type 1):** ជាជំងឺអូតូអុីមុយន ដែលប្រព័ន្ធភាពស៊ាំបំផ្លាញកោសិកាផលិតអាំងស៊ុយលីន។ ទាមទារការចាក់អាំងស៊ុយលីនជារៀងរាល់ថ្ងៃ។\n• **ប្រភេទទី ២ (Type 2):** ជាប្រភេទដែលជួបញឹកញាប់បំផុត (ប្រហែល ៩០-៩៥% នៃករណីទាំងអស់) ដែលរាងកាយស៊ាំនឹងអាំងស៊ុយលីន ហើយការផលិតអាំងស៊ុយលីនថយចុះ។\n• **ទឹកនោមផ្អែមពេលមានផ្ទៃពោះ:** កើតឡើងអំឡុងពេលមានគភ៌ដោយសារការប្រែប្រួលអ័រម៉ូន។ ជាទូទៅវាបាត់ទៅវិញក្រោយសម្រាល ប៉ុន្តែបង្កើនហានិភ័យកើតជំងឺប្រភេទទី ២ នៅពេលក្រោយ។',
+      'ជំងឺទឹកនោមផ្អែមមាន ៣ ប្រភេទចម្បង៖\n\n• **ប្រភេទទី ១ (Type 1):** ជាជំងឺដែលប្រព័ន្ធភាពស៊ាំវាយប្រហារកោសិកាខ្លួនឯង ដែលប្រព័ន្ធភាពស៊ាំបំផ្លាញកោសិកាផលិតអាំងស៊ុយលីន។ ទាមទារការចាក់អាំងស៊ុយលីនជារៀងរាល់ថ្ងៃ។\n• **ប្រភេទទី ២ (Type 2):** ជាប្រភេទដែលជួបញឹកញាប់បំផុត (ប្រហែល ៩០-៩៥% នៃករណីទាំងអស់) ដែលរាងកាយឆ្លើយតបនឹងអាំងស៊ុយលីនមិនសូវល្អ ហើយការផលិតអាំងស៊ុយលីនថយចុះ។\n• **ទឹកនោមផ្អែមពេលមានផ្ទៃពោះ:** កើតឡើងអំឡុងពេលមានគភ៌ដោយសារការប្រែប្រួលអ័រម៉ូន។ ជាទូទៅវាបាត់ទៅវិញក្រោយសម្រាល ប៉ុន្តែបង្កើនហានិភ័យកើតជំងឺប្រភេទទី ២ នៅពេលក្រោយ។',
   },
   {
     id: 'diagnosis',
@@ -65,7 +65,7 @@ export const DIABETES_QUESTIONS = [
     answer:
       'Clinicians diagnose diabetes using standardized laboratory blood tests:\n\n• **Hemoglobin A1C (≥ 6.5%):** Estimates average blood glucose over the past 2 to 3 months.\n• **Fasting Plasma Glucose (≥ 126 mg/dL):** Measured after an overnight fast of at least 8 hours.\n• **Oral Glucose Tolerance Test (OGTT ≥ 200 mg/dL):** Measured 2 hours after consuming a standardized sweet glucose drink.\n• **Random Plasma Glucose (≥ 200 mg/dL):** Measured anytime when classic hyperglycemia symptoms are present.',
     answerKm:
-      'វេជ្ជបណ្ឌិតធ្វើរោគវិនិច្ឆ័យជំងឺទឹកនោមផ្អែមតាមរយៈការពិនិត្យឈាមតាមស្តង់ដារ៖\n\n• **កម្រិតអេម៉ូក្លូប៊ីន A1C (≥ ៦.៥%):** បង្ហាញពីកម្រិតជាតិស្ករជាមធ្យមក្នុងរយៈពេល ២ ទៅ ៣ ខែកន្លងមក។\n• **កម្រិតជាតិស្ករពេលអត់អាហារ (≥ ១២៦ mg/dL):** វាស់ក្រោយអត់អាហារយ៉ាងតិច ៨ ម៉ោង។\n• **ការធ្វើតេស្តទ្រាំទ្រជាតិស្ករ (OGTT ≥ ២០០ mg/dL):** វាស់កម្រិតជាតិស្ករ ២ ម៉ោងក្រោយពិសាភេសជ្ជៈជាតិស្ករ។\n• **កម្រិតជាតិស្ករចៃដន្យ (≥ ២០០ mg/dL):** វាស់នៅពេលណាក៏បាន នៅពេលមានរោគសញ្ញាជំងឺទឹកនោមផ្អែមច្បាស់លាស់។',
+      'វេជ្ជបណ្ឌិតធ្វើរោគវិនិច្ឆ័យជំងឺទឹកនោមផ្អែមតាមរយៈការពិនិត្យឈាមតាមស្តង់ដារ៖\n\n• **កម្រិតអេម៉ូក្លូប៊ីន A1C (≥ ៦.៥%):** បង្ហាញពីកម្រិតជាតិស្ករជាមធ្យមក្នុងរយៈពេល ២ ទៅ ៣ ខែកន្លងមក។\n• **កម្រិតជាតិស្ករក្នុងឈាមពេលតមអាហារ (≥ ១២៦ mg/dL):** វាស់ក្រោយតមអាហារយ៉ាងតិច ៨ ម៉ោង។\n• **ការធ្វើតេស្តទ្រាំទ្រជាតិស្ករ (OGTT ≥ ២០០ mg/dL):** វាស់កម្រិតជាតិស្ករ ២ ម៉ោងក្រោយពិសាភេសជ្ជៈជាតិស្ករ។\n• **កម្រិតជាតិស្ករចៃដន្យ (≥ ២០០ mg/dL):** វាស់នៅពេលណាក៏បាន នៅពេលមានរោគសញ្ញាជំងឺទឹកនោមផ្អែមច្បាស់លាស់។',
   },
   {
     id: 'prevention',

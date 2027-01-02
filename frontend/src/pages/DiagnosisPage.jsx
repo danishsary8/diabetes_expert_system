@@ -916,7 +916,7 @@ export function DiagnosisPage() {
         ? `/diagnosis/result?diagnosis_result_id=${data.diagnosis_result_id}`
         : '/diagnosis/result'
       navigate(resultPath, { state: { result: data, payload, context: buildContext(), isDraft: false, savedAt: new Date().toISOString() } })
-    } catch (err) { setError(getApiErrorMessage(err, 'Assessment failed. Please try again.')) }
+    } catch (err) { setError(getApiErrorMessage(err, t('assessment.errors.submit', 'Assessment failed. Please try again.'))) }
     finally { setSubmitting(false) }
   }
 
@@ -1028,25 +1028,25 @@ export function DiagnosisPage() {
     const fpgVal = parseFloat(form.fasting_glucose)
     let fpgStatus = '—'
     if (!isNaN(fpgVal)) {
-      if (fpgVal >= 126) fpgStatus = t('assessment.labs.diabetic', 'Diabetic (≥ 126)')
-      else if (fpgVal >= 100) fpgStatus = t('assessment.labs.prediabetic', 'Impaired (100–125)')
-      else fpgStatus = t('assessment.labs.normal', 'Normal (< 100)')
+      if (fpgVal >= 126) fpgStatus = t('assessment.labs.fastingDiabetic', 'Diabetic (≥ 126)')
+      else if (fpgVal >= 100) fpgStatus = t('assessment.labs.fastingPrediabetic', 'Impaired (100–125)')
+      else fpgStatus = t('assessment.labs.fastingNormal', 'Normal (< 100)')
     }
 
     const hba1cVal = parseFloat(form.hba1c)
     let hba1cStatus = '—'
     if (!isNaN(hba1cVal)) {
-      if (hba1cVal >= 6.5) hba1cStatus = t('assessment.labs.diabetic', 'Diabetic (≥ 6.5%)')
-      else if (hba1cVal >= 5.7) hba1cStatus = t('assessment.labs.prediabetic', 'Prediabetes (5.7–6.4%)')
-      else hba1cStatus = t('assessment.labs.normal', 'Normal (< 5.7%)')
+      if (hba1cVal >= 6.5) hba1cStatus = t('assessment.labs.hba1cDiabetic', 'Diabetic (≥ 6.5%)')
+      else if (hba1cVal >= 5.7) hba1cStatus = t('assessment.labs.hba1cPrediabetic', 'Prediabetes (5.7–6.4%)')
+      else hba1cStatus = t('assessment.labs.hba1cNormal', 'Normal (< 5.7%)')
     }
 
     const ogttVal = parseFloat(form.ogtt_2h)
     let ogttStatus = '—'
     if (!isNaN(ogttVal)) {
-      if (ogttVal >= 200) ogttStatus = t('assessment.labs.diabetic', 'Diabetic (≥ 200)')
-      else if (ogttVal >= 140) ogttStatus = t('assessment.labs.prediabetic', 'Impaired (140–199)')
-      else ogttStatus = t('assessment.labs.normal', 'Normal (< 140)')
+      if (ogttVal >= 200) ogttStatus = t('assessment.labs.ogttDiabetic', 'Diabetic (≥ 200)')
+      else if (ogttVal >= 140) ogttStatus = t('assessment.labs.ogttPrediabetic', 'Impaired (140–199)')
+      else ogttStatus = t('assessment.labs.ogttNormal', 'Normal (< 140)')
     }
 
     // 9. Warning Signs
@@ -1188,16 +1188,11 @@ export function DiagnosisPage() {
                     <>
                       <span>{t('assessment.reviewSummary', 'Review Summary')}</span>
                       <span className={cn("ml-2 text-sm font-normal", isColoredInterview ? "text-white/70" : "text-slate-500 dark:text-slate-400")}>
-                        ({totalQNum} of {totalQNum} {t('assessment.complete', 'Complete')})
+                        {t('assessment.interview.completedProgress', { total: totalQNum })}
                       </span>
                     </>
                   ) : (
-                    <>
-                      {t('assessment.interview.questionN', 'Question')} {currentQNum}{' '}
-                      <span className={cn("font-normal", isColoredInterview ? "text-white/70" : "text-slate-500 dark:text-slate-400")}>
-                        of {totalQNum}
-                      </span>
-                    </>
+                    t('assessment.interview.questionProgress', { current: currentQNum, total: totalQNum })
                   )}
                 </p>
 

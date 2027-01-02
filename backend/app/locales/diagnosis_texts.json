@@ -1,59 +1,59 @@
 {
   "summary.emergency": {
     "en": "Emergency warning signs detected — this result should be treated as urgent. Please seek immediate medical attention.",
-    "km": "រកឃើញសញ្ញាមានគ្រោះថ្នាក់ — លទ្ធផលនេះគួរត្រូវចាត់ទុកថាបន្ទាន់។ សូមស្វែងរកការព្យាបាលវេជ្ជសាស្ត្រភ្លាមៗ។"
+    "km": "មានសញ្ញាព្រមានបន្ទាន់។ សូមទៅទទួលការពិនិត្យ និងព្យាបាលភ្លាម។"
   },
   "summary.strong_labs": {
     "en": "This assessment combined {s_count} reported symptom(s) with {lab_str} results{risk_part}. The evidence consistently points toward a diabetes pattern at {certainty_percent}% confidence.",
-    "km": "ការវាយតម្លៃនេះបានបញ្ចូលអាការៈដែលបានរាយការណ៍ចំនួន {s_count} ជាមួយលទ្ធផល{lab_str}{risk_part}។ ភស្តុតាងទាំងអស់ចង្អុលត្រួតគ្នាទៅទម្រង់ជំងឺទឹកនោមផ្អែម ដោយទំនុកចិត្ត {certainty_percent}%។"
+    "km": "ការវាយតម្លៃនេះផ្អែកលើរោគសញ្ញា {s_count} ដែលអ្នកបានរាយការណ៍ រួមជាមួយលទ្ធផល{lab_str}{risk_part}។ ភស្តុតាងទាំងនេះស្របនឹងលំនាំនៃជំងឺទឹកនោមផ្អែម ដោយមានកម្រិតភាពជឿជាក់ {certainty_percent}%។"
   },
   "summary.labs_low_certainty": {
     "en": "Lab results were included, but the values fall within or near the normal range. No strong diabetes signal was detected at this time.",
-    "km": "លទ្ធផលពិសោធន៍ត្រូវបានបញ្ចូល ប៉ុន្តែតម្លៃស្ថិតក្នុងឬជិតកម្រិតធម្មតា។ មិនមានសញ្ញាទឹកនោមផ្អែមខ្លាំងនៅពេលនេះទេ។"
+    "km": "លទ្ធផលតេស្តស្ថិតក្នុងកម្រិតធម្មតា ឬជិតកម្រិតធម្មតា។ នៅពេលនេះ ការវាយតម្លៃមិនបានរកឃើញសញ្ញាច្បាស់លាស់នៃជំងឺទឹកនោមផ្អែមទេ។"
   },
   "summary.symptom_only_ok": {
     "en": "Based on {s_count} symptom(s){risk_part}, the screening indicates a {certainty_percent}% match with diabetes patterns. A fasting glucose or HbA1c test can make this more definitive.",
-    "km": "ផ្អែកតាមអាការៈចំនួន {s_count}{risk_part} ការពិនិត្យជាដំបូងបង្ហាញការផ្គូផ្គង {certainty_percent}% នឹងទម្រង់ជំងឺទឹកនោមផ្អែម។ ការធ្វើតេស្តស្ករឈាមអត់ចំណី ឬ HbA1c អាចធ្វើឱ្យលទ្ធផលច្បាស់លាស់ជាងមុន។"
+    "km": "ផ្អែកលើរោគសញ្ញា {s_count}{risk_part} ការពិនិត្យបឋមបង្ហាញថា ព័ត៌មានដែលមានត្រូវនឹងលំនាំជំងឺទឹកនោមផ្អែមកម្រិត {certainty_percent}%។ តេស្តជាតិស្ករក្នុងឈាមពេលតមអាហារ ឬតេស្ត HbA1c អាចជួយឱ្យលទ្ធផលកាន់តែច្បាស់។"
   },
   "summary.symptom_only_low": {
     "en": "Only {s_count} symptom(s) were reported without lab results. The current evidence is limited — a simple blood test is the best next step.",
-    "km": "មានតែអាការៈចំនួន {s_count} ដែលបានរាយការណ៍ដោយគ្មានលទ្ធផលពិសោធន៍ទេ។ ភស្តុតាងបច្ចុប្បន្នមានកម្រិត — ការធ្វើតេស្តឈាមសាមញ្ញគឺជាជំហានបន្ទាប់ដ៏ល្អបំផុត។"
+    "km": "អ្នកបានរាយការណ៍រោគសញ្ញា {s_count} ដោយមិនមានលទ្ធផលតេស្ត។ ព័ត៌មានដែលមាននៅពេលនេះនៅមានកម្រិត។ ជំហានបន្ទាប់ដែលសមស្របបំផុត គឺធ្វើតេស្តឈាម។"
   },
   "summary.risk_only": {
     "en": "{r_count} risk factor(s) were identified without symptoms or labs. Consider routine diabetes screening to catch early signs.",
-    "km": "រកឃើញកត្តាប្រឈមចំនួន {r_count} ដោយគ្មានអាការៈ ឬការពិសោធន៍។ គួរពិនិត្យទឹកនោមផ្អែមជាប្រចាំដើម្បីចាប់យកសញ្ញាដំបូង។"
+    "km": "រកឃើញកត្តាហានិភ័យ {r_count} ដោយមិនមានរោគសញ្ញា ឬលទ្ធផលតេស្ត។ គួរពិចារណាពិនិត្យរកជំងឺទឹកនោមផ្អែមជាប្រចាំ ដើម្បីរកសញ្ញាដំបូង។"
   },
   "summary.gestational": {
     "en": "Symptoms during pregnancy warrant glucose testing. Contact your OB/GYN for a formal evaluation.",
-    "km": "អាការៈក្នុងអំឡុងពេលមានផ្ទៃពោះត្រូវការការពិនិត្យស្ករឈាម។ សូមទាក់ទងវេជ្ជបណ្ឌិតស្ត្រីសម្រាប់ការវាយតម្លៃជាផ្លូវការ។"
+    "km": "រោគសញ្ញាដែលកើតឡើងពេលមានផ្ទៃពោះ គួរត្រូវបានពិនិត្យជាតិស្ករក្នុងឈាម។ សូមទាក់ទងគ្រូពេទ្យផ្នែកសម្ភព និងរោគស្ត្រី ដើម្បីពិនិត្យបញ្ជាក់។"
   },
   "summary.type1": {
     "en": "The symptom pattern suggests possible Type 1 diabetes with rapid onset. Prompt medical evaluation is strongly recommended.",
-    "km": "ទម្រង់អាការៈបង្ហាញថាអាចជាទឹកនោមផ្អែមប្រភេទទី ១ ដែលវិវត្តរហ័ស។ សូមទៅពិនិត្យវេជ្ជសាស្ត្រឱ្យបានឆាប់រហ័ស។"
+    "km": "លំនាំរោគសញ្ញានេះអាចស្របនឹងជំងឺទឹកនោមផ្អែមប្រភេទទី ១ ដែលចាប់ផ្ដើមលឿន។ សូមទៅជួបគ្រូពេទ្យឱ្យបានឆាប់។"
   },
   "summary.insufficient": {
     "en": "Not enough evidence to produce a reliable confidence score. Providing more symptom details or a lab test would strengthen the result.",
-    "km": "ភស្តុតាងមិនគ្រប់គ្រាន់ដើម្បីគណនាពិន្ទុទំនុកចិត្តដ៏ជឿជាក់។ ការផ្តល់ព័ត៌មានអាការៈបន្ថែម ឬការធ្វើតេស្តពិសោធន៍នឹងធ្វើឱ្យលទ្ធផលខ្លាំងជាង។"
+    "km": "ព័ត៌មានដែលមានមិនគ្រប់គ្រាន់ ដើម្បីគណនាកម្រិតភាពជឿជាក់បានទេ។ ការបន្ថែមព័ត៌មានអំពីរោគសញ្ញា ឬលទ្ធផលតេស្ត អាចជួយឱ្យការវាយតម្លៃកាន់តែច្បាស់។"
   },
   "summary.generic": {
     "en": "Assessment completed using {evidence_str} — screening confidence reached {certainty_percent}%.",
-    "km": "ការវាយតម្លៃបានបញ្ចប់ដោយប្រើ{evidence_str} — ទំនុកចិត្តនៃការពិនិត្យជាដំបូងបានដល់ {certainty_percent}%។"
+    "km": "ការវាយតម្លៃផ្អែកលើ{evidence_str}។ លទ្ធផលពិនិត្យបឋមមានកម្រិតភាពជឿជាក់ {certainty_percent}%។"
   },
   "part.risk_appendix": {
     "en": " and {r_count} risk factor(s)",
-    "km": " និងកត្តាប្រឈម {r_count}"
+    "km": " និងកត្តាហានិភ័យ {r_count}"
   },
   "part.symptoms": {
     "en": "{s_count} symptom(s)",
-    "km": "អាការៈ {s_count}"
+    "km": "រោគសញ្ញា {s_count}"
   },
   "part.risk_factors": {
     "en": "{r_count} risk factor(s)",
-    "km": "កត្តាប្រឈម {r_count}"
+    "km": "កត្តាហានិភ័យ {r_count}"
   },
   "part.laboratory_data": {
     "en": "laboratory data",
-    "km": "ទិន្នន័យមន្ទីរពិសោធន៍"
+    "km": "លទ្ធផលតេស្ត"
   },
   "part.limited_data": {
     "en": "limited data",
@@ -61,7 +61,7 @@
   },
   "lab.fasting_glucose": {
     "en": "fasting glucose",
-    "km": "ជាតិស្ករអត់ចំណី"
+    "km": "ជាតិស្ករក្នុងឈាមពេលតមអាហារ"
   },
   "lab.hba1c": {
     "en": "HbA1c",
@@ -69,7 +69,7 @@
   },
   "lab.fallback": {
     "en": "lab values",
-    "km": "លទ្ធផល Lab"
+    "km": "លទ្ធផលតេស្ត"
   },
   "join.and": {
     "en": " and ",
@@ -77,59 +77,59 @@
   },
   "headline.emergency": {
     "en": "Urgent symptoms detected — immediate medical evaluation is recommended.",
-    "km": "រកឃើញអាការៈបន្ទាន់ — សូមទៅពិនិត្យវេជ្ជសាស្ត្រភ្លាមៗ។"
+    "km": "មានរោគសញ្ញាបន្ទាន់។ សូមទៅទទួលការពិនិត្យភ្លាម។"
   },
   "headline.strong_labs": {
     "en": "Lab values and symptoms together produce a strong diabetes signal.",
-    "km": "លទ្ធផលពិសោធន៍ និងអាការៈជួបប្រជុំគ្នាបង្ហាញសញ្ញាទឹកនោមផ្អែមខ្លាំង។"
+    "km": "លទ្ធផលតេស្ត និងរោគសញ្ញារួមគ្នា បង្ហាញសញ្ញាច្បាស់នៃជំងឺទឹកនោមផ្អែម។"
   },
   "headline.strong_symptoms": {
     "en": "{s_count} symptoms strongly match the classic diabetes pattern — lab confirmation advised.",
-    "km": "អាការៈ {s_count} ផ្គូផ្គងខ្លាំងនឹងទម្រង់ទឹកនោមផ្អែមទូទៅ — គួរបញ្ជាក់ដោយការពិសោធន៍។"
+    "km": "រោគសញ្ញា {s_count} ស្របខ្លាំងនឹងលំនាំទូទៅនៃជំងឺទឹកនោមផ្អែម។ គួរធ្វើតេស្តដើម្បីបញ្ជាក់។"
   },
   "headline.likely_labs": {
     "en": "Your lab results combined with reported symptoms indicate a high probability of diabetes.",
-    "km": "លទ្ធផលពិសោធន៍របស់អ្នក រួមជាមួយអាការៈដែលបានរាយការណ៍ បង្ហាញឱកាសខ្ពស់នៃជំងឺទឹកនោមផ្អែម។"
+    "km": "លទ្ធផលតេស្ត និងរោគសញ្ញាដែលអ្នកបានប្រាប់ បង្ហាញថាអ្នកអាចមានជំងឺទឹកនោមផ្អែម។"
   },
   "headline.likely_symptoms": {
     "en": "Multiple symptoms align with diabetes — a fasting glucose test can confirm at {certainty_percent}% confidence.",
-    "km": "អាការៈជាច្រើនត្រូវនឹងជំងឺទឹកនោមផ្អែម — តេស្តស្ករឈាមអត់ចំណីអាចបញ្ជាក់ដោយទំនុកចិត្ត {certainty_percent}%។"
+    "km": "រោគសញ្ញាច្រើនស្របនឹងជំងឺទឹកនោមផ្អែម ហើយការវាយតម្លៃនេះមានកម្រិតភាពជឿជាក់ {certainty_percent}%។ គួរធ្វើតេស្តជាតិស្ករក្នុងឈាមពេលតមអាហារ ដើម្បីបញ្ជាក់។"
   },
   "headline.moderate_labs": {
     "en": "Some lab markers are borderline — monitoring and a follow-up test are recommended.",
-    "km": "សណ្ឋានពិសោធន៍ខ្លះនៅជាប់ព្រំដែន — គួរតាមដាន ហើយធ្វើតេស្តឡើងវិញ។"
+    "km": "លទ្ធផលតេស្តខ្លះនៅជិតកម្រិតកំណត់។ គួរតាមដាន និងធ្វើតេស្តម្ដងទៀត។"
   },
   "headline.moderate_symptoms": {
     "en": "{s_count} symptoms raise a moderate signal. Adding a blood test would sharpen the picture.",
-    "km": "អាការៈ {s_count} បង្ហាញសញ្ញាកម្រិតមធ្យម។ ការបន្ថែមតេស្តឈាមនឹងធ្វើឱ្យរូបភាពច្បាស់ជាង។"
+    "km": "រោគសញ្ញា {s_count} បង្ហាញពីលទ្ធភាពកម្រិតមធ្យម។ តេស្តឈាមអាចជួយឱ្យការវាយតម្លៃកាន់តែច្បាស់។"
   },
   "headline.moderate_generic": {
     "en": "Some warning signs are present, but more information is needed for a clear assessment.",
-    "km": "មានសញ្ញាព្រមានខ្លះ ប៉ុន្តែត្រូវការព័ត៌មានបន្ថែមដើម្បីវាយតម្លៃឱ្យច្បាស់លាស់។"
+    "km": "មានសញ្ញាព្រមានខ្លះ ប៉ុន្តែត្រូវការព័ត៌មានបន្ថែម ដើម្បីវាយតម្លៃឱ្យបានច្បាស់។"
   },
   "headline.risk_only": {
     "en": "{r_count} risk factor(s) identified, but no active symptoms. Routine screening recommended.",
-    "km": "រកឃើញកត្តាប្រឈម {r_count} ប៉ុន្តែគ្មានអាការៈសកម្មទេ។ គួរពិនិត្យជាប្រចាំ។"
+    "km": "រកឃើញកត្តាហានិភ័យ {r_count} ប៉ុន្តែមិនមានរោគសញ្ញាបច្ចុប្បន្នទេ។ គួរពិនិត្យរកជំងឺទឹកនោមផ្អែមជាប្រចាំ។"
   },
   "headline.weak_symptoms": {
     "en": "A few symptoms were reported but the overall signal is weak. Keep monitoring and consider a check-up.",
-    "km": "មានអាការៈខ្លះបានរាយការណ៍ ប៉ុន្តែសញ្ញាទូទៅមិនខ្លាំងទេ។ សូមតាមដានបន្ត ហើយពិចារណាធ្វើការពិនិត្យសុខភាព។"
+    "km": "មានរោគសញ្ញាខ្លះ ប៉ុន្តែមិនទាន់មានសញ្ញាច្បាស់នៃជំងឺទឹកនោមផ្អែមទេ។ សូមបន្តតាមដាន និងពិចារណាទៅពិនិត្យសុខភាព។"
   },
   "headline.gestational": {
     "en": "Pregnancy-related symptoms detected — glucose testing with your OB/GYN is the recommended next step.",
-    "km": "រកឃើញអាការៈទាក់ទងនឹងការមានផ្ទៃពោះ — ជំហានបន្ទាប់គួរពិនិត្យស្ករឈាមជាមួយវេជ្ជបណ្ឌិតស្ត្រី។"
+    "km": "មានរោគសញ្ញាក្នុងពេលមានផ្ទៃពោះ។ គួរទៅជួបគ្រូពេទ្យផ្នែកសម្ភព និងរោគស្ត្រី ដើម្បីធ្វើតេស្តជាតិស្ករក្នុងឈាម។"
   },
   "headline.type1": {
     "en": "Rapid-onset symptoms in a younger patient suggest a Type 1 pattern — seek evaluation soon.",
-    "km": "អាការៈវិវត្តរហ័សក្នុងអ្នកជំងឺវ័យក្មេងបង្ហាញទម្រង់ប្រភេទទី ១ — សូមទៅពិនិត្យឱ្យបានឆាប់។"
+    "km": "រោគសញ្ញាដែលកើតឡើងលឿនលើអ្នកជំងឺវ័យក្មេង អាចស្របនឹងជំងឺទឹកនោមផ្អែមប្រភេទទី ១។ សូមទៅពិនិត្យឱ្យបានឆាប់។"
   },
   "headline.very_low": {
     "en": "Very little diabetes evidence was found in this assessment.",
-    "km": "រកឃើញភស្តុតាងទឹកនោមផ្អែមតិចតួចណាស់ក្នុងការវាយតម្លៃនេះ។"
+    "km": "ការវាយតម្លៃនេះរកឃើញសញ្ញាតិចតួចនៃជំងឺទឹកនោមផ្អែម។"
   },
   "headline.generic": {
     "en": "Screening confidence stands at {certainty_percent}% based on the data you provided.",
-    "km": "ទំនុកចិត្តនៃការពិនិត្យជាដំបូងស្ថិតនៅ {certainty_percent}% ផ្អែកតាមទិន្នន័យដែលអ្នកបានផ្តល់។"
+    "km": "ដោយផ្អែកលើព័ត៌មានដែលអ្នកបានផ្ដល់ លទ្ធផលពិនិត្យបឋមមានកម្រិតភាពជឿជាក់ {certainty_percent}%។"
   },
   "conf.reason.rules": {
     "en": "Confidence score is calculated from {support_count} matched diagnosis rule{s}",

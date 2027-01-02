@@ -13,7 +13,7 @@
   },
   "Severely elevated HbA1c. Consider early insulin therapy and urgent endocrine referral. Evaluate for DKA risk factors.": {
     "en": "Your average blood sugar (HbA1c) is severely elevated. See a doctor urgently — treatment and a safety plan should start now.",
-    "km": "ស្ករមធ្យមក្នុងឈាម (HbA1c) របស់អ្នកខ្ពស់ខ្លាំង។ ជួបគ្រូពេទ្យបន្ទាន់ — ការព្យាបាល និងផែនការសុវត្ថិភាពគួរចាប់ផ្តើមឥឡូវនេះ។"
+    "km": "លទ្ធផល HbA1c ដែលបង្ហាញពីជាតិស្ករមធ្យមក្នុងឈាមរបស់អ្នក ខ្ពស់ខ្លាំង។ សូមទៅជួបគ្រូពេទ្យជាបន្ទាន់ ដើម្បីចាប់ផ្ដើមព្យាបាល និងរៀបចំផែនការថែទាំដោយសុវត្ថិភាព។"
   },
   "High risk of diabetes progression. Enroll in a structured lifestyle intervention program (target: ≥7% weight loss and ≥150 min/week moderate physical activity). Consider metformin for chemoprevention (especially if BMI ≥35 or age <60).": {
     "en": "High risk of progressing to type 2 diabetes. Losing about 7% of body weight, 150 minutes of activity a week, and a prevention talk with your doctor dramatically cut the risk.",
@@ -21,15 +21,15 @@
   },
   "Possible diabetic ketoacidosis detected. Go to emergency care immediately. Do NOT delay. Blood ketone measurement, arterial blood gas, and IV fluids are likely needed.": {
     "en": "Signs of diabetic ketoacidosis (DKA) — a medical emergency. Go to emergency care now; do not wait for test results.",
-    "km": "សញ្ញានៃវិបត្តិអាស៊ីតកើនឡើងក្នុងឈាម (DKA) — ជាស្ថានភាពអាសន្នវេជ្ជសាស្ត្រ។ សូមទៅកាន់ផ្នែកសង្គ្រោះបន្ទាន់ឥឡូវនេះ ដោយកុំរង់ចាំលទ្ធផលតេស្តឡើយ។"
+    "km": "មានសញ្ញានៃវិបត្តិអាស៊ីតកេតូនក្នុងឈាម (DKA) ដែលត្រូវការសង្គ្រោះបន្ទាន់។ សូមទៅផ្នែកសង្គ្រោះបន្ទាន់ភ្លាម កុំរង់ចាំលទ្ធផលតេស្ត។"
   },
   "Treat hypoglycemia with the 15/15 rule: take 15 g of fast-acting carbohydrate, wait 15 minutes, recheck glucose. Review diabetes medications with your doctor. If receiving insulin or sulfonylurea, dose adjustment may be needed.": {
     "en": "You had a low blood sugar episode. Use the 15/15 rule: 15 g of fast sugar, wait 15 minutes, recheck. Ask your doctor if any medication doses need adjusting.",
-    "km": "អ្នកមានភាពស្ករទាបម្តង។ ប្រើច្បាប់ 15/15៖ ស្ករលឿន 15 ក្រាម រង់ចាំ 15 នាទី វាស់ម្តងទៀត។ សួរគ្រូពេទ្យថាតើត្រូវកែកម្រិតថ្នាំអត់។"
+    "km": "អ្នកបានមានអាការៈជាតិស្ករក្នុងឈាមទាប។ អនុវត្តវិធី ១៥/១៥៖ ទទួលទានកាបូអ៊ីដ្រាតដែលរាងកាយស្រូបបានលឿន ១៥ ក្រាម រង់ចាំ ១៥ នាទី រួចវាស់ជាតិស្ករម្ដងទៀត។ សូមពិគ្រោះជាមួយគ្រូពេទ្យថាតើត្រូវកែសម្រួលកម្រិតថ្នាំឬទេ។"
   },
   "Prediabetes detected. Recommendations: (1) Aim for ≥7% body weight loss through dietary changes. (2) Engage in ≥150 minutes per week of moderate-intensity physical activity. (3) Repeat HbA1c and fasting glucose in 3–6 months. (4) Consider referral to a Diabetes Prevention Program (DPP).": {
     "en": "Prediabetes — a warning stage you can reverse. Lose about 7% of body weight, move 150 minutes a week, cut sugary drinks, and re-test in 3–6 months.",
-    "km": "មុនទឹកនោមផ្អែម — ដំណាក់កាលព្រមានដែលអ្នកអាចត្រឡប់វិញបាន។ បន្ថយទម្ងន់ប្រហែល 7% ហាត់ប្រាណ 150 នាទី/សប្តាហ៍ កាត់បន្ថយភេសជ្ជៈមានស្ករ ហើយតេស្តម្តងទៀតក្នុង 3–6 ខែ។"
+    "km": "មុនកើតជំងឺទឹកនោមផ្អែម — ដំណាក់កាលព្រមានដែលអ្នកអាចត្រឡប់វិញបាន។ បន្ថយទម្ងន់ប្រហែល 7% ហាត់ប្រាណ 150 នាទី/សប្តាហ៍ កាត់បន្ថយភេសជ្ជៈមានស្ករ ហើយតេស្តម្តងទៀតក្នុង 3–6 ខែ។"
   },
   "Diabetes diagnostic criteria met. Schedule clinical evaluation including: (1) Confirmatory lab test if single abnormal result. (2) HbA1c target goal setting. (3) Retinal and foot examination. (4) Lipid panel and blood pressure assessment. (5) Diabetes self-management education and support (DSMES).": {
     "en": "Your results meet the diabetes criteria. Book a clinic visit within 1–2 weeks to confirm, set targets and start treatment.",
@@ -37,7 +37,7 @@
   },
   "Assessment lacks laboratory data. A definitive diabetes diagnosis requires at least one of: (1) Fasting plasma glucose (≥8h fast). (2) HbA1c (NGSP-certified lab). (3) 75-g oral glucose tolerance test (2-hour value). Complete these tests to improve assessment reliability.": {
     "en": "No blood test yet — that is fine for a first screening. A simple fasting glucose or HbA1c test at any lab will make the result far more certain.",
-    "km": "មិនទាន់មានតេស្តឈាមទេ — មិនអីទេសម្រាប់ការរុករកដំបូង។ តេស្តស្ករពេលតមអាហារ ឬ HbA1c សាមញ្ញនៅ Lab ណាមួយ នឹងធ្វើអោយលទ្ធផលច្បាស់លាស់ជាងខ្លាំង។"
+    "km": "អ្នកអាចពិនិត្យបឋមបាន ទោះមិនទាន់មានលទ្ធផលតេស្តឈាមក៏ដោយ។ តេស្តជាតិស្ករក្នុងឈាមពេលតមអាហារ ឬតេស្ត HbA1c នៅមន្ទីរពិសោធន៍ អាចជួយឱ្យលទ្ធផលកាន់តែច្បាស់។"
   },
   "Type 2 diabetes risk factors identified. ADA recommends: (1) Routine diabetes screening every 3 years. (2) If prediabetes, repeat testing every 1–2 years. (3) Maintain healthy weight (BMI <25). (4) Exercise ≥150 min/week. (5) Follow a balanced diet rich in whole grains, vegetables, and lean proteins.": {
     "en": "You carry type 2 risk factors. Keep a healthy weight, move 150 minutes a week, eat more whole foods, and screen every 1–3 years.",
@@ -45,7 +45,7 @@
   },
   "Obesity identified (BMI ≥30). Weight management recommendations: (1) Target initial weight loss of 5–10% of body weight. (2) Caloric deficit through reduced portions and healthier food choices. (3) At least 150 minutes per week of moderate-intensity exercise. (4) Consider referral to dietitian or weight management program. (5) Screen for obstructive sleep apnea and metabolic syndrome.": {
     "en": "Weight is the biggest lever you control — a 5–10% loss lowers sugar, blood pressure and cholesterol together. A dietitian can help you build the plan.",
-    "km": "ទម្ងន់គឺជាកត្តាធំបំផុតដែលអ្នកគ្រប់គ្រងបាន — បន្ថយ 5–10% ធ្វើអោយស្ករ សម្ពាធឈាម និងខ្លាញ់ទាបទៅដូចគ្នា។ អ្នកជំនាញអាហារូបត្ថម្ភជួយបង្កើតផែនការអោយអ្នកបាន។"
+    "km": "ទម្ងន់គឺជាកត្តាធំបំផុតដែលអ្នកគ្រប់គ្រងបាន — បន្ថយ 5–10% ធ្វើឱ្យស្ករ សម្ពាធឈាម និងខ្លាញ់ទាបទៅដូចគ្នា។ អ្នកជំនាញអាហារូបត្ថម្ភជួយបង្កើតផែនការអោយអ្នកបាន។"
   },
   "Diabetes confirmed by dual criteria. Comprehensive management plan: (1) Set individualized HbA1c target (generally <7% for most adults). (2) Initiate metformin as first-line therapy unless contraindicated. (3) Retinal screening within 5 years of diagnosis for T2D (at diagnosis for T1D). (4) Annual foot exam. (5) Lipid panel and statin therapy if indicated. (6) Blood pressure target <130/80 mmHg. (7) Diabetes self-management education. (8) Psychological well-being assessment.": {
     "en": "Diabetes is confirmed by two matching tests. Book your doctor within 1–2 weeks: sugar targets, metformin first (usually), plus eye and foot checks.",
@@ -93,7 +93,7 @@
   },
   "PCOS + prediabetes: Accelerated diabetes risk. Recommend: (1) Metformin therapy (addresses both PCOS and diabetes prevention). (2) Weight management. (3) HbA1c monitoring every 6 months. (4) Endocrine referral for comprehensive PCOS management.": {
     "en": "PCOS with prediabetes speeds up diabetes risk. Metformin helps both; recheck HbA1c every 6 months and ask for a PCOS care plan.",
-    "km": "PCOS រួមជាមួយមុនទឹកនោមផ្អែម ធ្វើអោយហានិភ័យលឿនជាង។ ថ្នាំ Metformin ជួយទាំងពីរ។ ពិនិត្យ HbA1c រៀងរាល់ 6 ខែ ហើយសុំផែនការថែទាំ PCOS។"
+    "km": "PCOS រួមជាមួយមុនកើតជំងឺទឹកនោមផ្អែម ធ្វើឱ្យហានិភ័យលឿនជាង។ ថ្នាំ Metformin ជួយទាំងពីរ។ ពិនិត្យ HbA1c រៀងរាល់ 6 ខែ ហើយសុំផែនការថែទាំ PCOS។"
   },
   "Hidden diabetes pattern detected (tingling + frequent infections + fatigue). This combination suggests possible longstanding undiagnosed diabetes. Priority: Obtain HbA1c, fasting glucose, and complete blood count. Schedule comprehensive foot and neurological exam.": {
     "en": "Tingling, infections and fatigue together can hide long-standing high sugar. Get HbA1c, fasting glucose and a basic check-up soon.",
@@ -117,7 +117,7 @@
   },
   "Prediabetes with classic diabetes symptoms detected. This combination suggests faster progression risk. Recommendations: (1) Repeat fasting glucose and HbA1c in 1–3 months (not 6 months). (2) Begin intensive lifestyle intervention immediately. (3) Discuss metformin with your doctor. (4) Monitor symptoms closely.": {
     "en": "Prediabetes plus symptoms means faster progression risk. Re-test in 1–3 months instead of 6, and start lifestyle changes now.",
-    "km": "មុនទឹកនោមផ្អែមរួមជាមួយរោគសញ្ញា មានន័យថាហានិភ័យវិវត្តលឿន។ តេស្តម្តងទៀតក្នុង 1–3 ខែ (មិនមែន 6 ខែ) ហើយចាប់ផ្តើមផ្លាស់ប្តូរទម្លាប់ជីវិតឥឡូវនេះ។"
+    "km": "មុនកើតជំងឺទឹកនោមផ្អែមរួមជាមួយរោគសញ្ញា មានន័យថាហានិភ័យវិវត្តលឿន។ តេស្តម្តងទៀតក្នុង 1–3 ខែ (មិនមែន 6 ខែ) ហើយចាប់ផ្តើមផ្លាស់ប្តូរទម្លាប់ជីវិតឥឡូវនេះ។"
   },
   "Diabetes confirmed by all three diagnostic criteria (FPG, HbA1c, OGTT). Immediate action: (1) Schedule endocrinology or primary care appointment within 1-2 weeks. (2) Begin diabetes self-management education. (3) Comprehensive screening for complications (eyes, feet, kidneys, cardiovascular). (4) Treatment initiation based on clinical presentation.": {
     "en": "All three lab criteria confirm diabetes. Book a clinic visit within 1–2 weeks to start treatment and complication screening.",
@@ -129,7 +129,7 @@
   },
   "Your fasting glucose is in the high-normal range (95-99 mg/dL). While technically normal, this is approaching the prediabetes threshold. Proactive steps: (1) Adopt a low-glycemic diet. (2) Regular physical activity. (3) Re-test in 6-12 months to track trends.": {
     "en": "Your fasting glucose is in the upper-normal range (95–99) — close to the prediabetes line. A lower-sugar diet, regular movement, and a re-test in 6–12 months will track the trend.",
-    "km": "ស្ករពេលតមអាហាររបស់អ្នកនៅកម្រិតធម្មតាផ្នែកខ្ពស់ (95–99) — ជិតបន្ទាត់មុនទឹកនោមផ្អែម។ អាហារតិចស្ករ ហាត់ប្រាណជាប្រចាំ ហើយតេស្តម្តងទៀតក្នុង 6–12 ខែ ដើម្បីតាមដានទិសដៅ។"
+    "km": "ស្ករពេលតមអាហាររបស់អ្នកនៅកម្រិតធម្មតាផ្នែកខ្ពស់ (95–99) — ជិតបន្ទាត់មុនកើតជំងឺទឹកនោមផ្អែម។ អាហារតិចស្ករ ហាត់ប្រាណជាប្រចាំ ហើយតេស្តម្តងទៀតក្នុង 6–12 ខែ ដើម្បីតាមដានទិសដៅ។"
   },
   "OGTT result combined with classic symptoms strongly indicates diabetes. Please schedule a comprehensive diabetes evaluation within 1-2 weeks. Treatment initiation should not be delayed.": {
     "en": "The glucose test plus classic symptoms strongly indicates diabetes. Book a full diabetes evaluation within 1–2 weeks — treatment should not wait.",
@@ -141,11 +141,11 @@
   },
   "Pregnancy detected. Screen for gestational diabetes with a 75g OGTT (ideally between weeks 24-28; earlier if risk factors such as prior GDM, obesity, or family history are present). Pregnancy glucose thresholds are stricter: fasting >= 92 mg/dL, 1h >= 180 mg/dL, or 2h >= 153 mg/dL on OGTT indicates GDM (IADPSG criteria).": {
     "en": "Pregnancy detected. Gestational diabetes screening with a 75 g OGTT is advised — ideally between weeks 24–28, earlier if you have risk factors.",
-    "km": "រកឃើញថាមានផ្ទៃពោះ។ គួរធ្វើតេស្តរុករកទឹកនោមផ្អែមពេលមានផ្ទៃពោះដោយ OGTT 75 ក្រាម — ល្អបំផុតចន្លោះសប្តាហ៍ 24–28 ឬមុននោះបើមានកត្តាហានិភ័យ។"
+    "km": "រកឃើញថាមានផ្ទៃពោះ។ គួរធ្វើតេស្តពិនិត្យរកជំងឺទឹកនោមផ្អែមពេលមានផ្ទៃពោះដោយ OGTT 75 ក្រាម — ល្អបំផុតចន្លោះសប្តាហ៍ 24–28 ឬមុននោះបើមានកត្តាហានិភ័យ។"
   },
   "Fasting glucose meets pregnancy thresholds for gestational diabetes (>= 92 mg/dL per IADPSG). Schedule obstetric review within 1 week. Management starts with diet and glucose monitoring; insulin if targets are not met. Untreated GDM increases risks of macrosomia, pre-eclampsia, and neonatal hypoglycemia.": {
     "en": "Your fasting glucose crosses the stricter pregnancy threshold. See your obstetric team within 1 week — diet and glucose monitoring come first, insulin only if needed.",
-    "km": "ស្ករពេលតមអាហាររបស់អ្នកកន្លងកម្រិតច្បាស់ពេលមានផ្ទៃពោះ។ ជួបពេទ្យស្ត្រីក្នុង 1 សប្តាហ៍ — ចាប់អាហារូបត្ថម្ភ និងតាមដានស្ករមុនគេ ប្រើអ៊ីនស៊ុលីនតែបើចាំបាច់។"
+    "km": "ស្ករពេលតមអាហាររបស់អ្នកកន្លងកម្រិតច្បាស់ពេលមានផ្ទៃពោះ។ ជួបពេទ្យស្ត្រីក្នុង 1 សប្តាហ៍ — ចាប់អាហារូបត្ថម្ភ និងតាមដានស្ករមុនគេ ប្រើអាំងស៊ុយលីនតែបើចាំបាច់។"
   },
   "OGTT result meets pregnancy thresholds for gestational diabetes (2h >= 153 mg/dL per IADPSG). Schedule obstetric review within 1 week for confirmation and a management plan.": {
     "en": "Your OGTT crosses the pregnancy threshold for gestational diabetes. See your obstetric team within 1 week to confirm and plan.",
@@ -169,7 +169,7 @@
   },
   "Ketosis signs with high blood glucose can indicate DKA. Seek emergency care now — do not wait for lab confirmation.": {
     "en": "Ketone signs with high blood sugar can mean DKA. Seek emergency care now — do not wait for lab confirmation.",
-    "km": "សញ្ញាគីតូនជាមួយស្ករខ្ពស់ អាចមានន័យថា DKA។ ទៅព្យាបាលបន្ទាន់ឥឡូវនេះ — កុំរង់ចាំលទ្ធផល Lab ដាច់ខាត។"
+    "km": "សញ្ញាកេតូនជាមួយស្ករខ្ពស់ អាចមានន័យថា DKA។ ទៅព្យាបាលបន្ទាន់ឥឡូវនេះ — កុំរង់ចាំលទ្ធផលតេស្ត ដាច់ខាត។"
   },
   "Lean body habitus with catabolic weight loss is atypical for Type 2. Ask the clinician about autoantibody (GAD) and C-peptide testing to distinguish Type 1 / LADA.": {
     "en": "A lean body with rapid weight loss is unusual for type 2. Ask about GAD-antibody and C-peptide tests — they separate type 1/LADA from type 2.",
@@ -193,11 +193,11 @@
   },
   "Your results fall in the prediabetes range. This is an important window for prevention. Evidence-based recommendations: (1) Aim for ≥7% body weight loss through diet and exercise. (2) At least 150 minutes per week of moderate physical activity (e.g., brisk walking). (3) Limit refined carbohydrates and added sugars. (4) Repeat HbA1c and fasting glucose in 3–6 months. (5) Consider enrollment in a Diabetes Prevention Program (DPP).": {
     "en": "Prediabetes — a warning stage you can reverse. Lose about 7% of body weight, move 150 minutes a week, cut sugary drinks, and re-test in 3–6 months.",
-    "km": "មុនទឹកនោមផ្អែម — ដំណាក់កាលព្រមានដែលអ្នកអាចត្រឡប់វិញបាន។ បន្ថយទម្ងន់ប្រហែល 7% ហាត់ប្រាណ 150 នាទី/សប្តាហ៍ កាត់បន្ថយភេសជ្ជៈមានស្ករ ហើយតេស្តម្តងទៀតក្នុង 3–6 ខែ។"
+    "km": "មុនកើតជំងឺទឹកនោមផ្អែម — ដំណាក់កាលព្រមានដែលអ្នកអាចត្រឡប់វិញបាន។ បន្ថយទម្ងន់ប្រហែល 7% ហាត់ប្រាណ 150 នាទី/សប្តាហ៍ កាត់បន្ថយភេសជ្ជៈមានស្ករ ហើយតេស្តម្តងទៀតក្នុង 3–6 ខែ។"
   },
   "You have prediabetes combined with additional risk factors, putting you at high risk for progression to diabetes. Intensive intervention recommended: (1) Structured lifestyle modification program. (2) Target ≥7% weight loss. (3) ≥150 min/week moderate exercise. (4) Discuss metformin with your doctor for chemoprevention (especially if BMI ≥35 or age <60). (5) Repeat testing every 6 months.": {
     "en": "Prediabetes with extra risk factors — act now: structured lifestyle change, ask your doctor about metformin, and re-check every 6 months.",
-    "km": "មុនទឹកនោមផ្អែមជាមួយកត្តាហានិភ័យបន្ថែម — ដំណើរការឥឡូវនេះ៖ ផ្លាស់ប្តូរទម្លាប់ជីវិតជាប្រព័ន្ធ សួរគ្រូពេទ្យអំពីថ្នាំ Metformin ហើយពិនិត្យរៀងរាល់ 6 ខែ។"
+    "km": "មុនកើតជំងឺទឹកនោមផ្អែមជាមួយកត្តាហានិភ័យបន្ថែម — ដំណើរការឥឡូវនេះ៖ ផ្លាស់ប្តូរទម្លាប់ជីវិតជាប្រព័ន្ធ សួរគ្រូពេទ្យអំពីថ្នាំ Metformin ហើយពិនិត្យរៀងរាល់ 6 ខែ។"
   },
   "You have classic diabetes symptoms (increased urination, excessive thirst, unexplained weight loss). These warrant urgent laboratory testing: (1) Fasting plasma glucose. (2) HbA1c. (3) Random plasma glucose if fasting not possible. Please see a healthcare provider within 1 week.": {
     "en": "Your symptoms are the classic diabetes signs, but a blood test is still needed to confirm. Book one this week — it takes minutes.",
@@ -241,7 +241,7 @@
   },
   "NOTE_NO_LABS_COMPLETENESS": {
     "en": "No blood test yet — that is OK for a screening. Your answers already give a useful signal; a simple fasting glucose or HbA1c test anytime will sharpen it.",
-    "km": "មិនទាន់មានតេស្តឈាមទេ — មិនអីទេសម្រាប់ការរុករក។ ចម្លើយរបស់អ្នកផ្តល់សញ្ញាមានប្រយោជន៍រួចហើយ។ តេស្តស្ករពេលតមអាហារ ឬ HbA1c សាមញ្ញនៅពេលណាមួយនឹងធ្វើអោយលទ្ធផលច្បាស់ជាង។"
+    "km": "មិនទាន់មានតេស្តឈាមទេ — មិនអីទេសម្រាប់ការពិនិត្យបឋម។ ចម្លើយរបស់អ្នកផ្តល់សញ្ញាមានប្រយោជន៍រួចហើយ។ តេស្តស្ករពេលតមអាហារ ឬ HbA1c សាមញ្ញនៅពេលណាមួយនឹងធ្វើឱ្យលទ្ធផលច្បាស់ជាង។"
   },
   "NOTE_URGENT_SAFETY": {
     "en": "Seek urgent in-person medical care now. If symptoms are severe or getting worse, go straight to emergency care.",

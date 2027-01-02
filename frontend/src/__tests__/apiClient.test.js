@@ -1,7 +1,8 @@
 // @vitest-environment jsdom
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import axios from 'axios'
-import api, { AUTH_EXPIRED_EVENT, setAuthTokens } from '@/api/client'
+import { loadLanguage } from '@/lib/i18n'
+import api, { AUTH_EXPIRED_EVENT, getApiErrorMessage, setAuthTokens } from '@/api/client'
 
 // A fake network: each call is answered by the handler for its URL.
 let handlers
@@ -145,4 +146,24 @@ it('does not refresh or replay a rejected Google sign-in with a single-use chall
   await expect(api.post('/auth/google', { turnstile_token: 'one-use' })).rejects.toThrow('HTTP 401')
   expect(refresh).not.toHaveBeenCalled()
   expect(google).toHaveBeenCalledTimes(1)
+})
+
+it('localizes authentication and network failures for Khmer users', async () => {
+  await loadLanguage('km')
+  const root = document.documentElement
+  const previous = root.lang
+  const invalid = { response: { data: { error: { message: 'Invalid credentials.' } } } }
+  try {
+    root.lang = 'km'
+    expect(getApiErrorMessage(invalid)).toBe('អ៊ីមែល ឬពាក្យសម្ងាត់មិនត្រឹមត្រូវទេ។')
+    expect(getApiErrorMessage({ code: 'ECONNABORTED' })).toMatch(/ព្យាយាមម្ដងទៀត/)
+    expect(getApiErrorMessage({ request: {} })).toMatch(/អ៊ីនធឺណិត/)
+    expect(getApiErrorMessage({ response: { data: { error: { code: 'unknown' } } } }, 'សូមព្យាយាមម្ដងទៀត។'))
+      .toBe('សូមព្យាយាមម្ដងទៀត។')
+
+    root.lang = 'en'
+    expect(getApiErrorMessage(invalid)).toBe('Invalid credentials.')
+  } finally {
+    root.lang = previous
+  }
 })

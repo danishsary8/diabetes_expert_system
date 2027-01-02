@@ -35,7 +35,7 @@ export const DIABETES_TYPES = [
     description:
       'A chronic metabolic condition characterized by insulin resistance and relative insulin deficiency. The pancreas produces insulin, but the body’s cells cannot utilize it effectively, causing blood glucose levels to rise gradually over time.',
     descriptionKm:
-      'ស្ថានភាពមេតាបូលីកយូរអង្វែងដែលកំណត់ដោយភាពស៊ាំនឹងអាំងស៊ុយលីន និងកង្វះអាំងស៊ុយលីន។ លំពែងផលិតអាំងស៊ុយលីន ប៉ុន្តែកោសិការាងកាយមិនអាចប្រើប្រាស់វាឱ្យមានប្រសិទ្ធភាព ដែលធ្វើឱ្យកម្រិតជាតិស្ករក្នុងឈាមកើនឡើងបន្តិចម្តងៗ។',
+      'ជំងឺរ៉ាំរ៉ៃដែលកើតឡើងនៅពេលរាងកាយឆ្លើយតបនឹងអាំងស៊ុយលីនមិនសូវល្អ ហើយអាំងស៊ុយលីនដែលលំពែងផលិតក៏មិនគ្រប់គ្រាន់តាមតម្រូវការ។ ដូច្នេះ ជាតិស្ករក្នុងឈាមកើនឡើងបន្តិចម្ដងៗ។',
     onset: 'Gradual / Adult onset (commonly age 40+, but increasingly diagnosed in younger adults and teens).',
     onsetKm: 'កើតឡើងយឺតៗ / ច្រើនកើតលើមនុស្សពេញវ័យ (អាយុ ៤០ ឡើង ប៉ុន្តែកំពុងកើនឡើងលើយុវវ័យ)។',
     reversibility: 'Manageable and often put into remission through sustained weight loss, dietary modifications, and physical activity.',
@@ -80,7 +80,7 @@ export const DIABETES_TYPES = [
     name: 'Type 1 Diabetes',
     nameKm: 'ជំងឺទឹកនោមផ្អែមប្រភេទទី ១',
     badge: 'Autoimmune (~5-10%)',
-    badgeKm: 'អូតូអុីម៊ុន (~៥-១០%)',
+    badgeKm: 'ភាពស៊ាំវាយប្រហារកោសិកាខ្លួនឯង (ប្រហែល ៥–១០%)',
     tone: 'rose',
     gradient: 'from-rose-600 via-red-600 to-amber-700',
     accentBg: 'bg-rose-50 dark:bg-rose-950/40',
@@ -89,7 +89,7 @@ export const DIABETES_TYPES = [
     description:
       'An autoimmune disease in which the immune system mistakenly attacks and destroys the insulin-producing beta cells in the pancreas. People with Type 1 produce little to no insulin and require lifelong daily insulin therapy to survive.',
     descriptionKm:
-      'ជំងឺអូតូអុីម៊ុន ដែលប្រព័ន្ធភាពស៊ាំច្រឡំទៅបំផ្លាញកោសិកាបេតាផលិតអាំងស៊ុយលីនក្នុងលំពែង។ អ្នកជំងឺប្រភេទទី ១ ផលិតអាំងស៊ុយលីនបានតិចតួច ឬគ្មានទាល់តែសោះ ហើយត្រូវការចាក់អាំងស៊ុយលីនរាល់ថ្ងៃដើម្បីរស់។',
+      'ជំងឺនេះកើតឡើងនៅពេលប្រព័ន្ធភាពស៊ាំច្រឡំបំផ្លាញកោសិកានៅក្នុងលំពែងដែលផលិតអាំងស៊ុយលីន។ រាងកាយផលិតអាំងស៊ុយលីនបានតិចតួច ឬមិនផលិតសោះ។ អ្នកជំងឺត្រូវប្រើអាំងស៊ុយលីនរៀងរាល់ថ្ងៃពេញមួយជីវិត។',
     onset: 'Rapid onset over weeks or months. Most frequently diagnosed in children, adolescents, and young adults, though can occur at any age.',
     onsetKm: 'កើតឡើងលឿនក្នុងរយៈពេលប៉ុន្មានសប្តាហ៍ ឬខែ។ ភាគច្រើនរកឃើញលើកុមារ និងយុវជន ទោះជាអាចកើតលើគ្រប់វ័យក៏ដោយ។',
     reversibility: 'Cannot currently be prevented or reversed. Requires daily exogenous insulin management.',
@@ -129,9 +129,9 @@ export const DIABETES_TYPES = [
     id: 'prediabetes',
     code: 'PRE',
     name: 'Prediabetes',
-    nameKm: 'កម្រិតមុនជំងឺទឹកនោមផ្អែម (Prediabetes)',
+    nameKm: 'ស្ថានភាពមុនកើតជំងឺទឹកនោមផ្អែម',
     badge: 'Reversible Window',
-    badgeKm: 'ដំណាក់កាលអាចបញ្ច្រាសបាន',
+    badgeKm: 'ដំណាក់កាលដែលអាចប្រសើរឡើង',
     tone: 'amber',
     gradient: 'from-amber-500 via-orange-500 to-amber-700',
     accentBg: 'bg-amber-50 dark:bg-amber-950/40',
@@ -140,11 +140,11 @@ export const DIABETES_TYPES = [
     description:
       'A crucial warning stage where blood glucose levels are higher than normal, but not yet high enough to meet the clinical threshold for Type 2 diabetes. Without intervention, prediabetes frequently progresses to Type 2 diabetes within 3 to 5 years.',
     descriptionKm:
-      'ដំណាក់កាលព្រមានដ៏សំខាន់មួយ ដែលកម្រិតជាតិស្ករក្នុងឈាមខ្ពស់ជាងធម្មតា ប៉ុន្តែមិនទាន់ដល់កម្រិតកំណត់នៃជំងឺទឹកនោមផ្អែមប្រភេទទី ២ នៅឡើយ។ បើគ្មានការកែប្រែទេ មុនទឹកនោមផ្អែមច្រើនតែវិវឌ្ឍទៅជាប្រភេទទី ២ ក្នុងរយៈពេល ៣ ទៅ ៥ ឆ្នាំ។',
+      'ជាតិស្ករក្នុងឈាមខ្ពស់ជាងធម្មតា ប៉ុន្តែមិនទាន់ដល់កម្រិតជំងឺទឹកនោមផ្អែមប្រភេទទី ២ ទេ។ បើមិនចាត់វិធានការទេ ស្ថានភាពនេះច្រើនតែវិវត្តទៅជាជំងឺទឹកនោមផ្អែមប្រភេទទី ២ ក្នុងរយៈពេល ៣ ដល់ ៥ ឆ្នាំ។',
     onset: 'Silent and asymptomatic in up to 80% of individuals. Identified primarily through laboratory screening.',
     onsetKm: 'ស្ងប់ស្ងាត់ និងគ្មានរោគសញ្ញាច្បាស់លាស់រហូតដល់ ៨០% នៃមនុស្ស។ រកឃើញជាចម្បងតាមរយៈការពិនិត្យឈាម។',
     reversibility: 'Highly reversible! Studies show that targeted lifestyle intervention reduces progression risk by up to 58%.',
-    reversibilityKm: 'អាចបញ្ច្រាសបានខ្ពស់! ការស្រាវជ្រាវបង្ហាញថា ការកែប្រែទម្លាប់រស់នៅអាចកាត់បន្ថយហានិភ័យបានរហូតដល់ ៥៨%។',
+    reversibilityKm: 'ស្ថានភាពនេះអាចប្រសើរឡើងវិញ។ ការស្រាវជ្រាវបង្ហាញថា ការកែទម្លាប់រស់នៅអាចកាត់បន្ថយហានិភ័យនៃការវិវត្តទៅជាជំងឺទឹកនោមផ្អែមបានរហូតដល់ ៥៨%។',
     biomarkers: [
       { label: 'Fasting Plasma Glucose (FPG)', value: '100 – 125 mg/dL (5.6 – 6.9 mmol/L)' },
       { label: 'Hemoglobin A1c (HbA1c)', value: '5.7% – 6.4%' },
@@ -195,7 +195,7 @@ export const DIABETES_TYPES = [
     description:
       'High blood sugar developed for the first time during pregnancy, usually diagnosed between 24 and 28 weeks. Hormones produced by the placenta impair insulin action, increasing maternal blood sugar which can affect fetal growth.',
     descriptionKm:
-      'ការកើនឡើងជាតិស្ករក្នុងឈាមលើកដំបូងអំឡុងពេលមានផ្ទៃពោះ ជាទូទៅរកឃើញនៅចន្លោះសប្តាហ៍ទី ២៤ ដល់ ២៨។ អ័រម៉ូនដែលផលិតដោយសុកធ្វើឱ្យរារាំងសកម្មភាពអាំងស៊ុយលីន ដែលអាចប៉ះពាល់ដល់ការលូតលាស់របស់ទារក។',
+      'ជាតិស្ករក្នុងឈាមឡើងខ្ពស់ជាលើកដំបូងអំឡុងពេលមានផ្ទៃពោះ។ ជាទូទៅ គេរកឃើញនៅសប្ដាហ៍ទី ២៤ ដល់ ២៨។ អ័រម៉ូនពីសុកធ្វើឱ្យអាំងស៊ុយលីនដំណើរការមិនសូវល្អ។ ជាតិស្ករក្នុងឈាមរបស់ម្ដាយដែលឡើងខ្ពស់ អាចប៉ះពាល់ដល់ការលូតលាស់របស់ទារក។',
     onset: 'Typically emerges in the 2nd or 3rd trimester and usually resolves after childbirth.',
     onsetKm: 'ច្រើនកើតឡើងនៅត្រីមាសទី ២ ឬទី ៣ និងជាធម្មតាស្រកចុះមកធម្មតាវិញក្រោយសម្រាល។',
     reversibility: 'Resolves after delivery, but substantially raises lifetime risk of maternal Type 2 diabetes by up to 50%.',
@@ -258,7 +258,7 @@ export const SYMPTOMS_DIRECTORY = [
     iconName: 'Droplets',
     accentColor: 'text-blue-600 dark:text-blue-400 bg-blue-50 dark:bg-blue-950/40 border-blue-200 dark:border-blue-800',
     shortSummary: 'Needing to pass urine more often than normal, especially waking multiple times at night.',
-    shortSummaryKm: 'ការបន្ទោរបង់ទឹកនោមញឹកញាប់ជាងធម្មតា ជាពិសេសក្រោកនោមច្រើនដងនៅពេលយប់។',
+    shortSummaryKm: 'នោមញឹកញាប់ជាងធម្មតា ជាពិសេសក្រោកនោមច្រើនដងនៅពេលយប់។',
     physiology:
       'When blood glucose is abnormally high, the kidneys filter out the excess glucose into urine. Glucose exerts an osmotic pull, drawing high volumes of water with it into the bladder, triggering frequent, large-volume urination.',
     physiologyKm:
@@ -326,7 +326,7 @@ export const SYMPTOMS_DIRECTORY = [
     physiology:
       'Even though there is an excess of glucose in the bloodstream, insulin resistance or lack of insulin prevents that glucose from entering the cells. The body’s cells are starved of energy and continuously signal the brain to eat more food.',
     physiologyKm:
-      'ទោះបីជាមានជាតិស្ករច្រើនក្នុងចរន្តឈាមក៏ដោយ ដោយសារខ្វះអាំងស៊ុយលីន ឬភាពស៊ាំនឹងអាំងស៊ុយលីន ជាតិស្ករមិនអាចចូលទៅក្នុងកោសិកាបានទេ។ កោសិកាស្រេកឃ្លានថាមពល ហើយបន្តផ្ញើសញ្ញាទៅខួរក្បាលឱ្យញ៉ាំបន្ថែម។',
+      'ទោះបីជាមានជាតិស្ករច្រើនក្នុងចរន្តឈាមក៏ដោយ ដោយសារខ្វះអាំងស៊ុយលីន ឬរាងកាយឆ្លើយតបនឹងអាំងស៊ុយលីនមិនសូវល្អ ជាតិស្ករមិនអាចចូលទៅក្នុងកោសិកាបានទេ។ កោសិកាស្រេកឃ្លានថាមពល ហើយបន្តផ្ញើសញ្ញាទៅខួរក្បាលឱ្យញ៉ាំបន្ថែម។',
     types: ['Type 1', 'Type 2'],
     careTips: [
       'Choose foods rich in dietary fiber and lean protein to promote true satiety.',
@@ -570,7 +570,7 @@ export const SYMPTOMS_DIRECTORY = [
     category: 'skin',
     urgency: 'routine',
     urgencyLabel: 'Insulin Resistance Marker',
-    urgencyLabelKm: 'សញ្ញានៃភាពស៊ាំនឹងអាំងស៊ុយលីន',
+    urgencyLabelKm: 'សញ្ញានៃរាងកាយឆ្លើយតបនឹងអាំងស៊ុយលីនមិនសូវល្អ',
     iconName: 'Contrast',
     accentColor: 'text-indigo-600 dark:text-indigo-400 bg-indigo-50 dark:bg-indigo-950/40 border-indigo-200 dark:border-indigo-800',
     shortSummary: 'Thickened, velvety dark pigmentation in skin folds, most commonly on the back of the neck, armpits, or groin.',
@@ -587,7 +587,7 @@ export const SYMPTOMS_DIRECTORY = [
     ],
     careTipsKm: [
       'កុំព្យាយាមខាត់ ឬដុសស្បែកខ្លាំងៗ — វាមិនមែនជាក្អែលទេ តែជាសញ្ញាមេតាបូលីកពីខាងក្នុង។',
-      'ការកាត់បន្ថយភាពស៊ាំនឹងអាំងស៊ុយលីន (សម្រកទម្ងន់ តមស្ករ) នឹងធ្វើឱ្យស្នាមទាំងនេះរលុបបាត់ទៅវិញដោយធម្មជាតិ។',
+      'ការកាត់បន្ថយរាងកាយឆ្លើយតបនឹងអាំងស៊ុយលីនមិនសូវល្អ (សម្រកទម្ងន់ តមស្ករ) នឹងធ្វើឱ្យស្នាមទាំងនេះរលុបបាត់ទៅវិញដោយធម្មជាតិ។',
       'សុំគ្រូពេទ្យពិនិត្យតេស្ត HbA1c និងជាតិស្ករពេលព្រឹក។',
     ],
     redFlags: 'Sudden, extensive appearance of dark velvety patches in someone without obesity should be medically investigated.',
