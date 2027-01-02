@@ -3350,8 +3350,12 @@
   "diabetesGuide": {
     "badge": "Clinical Knowledge Hub",
     "title": "Diabetes & Symptoms Guide",
-    "subtitle": "Learn how diabetes types differ, explore how symptoms arise in the body, and know when to seek clinical care.",
-    "searchPlaceholder": "Search symptoms, medical terms (e.g. Polydipsia), or keywords...",
+    "subtitle": "Learn about diabetes types, recognize symptoms, and know when to seek care.",
+    "searchPlaceholder": "Search symptoms, such as thirst",
+    "searchLabel": "Search symptoms",
+    "typeDetails": "Clinical details",
+    "symptomDetails": "Read about {{symptom}}",
+    "results": "{{count}} symptoms found",
     "tabs": {
       "types": "Types of Diabetes",
       "symptoms": "Symptoms Directory"
