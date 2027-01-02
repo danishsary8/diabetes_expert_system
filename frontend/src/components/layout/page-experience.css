@@ -129,3 +129,66 @@
   .experience-plan-illustration { display: block; }
   .experience-plan-copy { max-width: 56%; }
 }
+
+.experience-screening--forest {
+  background: linear-gradient(115deg, #07372d, #0c5546);
+  border-color: #205e50;
+}
+
+.experience-screening--forest .experience-screening-headline,
+.experience-screening--forest .experience-screening-summary {
+  color: #fff;
+}
+
+.experience-screening--forest .experience-screening-label { color: #bde4d5; }
+
+.experience-screening-art {
+  display: none;
+  position: absolute;
+  inset: 0 0 0 auto;
+  width: 46%;
+  height: 100%;
+  object-fit: cover;
+  mask-image: linear-gradient(90deg, transparent, #000 36%);
+  pointer-events: none;
+}
+
+.experience-confidence summary { min-height: 44px; }
+
+.experience-plan-action {
+  display: inline-flex;
+  align-items: center;
+  gap: .55rem;
+  min-height: 44px;
+  max-width: 100%;
+  padding: .65rem 1.1rem;
+  border-radius: .8rem;
+  background: var(--experience-amber);
+  color: #192d24;
+  font-weight: 700;
+}
+
+.experience-plan-action:hover { background: #ffe0a0; }
+
+@media (min-width: 900px) {
+  .experience-screening-art { display: block; }
+  .experience-screening--forest .experience-screening-copy { max-width: 61%; }
+}
+
+@media (max-width: 480px) {
+  .experience-plan-action { width: 100%; justify-content: center; }
+}
+
+.experience-content .experience-screening--forest .patient-cta {
+  background: var(--experience-amber);
+  color: #192d24;
+  box-shadow: none;
+}
+
+.experience-content .experience-screening--forest .patient-cta:hover {
+  background: #ffe0a0;
+}
+
+.experience-content .experience-screening--forest .patient-cta:focus-visible {
+  outline-color: #fff1b8;
+}
