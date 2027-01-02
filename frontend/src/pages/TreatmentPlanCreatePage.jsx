@@ -465,11 +465,11 @@ export function TreatmentPlanCreatePage() {
             </h1>
             <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 px-2.5 py-0.5 text-xs font-bold text-emerald-700 border border-emerald-200/60 dark:bg-emerald-950/60 dark:text-emerald-300">
               <Stethoscope className="h-3.5 w-3.5" />
-              <span>Doctor / Knowledge Base Formulation</span>
+              <span>{t('treatmentWorkspace.clinician_form', "Doctor / Knowledge Base Formulation")}</span>
             </span>
           </div>
           <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1">
-            Formulate personalized clinical procedures, medication titration, and glycemic targets from expert knowledge base rules
+            {t('treatmentWorkspace.intro', "Formulate personalized clinical procedures, medication titration, and glycemic targets from expert knowledge base rules")}
           </p>
         </div>
 
@@ -479,7 +479,7 @@ export function TreatmentPlanCreatePage() {
             onClick={() => navigate('/treatment-plans')}
             className="rounded-xl border border-slate-200 bg-white px-4 py-2 text-xs font-semibold text-slate-700 shadow-2xs hover:bg-slate-50 transition dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200"
           >
-            Cancel
+            {t('treatmentWorkspace.cancel', "Cancel")}
           </button>
           <button
             type="submit"
@@ -488,7 +488,7 @@ export function TreatmentPlanCreatePage() {
             className="inline-flex items-center gap-2 rounded-xl bg-primary-600 px-4 py-2 text-xs font-semibold text-white shadow-sm hover:bg-primary-700 active:scale-[0.98] transition disabled:opacity-60 dark:bg-primary-500 dark:hover:bg-primary-600"
           >
             <Save className="h-4 w-4" />
-            <span>{saving ? 'Publishing…' : 'Save & Publish Plan'}</span>
+            <span>{saving ? t('treatmentWorkspace.publishing', "Publishing…") : t('treatmentWorkspace.publish', "Save & Publish Plan")}</span>
           </button>
         </div>
       </div>
@@ -506,15 +506,15 @@ export function TreatmentPlanCreatePage() {
               <div>
                 <div className="flex items-center gap-2">
                   <h2 className="text-sm font-bold text-slate-900 dark:text-slate-100">
-                    Knowledge Base Clinical Protocols
+                    {t('treatmentWorkspace.knowledge_protocols', "Knowledge Base Clinical Protocols")}
                   </h2>
                   <span className="inline-flex items-center gap-1 rounded-full bg-primary-100/80 px-2 py-0.5 text-[10px] font-bold text-primary-800 dark:bg-primary-900/60 dark:text-primary-300">
                     <Sparkles className="h-3 w-3" />
-                    <span>Expert Rules</span>
+                    <span>{t('treatmentWorkspace.expert_rules', "Expert Rules")}</span>
                   </span>
                 </div>
                 <p className="text-[11px] text-slate-500 dark:text-slate-400">
-                  Select an evidence-based clinical protocol from the Expert System Knowledge Base to auto-populate procedures and prescriptions.
+                  {t('treatmentWorkspace.protocol_help', "Select an evidence-based clinical protocol from the Expert System Knowledge Base to auto-populate procedures and prescriptions.")}
                 </p>
               </div>
             </div>
@@ -578,10 +578,10 @@ export function TreatmentPlanCreatePage() {
                 </span>
                 <div>
                   <h2 className="text-sm font-bold text-slate-900 dark:text-slate-100">
-                    Patient & Clinical Protocol Baseline
+                    {t('treatmentWorkspace.patient_protocol', "Patient & Clinical Protocol Baseline")}
                   </h2>
                   <p className="text-[11px] text-slate-400">
-                    Primary medical identity and attending clinician details
+                    {t('treatmentWorkspace.patient_protocol_help', "Primary medical identity and attending clinician details")}
                   </p>
                 </div>
               </div>
@@ -589,7 +589,7 @@ export function TreatmentPlanCreatePage() {
               <div className="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
                   <label htmlFor="plan-patient" className="text-xs font-bold text-slate-700 dark:text-slate-300 block mb-1">
-                    Patient *
+                    {t('treatmentWorkspace.patient_required', "Patient *")}
                   </label>
                   <input
                     type="search"
@@ -622,7 +622,7 @@ export function TreatmentPlanCreatePage() {
 
                 <div>
                   <label className="text-xs font-bold text-slate-700 dark:text-slate-300 block mb-1">
-                    Patient ID
+                    {t('treatmentWorkspace.patient_id', "Patient ID")}
                   </label>
                   <input
                     type="text"
@@ -634,7 +634,7 @@ export function TreatmentPlanCreatePage() {
 
                 <div>
                   <label className="text-xs font-bold text-slate-700 dark:text-slate-300 block mb-1">
-                    Treatment Protocol Name *
+                    {t('treatmentWorkspace.protocol_name_required', "Treatment Protocol Name *")}
                   </label>
                   <input
                     type="text"
@@ -648,7 +648,7 @@ export function TreatmentPlanCreatePage() {
 
                 <div>
                   <label className="text-xs font-bold text-slate-700 dark:text-slate-300 block mb-1">
-                    Clinical Diagnosis
+                    {t('treatmentWorkspace.clinical_diagnosis', "Clinical Diagnosis")}
                   </label>
                   <input
                     type="text"
@@ -661,7 +661,7 @@ export function TreatmentPlanCreatePage() {
 
                 <div>
                   <label className="text-xs font-bold text-slate-700 dark:text-slate-300 block mb-1">
-                    Attending Physician
+                    {t('treatmentWorkspace.attending_physician', "Attending Physician")}
                   </label>
                   <input
                     type="text"
@@ -680,10 +680,10 @@ export function TreatmentPlanCreatePage() {
                     onChange={(e) => setFormData({ ...formData, durationWeeks: e.target.value })}
                     className="w-full rounded-xl border border-slate-200/80 bg-slate-50/70 p-2.5 text-xs font-medium text-slate-800 focus:bg-white focus:outline-none focus:ring-1 focus:ring-primary-500 dark:border-slate-700 dark:bg-slate-800/60 dark:text-slate-100"
                   >
-                    <option value="4 Weeks">4 Weeks (Initial Stabilization)</option>
-                    <option value="8 Weeks">8 Weeks (Active Escalation)</option>
-                    <option value="12 Weeks">12 Weeks (Comprehensive Protocol)</option>
-                    <option value="24 Weeks">24 Weeks (Long-term Maintenance)</option>
+                    <option value="4 Weeks">{t('treatmentWorkspace.week4', "4 Weeks (Initial Stabilization)")}</option>
+                    <option value="8 Weeks">{t('treatmentWorkspace.week8', "8 Weeks (Active Escalation)")}</option>
+                    <option value="12 Weeks">{t('treatmentWorkspace.week12', "12 Weeks (Comprehensive Protocol)")}</option>
+                    <option value="24 Weeks">{t('treatmentWorkspace.week24', "24 Weeks (Long-term Maintenance)")}</option>
                   </select>
                 </div>
               </div>
@@ -697,10 +697,10 @@ export function TreatmentPlanCreatePage() {
                 </span>
                 <div>
                   <h2 className="text-sm font-bold text-slate-900 dark:text-slate-100">
-                    Clinical Target Thresholds
+                    {t('treatmentWorkspace.targets', "Clinical Target Thresholds")}
                   </h2>
                   <p className="text-[11px] text-slate-400">
-                    Fasting and glycosylated hemoglobin criteria
+                    {t('treatmentWorkspace.targets_help', "Fasting and glycosylated hemoglobin criteria")}
                   </p>
                 </div>
               </div>
@@ -708,7 +708,7 @@ export function TreatmentPlanCreatePage() {
               <div className="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div className="rounded-xl bg-slate-50/60 p-3.5 dark:bg-slate-800/40 border border-slate-100 dark:border-slate-800">
                   <label className="text-xs font-bold text-slate-700 dark:text-slate-300 block mb-1">
-                    Target Fasting Blood Glucose
+                    {t('treatmentWorkspace.target_fasting', "Target Fasting Blood Glucose")}
                   </label>
                   <input
                     type="text"
@@ -716,12 +716,12 @@ export function TreatmentPlanCreatePage() {
                     onChange={(e) => setFormData({ ...formData, targetGlucose: e.target.value })}
                     className="w-full rounded-xl border border-slate-200 bg-white p-2 text-xs font-bold text-slate-800 focus:outline-none focus:ring-1 focus:ring-primary-500 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100"
                   />
-                  <span className="text-[10px] text-slate-400 mt-1 block">Normal guideline: 80–130 mg/dL</span>
+                  <span className="text-[10px] text-slate-400 mt-1 block">{t('treatmentWorkspace.fasting_guideline', "Normal guideline: 80–130 mg/dL")}</span>
                 </div>
 
                 <div className="rounded-xl bg-slate-50/60 p-3.5 dark:bg-slate-800/40 border border-slate-100 dark:border-slate-800">
                   <label className="text-xs font-bold text-slate-700 dark:text-slate-300 block mb-1">
-                    Target HbA1c Percentage
+                    {t('treatmentWorkspace.target_a1c', "Target HbA1c Percentage")}
                   </label>
                   <input
                     type="text"
@@ -743,10 +743,10 @@ export function TreatmentPlanCreatePage() {
                   </span>
                   <div>
                     <h2 className="text-sm font-bold text-slate-900 dark:text-slate-100">
-                      Treatment Procedures & Interventions ({formData.procedures.length})
+                      {t('treatmentWorkspace.procedures_count', "Treatment Procedures & Interventions ({{count}})", { count: formData.procedures.length })}
                     </h2>
                     <p className="text-[11px] text-slate-400">
-                      Numbered sequential instructions matching clinical care protocol
+                      {t('treatmentWorkspace.procedure_help', "Numbered sequential instructions matching clinical care protocol")}
                     </p>
                   </div>
                 </div>
@@ -811,7 +811,7 @@ export function TreatmentPlanCreatePage() {
               <div className="rounded-xl border border-dashed border-slate-200 p-4 dark:border-slate-700 bg-slate-50/30 dark:bg-slate-800/20 space-y-3">
                 <h4 className="text-xs font-bold text-slate-800 dark:text-slate-200 flex items-center gap-1.5">
                   <Plus className="h-3.5 w-3.5 text-primary-600" />
-                  <span>Add New Procedure / Intervention</span>
+                  <span>{t('treatmentWorkspace.new_procedure', "Add New Procedure / Intervention")}</span>
                 </h4>
 
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
@@ -830,9 +830,9 @@ export function TreatmentPlanCreatePage() {
                       onChange={(e) => setNewProcPriority(e.target.value)}
                       className="w-full rounded-xl border border-slate-200 bg-white p-2.5 text-xs text-slate-800 focus:outline-none focus:ring-1 focus:ring-primary-500 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100"
                     >
-                      <option value="High Priority">High Priority</option>
-                      <option value="Medium Priority">Medium Priority</option>
-                      <option value="Routine">Routine</option>
+                      <option value="High Priority">{t('treatmentWorkspace.priority_high', "High Priority")}</option>
+                      <option value="Medium Priority">{t('treatmentWorkspace.priority_medium', "Medium Priority")}</option>
+                      <option value="Routine">{t('treatmentWorkspace.priority_routine', "Routine")}</option>
                     </select>
                   </div>
                 </div>
@@ -853,10 +853,10 @@ export function TreatmentPlanCreatePage() {
                       onChange={(e) => setNewProcCategory(e.target.value)}
                       className="w-full rounded-xl border border-slate-200 bg-white p-2.5 text-xs text-slate-800 focus:outline-none focus:ring-1 focus:ring-primary-500 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100"
                     >
-                      <option value="Medication Management">Medication Management</option>
-                      <option value="Lifestyle Medicine">Lifestyle Medicine</option>
-                      <option value="Preventive Diagnostics">Preventive Diagnostics</option>
-                      <option value="Physical Therapy">Physical Therapy</option>
+                      <option value="Medication Management">{t('treatmentWorkspace.medication_management', "Medication Management")}</option>
+                      <option value="Lifestyle Medicine">{t('treatmentWorkspace.lifestyle_medicine', "Lifestyle Medicine")}</option>
+                      <option value="Preventive Diagnostics">{t('treatmentWorkspace.preventive_diagnostics', "Preventive Diagnostics")}</option>
+                      <option value="Physical Therapy">{t('treatmentWorkspace.physical_therapy', "Physical Therapy")}</option>
                     </select>
                   </div>
                 </div>
@@ -868,7 +868,7 @@ export function TreatmentPlanCreatePage() {
                     className="inline-flex items-center gap-1.5 rounded-xl bg-slate-900 px-3.5 py-1.5 text-xs font-semibold text-white hover:bg-slate-800 dark:bg-slate-100 dark:text-slate-900"
                   >
                     <Plus className="h-3.5 w-3.5" />
-                    <span>Add Procedure</span>
+                    <span>{t('treatmentWorkspace.add_procedure', "Add Procedure")}</span>
                   </button>
                 </div>
               </div>
@@ -887,10 +887,10 @@ export function TreatmentPlanCreatePage() {
                 </span>
                 <div>
                   <h2 className="text-sm font-bold text-slate-900 dark:text-slate-100">
-                    Prescriptions ({formData.medications.length})
+                    {t('treatmentWorkspace.prescriptions_count', "Prescriptions ({{count}})", { count: formData.medications.length })}
                   </h2>
                   <p className="text-[11px] text-slate-400">
-                    Pharmacotherapy schedule and dosage instructions
+                    {t('treatmentWorkspace.prescriptions_help', "Pharmacotherapy schedule and dosage instructions")}
                   </p>
                 </div>
               </div>
@@ -931,7 +931,7 @@ export function TreatmentPlanCreatePage() {
               {/* Inline Add Medication */}
               <div className="rounded-xl border border-dashed border-slate-200 p-3.5 dark:border-slate-700 bg-slate-50/30 space-y-2.5">
                 <h4 className="text-xs font-bold text-slate-800 dark:text-slate-200">
-                  Add Medication
+                  {t('treatmentWorkspace.add_medication', "Add Medication")}
                 </h4>
                 <div className="grid grid-cols-2 gap-2">
                   <input
@@ -976,10 +976,10 @@ export function TreatmentPlanCreatePage() {
                 </span>
                 <div>
                   <h2 className="text-sm font-bold text-slate-900 dark:text-slate-100">
-                    Protocol Milestones ({formData.milestones.length})
+                    {t('treatmentWorkspace.milestones_count', "Protocol Milestones ({{count}})", { count: formData.milestones.length })}
                   </h2>
                   <p className="text-[11px] text-slate-400">
-                    Key glycemic progress checkpoints
+                    {t('treatmentWorkspace.milestones_help', "Key glycemic progress checkpoints")}
                   </p>
                 </div>
               </div>
@@ -1045,11 +1045,11 @@ export function TreatmentPlanCreatePage() {
               <div className="flex items-center gap-2">
                 <Shield className="h-4 w-4 text-emerald-600 dark:text-emerald-400" />
                 <h3 className="text-xs font-bold text-emerald-900 dark:text-emerald-200">
-                  Ready for Clinical Activation
+                  {t('treatmentWorkspace.ready', "Ready for Clinical Activation")}
                 </h3>
               </div>
               <p className="text-xs text-emerald-800 dark:text-emerald-300 leading-relaxed">
-                Publishing will make this protocol live for {formData.patientName || 'the patient'}, visible in their patient care plan portal with official physician sign-off.
+                {t('treatmentWorkspace.publish_help', "Publishing will make this protocol live for {{patient}}, visible in their patient care plan portal with official physician sign-off.", { patient: formData.patientName || t('roles.patient', 'the patient') })}
               </p>
               <button
                 type="button"
@@ -1057,7 +1057,7 @@ export function TreatmentPlanCreatePage() {
                 className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-emerald-600 py-2.5 text-xs font-bold text-white shadow-sm hover:bg-emerald-700 active:scale-[0.98] transition"
               >
                 <Check className="h-4 w-4" />
-                <span>Save & Activate Protocol</span>
+                <span>{t('treatmentWorkspace.activate', "Save & Activate Protocol")}</span>
               </button>
             </div>
           </div>
